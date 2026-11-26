@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4A2C12">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="assets/capa.jpg">
+<title>A Botica dos Antigos</title>
+<style>
+:root{
+  --bg:#FBF6EC; --card:#FFFDF8; --ink:#3A2E22; --muted:#7A6A57; --line:#E8DCC6;
+  --green:#2F5D3A; --green-d:#234A2E; --green-s:#EAF1E5;
+  --terra:#B4572A; --terra-s:#FBEBE3;
+  --amber:#B87A12; --amber-s:#FFF3D6;
+  --red:#A8392B; --red-s:#FCEAE7;
+  --blue-s:#EAF0F4;
+  --fs:18px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+body.noite{
+  --bg:#1C1A16; --card:#26231D; --ink:#F0E8D8; --muted:#B5A78F; --line:#3D372C;
+  --green:#8FC79B; --green-d:#6FB07E; --green-s:#25322A;
+  --terra:#E59A74; --terra-s:#3A2A22;
+  --amber:#E3B04F; --amber-s:#3A3020;
+  --red:#F0958A; --red-s:#3C2522;
+  --blue-s:#242B30;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.65;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--green)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section.bloco-pag{padding:34px 0 6px}
+.sec-tit{font-size:1.5em;color:var(--green);margin-bottom:6px}
+.sec-sub{color:var(--muted);margin:0 0 18px;font-size:.92em}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:50;background:#4A2C12;color:#FFF8EA;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{background:rgba(255,255,255,.14);color:#FFF8EA;border:0;border-radius:10px;min-width:42px;height:40px;padding:0 10px;font-weight:700}
+.tb-btn:hover{background:rgba(255,255,255,.26)}
+.progresso{height:3px;background:rgba(255,255,255,.2)}
+.progresso i{display:block;height:100%;width:0;background:#F3C969}
+
+/* capa */
+.capa{position:relative;overflow:hidden;color:#FFF8EA;text-align:center;padding:54px 18px 46px;
+  background:radial-gradient(circle at 15% 20%,rgba(243,201,105,.18) 0 90px,transparent 91px),
+             radial-gradient(circle at 88% 78%,rgba(255,255,255,.08) 0 130px,transparent 131px),
+             linear-gradient(165deg,#2E1A0B 0%,#5A3414 50%,#8A5A1E 100%)}
+.capa .selo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#F3C969;color:#3A2E22;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 0 6px rgba(243,201,105,.35)}
+.capa .faixa{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#F3C969}
+.capa h1{font-size:2.5em;margin:10px 0 8px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.capa h1 em{display:block;font-size:.5em;font-style:normal;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#F3C969;margin-bottom:2px}
+.capa p.lead{max-width:520px;margin:0 auto 18px;font-size:1.02em;opacity:.95}
+.capa img.foto{display:block;max-width:300px;width:70%;margin:0 auto 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.capa .selos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.capa .selos span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:.78em;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 24px;font-weight:800;text-decoration:none;font-size:.95em}
+.btn-ouro{background:#F3C969;color:#3A2E22}
+.btn-ouro:hover{background:#FFD97E}
+.btn-vazado{background:transparent;color:#FFF8EA;border:2px solid rgba(255,255,255,.55);margin-left:6px}
+
+/* cartões gerais */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(70,50,20,.05)}
+.carta p{margin:0 0 12px}
+.carta .assina{font-family:var(--serif);font-weight:700;color:var(--green);margin:0}
+.passos3{display:grid;gap:12px}
+.passo3{display:flex;gap:14px;align-items:flex-start}
+.passo3 .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--serif)}
+.passo3 b{display:block}
+.destaque-aviso{background:var(--red-s);border-left:6px solid var(--red);border-radius:12px;padding:16px 18px;margin-top:16px}
+.destaque-aviso h3{color:var(--red);font-size:1.12em;margin-bottom:6px}
+.destaque-aviso p{margin:0 0 8px}
+
+/* sintomas e sumário */
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-size:.86em;line-height:1.35;text-decoration:none;font-weight:600;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12);border-color:var(--green)}
+.tile .e{font-size:1.55em;flex:none}
+.tile small{display:block;color:var(--muted);font-weight:500;font-size:.85em}
+.sumario{display:grid;gap:8px}
+.sum-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;color:var(--ink)}
+.sum-item:hover{border-color:var(--green);background:var(--green-s)}
+.sum-item .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em}
+.sum-item b{font-family:var(--serif);display:block;line-height:1.25}
+.sum-item small{color:var(--muted)}
+
+/* perfil */
+.perfil-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.84em;font-weight:600}
+.pchip[aria-pressed="true"]{background:var(--amber-s);border-color:var(--amber);color:var(--ink)}
+.pchip[aria-pressed="true"]::before{content:'✓ '}
+#perfilResumo{margin:6px 0 0;font-size:.9em;color:var(--muted)}
+
+/* rotina */
+.rotina{display:grid;gap:12px}
+.periodo{border-radius:16px;padding:16px;border:1px solid var(--line)}
+.periodo h3{font-size:1.1em;margin-bottom:8px}
+.periodo.manha{background:linear-gradient(180deg,#FFF3D6,var(--card))}
+.periodo.tarde{background:linear-gradient(180deg,#FBEBE3,var(--card))}
+.periodo.noite{background:linear-gradient(180deg,#E3EAF3,var(--card))}
+body.noite .periodo.manha,body.noite .periodo.tarde,body.noite .periodo.noite{background:var(--card)}
+.periodo ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.periodo a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:.9em;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.55)}
+body.noite .periodo a{background:rgba(255,255,255,.05)}
+.periodo a:hover{background:var(--green-s)}
+
+/* busca e filtros */
+.ferramentas{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:60px;z-index:30;box-shadow:0 4px 14px rgba(70,50,20,.08)}
+#busca{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+#busca:focus{outline:none;border-color:var(--green)}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fchip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.78em;font-weight:700}
+.fchip.on{background:var(--green);color:#fff;border-color:var(--green)}
+body.noite .fchip.on{color:#10210F}
+.ferr-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.8em;color:var(--muted);flex-wrap:wrap}
+.link-btn{background:none;border:0;color:var(--green);font-weight:700;text-decoration:underline;padding:4px 2px}
+
+/* partes */
+.parte{margin-top:34px}
+.parte.vazia{display:none}
+.parte-cab{background:linear-gradient(135deg,var(--green-d),var(--green));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+body.noite .parte-cab{background:linear-gradient(135deg,#2A4733,#365A41)}
+.parte-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.16}
+.parte-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#F3C969;text-transform:uppercase}
+.parte-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
+.parte-cab p{margin:0;font-size:.92em;opacity:.95}
+.parte-cab .contagem{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-size:.74em;font-weight:700}
+.lista-rec{display:grid;gap:10px;margin-top:12px}
+
+/* receita */
+.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(70,50,20,.05)}
+.rec[hidden]{display:none!important}
+.rec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.rec>summary::-webkit-details-marker{display:none}
+.rec[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
+.rec.atencao{border-color:var(--amber)}
+.rec-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--green-s);display:flex;align-items:center;justify-content:center;font-size:26px}
+.rec[open] .rec-ico{background:var(--card)}
+.rec-tit{flex:1;min-width:0}
+.rec-tit b{font-family:var(--serif);font-size:1.02em;display:block;line-height:1.25}
+.rec-tit small{color:var(--muted);font-size:.78em;display:block;margin-top:2px}
+.rec-alertas{display:flex;gap:2px;font-size:.95em;flex-wrap:nowrap;justify-content:flex-end}
+@media (max-width:420px){.rec-alertas{display:none}}
+.badge-perfil{background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);font-size:.68em;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.fav{flex:none;background:none;border:0;font-size:1.5em;line-height:1;color:var(--muted);padding:4px}
+.fav.on{color:#E0A100}
+.chevron{flex:none;color:var(--muted);transition:transform .2s;font-size:.9em}
+.rec[open] .chevron{transform:rotate(180deg)}
+.rec-corpo{padding:16px 16px 20px;display:grid;gap:14px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--green-s);color:var(--green);border-radius:999px;padding:2px 12px;font-size:.74em;font-weight:800}
+.tag.t2{background:var(--amber-s);color:var(--amber)}
+.perfil-aviso{background:var(--amber-s);border:2px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.92em}
+.perfil-aviso:empty{display:none}
+.bl h4{font-size:.98em;color:var(--terra);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--sans);font-weight:800}
+.bl p{margin:0}
+.uso{background:var(--green-s);border-left:5px solid var(--green);border-radius:12px;padding:12px 14px}
+.ing ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ing li label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg);cursor:pointer}
+.ing input{margin-top:6px;width:20px;height:20px;accent-color:var(--green);flex:none}
+.ing input:checked+span{text-decoration:line-through;opacity:.55}
+.passos ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}
+.passos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em;margin-top:2px}
+.dose{background:var(--blue-s);border-radius:12px;padding:12px 14px;margin:0;font-size:.95em}
+.dica{background:var(--amber-s);border-left:5px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.95em}
+.cuidado{background:var(--red-s);border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
+.cuidado b.t,.medico b.t,.dica b.t{display:block;margin-bottom:4px}
+.cuidado b.t{color:var(--red)}
+.cuidado .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cuidado .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.78em;padding:2px 10px;font-weight:600}
+.cuidado .chips span.meu{background:var(--amber-s);border-color:var(--amber)}
+.medico{background:var(--card);border:2px dashed var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
+.medico b.t{color:var(--red)}
+
+/* avisos finais e despedida */
+.lista-avisos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-avisos li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:.95em}
+.lista-avisos .ic{flex:none;font-size:1.4em}
+.rodape{margin-top:36px;padding:26px 16px 60px;text-align:center;font-size:.8em;color:var(--muted);border-top:1px solid var(--line)}
+.rodape .legal{max-width:600px;margin:0 auto 12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
+.topo-btn{position:fixed;right:14px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:1.3em;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40;display:none}
+.topo-btn.on{display:block}
+
+@media (min-width:640px){
+  .grade{grid-template-columns:repeat(3,1fr)}
+  .rotina{grid-template-columns:repeat(3,1fr)}
+  .capa h1{font-size:3em}
+}
+
+/* ===== os 3 presentes ===== */
+.presentes-grade{display:grid;gap:10px}
+.presente-atalho{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none;font-size:.9em;line-height:1.45;box-shadow:0 2px 8px rgba(70,50,20,.06);transition:transform .15s,box-shadow .15s}
+.presente-atalho:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12)}
+.presente-atalho .e{flex:none;width:52px;height:52px;border-radius:14px;background:var(--amber-s);display:flex;align-items:center;justify-content:center;font-size:28px}
+.presente-atalho small{display:block;color:var(--amber);font-weight:800;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
+.presente-atalho b{display:block;font-family:var(--serif);font-size:1.12em;color:var(--green);margin:1px 0 3px}
+.presente-cab{background:linear-gradient(135deg,#7A4A12,var(--amber));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+body.noite .presente-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
+.presente-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.18}
+.presente-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#FFE7A8;text-transform:uppercase}
+.presente-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
+.presente-cab p{margin:0;font-size:.92em;opacity:.95}
+.mini-tit{font-size:1.15em;color:var(--green);margin-bottom:10px}
+.btn-verde{background:var(--green);color:#fff}
+body.noite .btn-verde{color:#10210F}
+.btn-claro{background:var(--green-s);color:var(--green)}
+/* presente 1 */
+.conds{display:grid;gap:10px}
+.cond{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cond.meu{border:2px solid var(--amber)}
+.cond>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:700}
+.cond>summary::-webkit-details-marker{display:none}
+.cond[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
+.cond-tit{flex:1;line-height:1.3}
+.cond-n{flex:none;font-size:.72em;font-weight:800;background:var(--amber-s);color:var(--amber);border-radius:999px;padding:2px 10px}
+.cond[open] .chevron{transform:rotate(180deg)}
+.cond-corpo{padding:14px 16px 18px;display:grid;gap:12px;font-size:.95em}
+.cond-quem{margin:0;color:var(--muted);font-style:italic}
+.cond-links{display:flex;flex-wrap:wrap;gap:6px}
+.cond-links a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.84em;text-decoration:none;color:var(--ink);font-weight:600}
+.cond-links a:hover{border-color:var(--green)}
+.fm-papel{background:#fff;color:#2b2418;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.92em}
+.fm-cab{margin:0 0 10px;font-family:var(--serif);font-size:1.08em}
+.fm-perfil{margin:0 0 6px}
+.fm-vazio{color:#8a7a62;font-style:italic}
+.fm-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92em}
+.fm-tab th{text-align:left;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;color:#7A6A57;border-bottom:2px solid #E8DCC6;padding:6px 4px}
+.fm-tab td{border-bottom:1px solid #E8DCC6;padding:8px 4px;vertical-align:top}
+.fm-tab td small{display:block;color:#7A6A57;font-size:.85em;line-height:1.35;margin-top:2px}
+.fm-tab .ok-col{white-space:nowrap}
+.fm-linhas{height:84px;background:repeating-linear-gradient(transparent 0 27px,#E8DCC6 27px 28px)}
+/* presente 2 */
+.feira-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.feira-grupo+.feira-grupo{margin-top:18px}
+.feira{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.feira label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--bg);cursor:pointer}
+.feira input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.feira .fe{flex:none;font-size:1.3em}
+.feira .ft{flex:1;line-height:1.3}
+.feira .ft small{display:block;color:var(--muted);font-size:.8em}
+.feira .fn{flex:none;font-size:.7em;font-weight:800;color:var(--green);background:var(--green-s);border-radius:999px;padding:2px 9px}
+.feira input:checked~.ft{text-decoration:line-through;opacity:.5}
+/* presente 3 */
+.gel-cartao{background:#FFFDF6;color:#2b2418;border:2px solid #2F5D3A;border-radius:16px;padding:16px;margin-top:12px}
+.gel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #2F5D3A;padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap}
+.gel-cab b{font-family:var(--serif);font-size:1.25em;color:#2F5D3A}
+.gel-cab span{font-size:.8em;color:#7A6A57;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.gel-grade{display:grid;gap:14px}
+.gel-bloco h3{font-size:1em;color:#B4572A;margin-bottom:6px}
+.gel-item{border:1px solid #E8DCC6;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.86em;line-height:1.4;background:#fff}
+.gel-item p{margin:2px 0}
+.gel-nome{display:flex;gap:8px;align-items:center;font-family:var(--serif);font-weight:700;font-size:1.08em;margin-bottom:4px}
+.gel-nome a{color:#2F5D3A;text-decoration:none}
+.gel-at{color:#A8392B}
+.gel-rodape{margin:10px 0 0;font-size:.75em;color:#7A6A57;text-align:center}
+@media (min-width:640px){
+  .gel-grade{grid-template-columns:1fr 1fr}
+}
+
+/* ===== tinturas: partes de presente, vidrinhos e rótulos ===== */
+.parte.presente-parte .parte-cab{background:linear-gradient(135deg,#7A4A12,var(--amber))}
+body.noite .parte.presente-parte .parte-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
+.parte.presente-parte .parte-cab .rot{color:#FFE7A8}
+.grupo-tit{font-size:1.5em;color:var(--amber);margin:44px 0 4px}
+.regra-ouro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.regra-ouro div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.82em;line-height:1.35}
+.regra-ouro b{display:block;font-family:var(--serif);font-size:1.6em;color:var(--terra)}
+.vid-form{display:grid;gap:10px}
+.vid-form select,.vid-form input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.vid-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.vid-lista li{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.88em;line-height:1.4}
+.vid-lista .vi{flex:none;font-size:1.6em}
+.vid-lista .vt{flex:1}
+.vid-lista .vt b{font-family:var(--serif);display:block}
+.vid-st{flex:none;font-size:.72em;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vid-st.esperando{background:var(--amber-s);color:var(--amber)}
+.vid-st.pronto{background:var(--green-s);color:var(--green)}
+.vid-st.vencido{background:var(--red-s);color:var(--red)}
+.vid-x{flex:none;background:none;border:0;color:var(--muted);font-size:1.2em;padding:4px}
+.rotulos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.rotulo{background:#FFFDF6;color:#2b2418;border:2px solid #5A3414;border-radius:12px;padding:10px 12px;font-size:.78em;line-height:1.35;page-break-inside:avoid}
+.rotulo .rn{font-family:var(--serif);font-weight:700;font-size:1.25em;color:#5A3414;display:flex;gap:6px;align-items:center;border-bottom:1.5px solid #5A3414;padding-bottom:4px;margin-bottom:6px}
+.rotulo p{margin:2px 0}
+.rotulo .rl{border-bottom:1px dotted #8a7a62;display:inline-block;min-width:70px}
+.rotulo .rp{font-size:.85em;color:#7A6A57;margin-top:5px}
+@media (min-width:640px){.rotulos{grid-template-columns:repeat(3,1fr)}}
+
+/* impressão / PDF */
+@media print{
+  body.imprime-so #app>*:not(.alvo-print){display:none!important}
+  body.imprime-so .alvo-print .sec-tit,body.imprime-so .alvo-print .sec-sub,body.imprime-so .alvo-print .card:not(.rotulos-card){display:none!important}
+  .rotulos{grid-template-columns:repeat(3,1fr)!important;gap:4mm}
+  #vidrinhos{display:none!important}
+  body.imprime-so .presente{page-break-before:auto;margin-top:0}
+  .presente{page-break-before:always}
+  .presente-cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cond{page-break-inside:avoid}
+  .cond-corpo{display:grid!important}
+  .gel-cartao{border-width:1.5px;padding:8px;font-size:9pt}
+  .gel-grade{grid-template-columns:1fr 1fr!important;gap:6px}
+  .gel-item{padding:5px 7px;margin-bottom:4px;page-break-inside:avoid}
+  #presente-geladeira .presente-cab{display:none}
+  body.imprime-so #presente-remedio>*:not(#folhaMedico){display:none!important}
+  .fm-papel{border:0;padding:0}
+  @page{margin:12mm}
+  :root{--fs:12pt}
+  body,body.noite{background:#fff;color:#222;--bg:#fff;--card:#fff;--ink:#222}
+  .topbar,.ferramentas,.topo-btn,.capa .btn,.fav,.chevron,.perfil-chips,#perfilCard,.no-print{display:none!important}
+  .capa{padding:40px 10px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .parte{page-break-before:always}
+  .rec{page-break-inside:avoid;box-shadow:none}
+  .rec[hidden]{display:none!important}
+  .wrap{max-width:none;padding:0 6mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="wrap">
+    <div class="brand">🏺 A Botica dos Antigos</div>
+    <button class="tb-btn" id="fMenos" aria-label="Diminuir letra">A−</button>
+    <button class="tb-btn" id="fMais" aria-label="Aumentar letra">A+</button>
+    <button class="tb-btn" id="btnTema" aria-label="Modo noturno">🌙</button>
+    <button class="tb-btn" id="btnBusca" aria-label="Buscar receita">🔍</button>
+    <button class="tb-btn" id="btnPdf" aria-label="Salvar em PDF">PDF</button>
+  </div>
+  <div class="progresso"><i id="barra"></i></div>
+</header>
+<main id="app"></main>
+<button class="topo-btn" id="topoBtn" aria-label="Voltar ao topo">↑</button>
+<script>
+const P=[],R=[];
+
+/* ===== PARTE 1 — O JEITO CERTO DE FAZER ===== */
+P.push({n:1,e:"🏺",t:"O jeito certo de fazer — o vidrinho dos antigos",
+intro:"Antes de qualquer planta, aprenda o jeito. Tintura é a erva deixada de molho no álcool de beber por uns quinze dias, até o líquido puxar o cheiro, a cor e a força dela. Depois é só coar e pingar umas gotinhas na água. Esta parte ensina o álcool certo, a medida, o tempo e o vidro. Faça a primeira com calma, que as outras saem sozinhas.",
+lab:{dose:"⏱️ Tempo e validade"}});
+
+R.push({p:1,id:"alcool-certo",nome:"O álcool certo (e o que nunca usar)",sub:"a primeira lição, antes de tudo",tipo:"O jeito de fazer",mom:["qualquer"],ico:"🥃",
+uso:"Tintura se faz com álcool de beber, porque é ele que puxa a força da planta e conserva o vidrinho por um ano. Os antigos usavam a cachaça boa do alambique. Hoje o mais usado é o álcool de cereais, um álcool alimentício, sem cheiro e sem gosto, vendido em casa de produtos naturais, cerealista e loja de vela e sabonete artesanal. Ele vem forte (92 ou 96 graus) e a gente mistura com água filtrada.",
+ing:["Álcool de cereais (92,8° ou 96°), o de uso alimentício","Água filtrada ou fervida e já fria","Ou, no lugar dos dois: cachaça boa ou vodka simples (as de 38 a 40 graus)"],
+passos:["Leia o rótulo: tem que estar escrito ‘álcool de cereais’ ou ser bebida (cachaça, vodka).","Para o método deste livro, misture 7 partes de álcool de cereais com 3 partes de água filtrada. Exemplo: 70 ml de álcool e 30 ml de água dão 100 ml.","Misture num vidro limpo e tampe. Essa é a sua ‘mistura de tintura’ — pode deixar pronta.","Se for usar cachaça ou vodka, não mistura água: use pura, direto do jeito que vem."],
+dose:"A mistura pronta, bem tampada, guarda por muito tempo. Faça um litro de uma vez e vá usando.",
+dica:"Cachaça e vodka funcionam, mas puxam um pouco menos de força e o vidrinho dura menos — por isso a tradição chama de garrafada quando é na cachaça. Para as tinturas de gotinha, o álcool de cereais misturado é o mais certo.",
+cuidado:"NUNCA use álcool de farmácia, álcool 70 de limpeza, álcool em gel ou álcool de posto. Esses têm produtos misturados para ninguém beber, e fazem mal. Se o rótulo diz ‘uso doméstico’, ‘antisséptico’ ou ‘não ingerir’, não serve. Guarde o álcool de cereais longe das crianças e do fogo: ele pega fogo fácil.",
+medico:"Se alguém da casa beber álcool de limpeza por engano, ou uma criança beber tintura ou álcool de cereais, ligue para o CEATOX/Disque-Intoxicação (0800 722 6001) ou vá ao pronto-socorro na hora.",
+alertas:["alcool","crianca"]});
+
+R.push({p:1,id:"metodo-1-5",nome:"A tintura básica: o método 1 pra 5",sub:"a receita-mãe de todas as outras",tipo:"O jeito de fazer",mom:["qualquer"],ico:"⚖️",
+uso:"É a conta que vale para quase todas as tinturas deste livro: 1 parte de erva seca para 5 partes da mistura de álcool. Em casa: 20 gramas de erva seca para 100 ml de mistura. Dá um vidrinho de conta-gotas de 100 ml, que rende meses de uso.",
+ing:["20 g da erva seca, picadinha (cada receita diz quanto dá em colher)","100 ml da mistura de tintura (70 ml de álcool de cereais + 30 ml de água filtrada)","1 vidro de boca larga com tampa, bem lavado e seco","1 colher limpa e 1 etiqueta"],
+passos:["Pique ou amasse a erva seca: quanto mais miudinha, mais ela solta.","Ponha a erva no vidro de boca larga.","Despeje a mistura até cobrir tudo, passando uns dois dedos acima da erva.","Feche bem, sacuda e escreva na etiqueta: o nome da planta e a data de hoje.","Guarde num armário escuro, longe do fogão e do sol.","Sacuda o vidro uma vez por dia, por 15 dias. Se a erva subir e ficar de fora do líquido, empurre com a colher limpa.","No 15º dia, coe (veja ‘Coar, guardar e dar nome ao vidrinho’)."],
+dose:"15 dias de molho. Depois de coada, a tintura dura 1 ano, como os antigos marcavam. Use a seção ‘Meus vidrinhos’ para o livro lembrar as datas.",
+dica:"Não tem balança? Pese uma vez no mercado e veja quanto ocupa na xícara — daí em diante você mede de olho. Cada receita deste livro traz a medida em colher para a planta dela.",
+cuidado:"Vidro e colher sempre limpos e secos: água suja ou erva mofada estragam tudo. Se aparecer mofo, cheiro azedo ou espuma esquisita, jogue fora e comece de novo. Não use vidro de plástico: o álcool pode puxar coisa do plástico.",
+medico:"Este é o modo de preparo. Os cuidados de saúde de cada planta estão na receita dela — leia sempre antes de tomar.",
+alertas:["alcool"]});
+
+R.push({p:1,id:"erva-fresca",nome:"Com a erva fresca do quintal",sub:"quando a planta está ali no canteiro",tipo:"O jeito de fazer",mom:["qualquer"],ico:"🌱",
+uso:"A erva fresca tem muita água dentro, e essa água enfraquece o álcool. Por isso, com folha fresca, a mistura vai mais forte e a erva vai em maior quantidade. É o jeito de quem tem hortelã, cidreira ou alecrim no quintal e quer fazer o vidrinho no mesmo dia da colheita.",
+ing:["Erva fresca, colhida de manhã, depois que o orvalho secou","Álcool de cereais misturado mais forte: 9 partes de álcool para 1 de água","1 vidro de boca larga, limpo e seco"],
+passos:["Colha só as folhas bonitas, sem bicho e sem mancha. Não lave: se estiver suja de terra, passe um pano úmido e deixe secar bem na sombra.","Pique as folhas.","Encha o vidro até a metade, sem apertar.","Cubra com a mistura forte até passar dois dedos acima das folhas.","Feche, etiquete com nome e data, e siga igual à tintura básica: 15 dias no escuro, sacudindo todo dia."],
+dose:"15 dias de molho. Coada, dura 1 ano.",
+dica:"Folha molhada é inimiga do vidrinho. Se lavar, espere secar de verdade antes de picar — senão a tintura fica fraca e pode estragar.",
+cuidado:"Só use planta que você conhece com certeza. Muita erva parece outra, e algumas fazem mal. Na dúvida, compre seca em casa de produtos naturais de confiança. Não colha à beira de estrada nem em lugar onde passaram veneno.",
+medico:"Se depois de tomar uma tintura de erva colhida aparecer coceira, inchaço na boca, enjoo forte ou tontura, pare e procure atendimento levando o vidro e um galho da planta.",
+alertas:["alcool","alergia"]});
+
+R.push({p:1,id:"coar-guardar",nome:"Coar, guardar e dar nome ao vidrinho",sub:"o acabamento que faz durar 1 ano",tipo:"O jeito de fazer",mom:["qualquer"],ico:"🫙",
+uso:"Depois dos 15 dias, a tintura precisa ser coada e passada para o vidrinho escuro de conta-gotas. O vidro âmbar (marrom) protege da luz, e a luz é o que mais enfraquece a tintura. Com o rótulo certinho, ninguém da casa confunde um vidro com o outro.",
+ing:["Pano de algodão limpo ou coador de café de papel","Funil pequeno","Vidro âmbar com conta-gotas (vende em farmácia de manipulação e na internet)","Etiqueta (no fim deste livro tem rótulos prontos para imprimir)"],
+passos:["Forre o funil com o pano ou o coador de papel, em cima de uma tigela limpa.","Despeje a tintura com a erva.","Junte as pontas do pano e esprema bem: o melhor sai no final.","Passe a tintura coada para o vidro âmbar com o funil.","Cole o rótulo: nome da planta, data em que ficou pronta e data de validade (1 ano depois).","A erva que sobrou vai para o lixo orgânico ou para a composteira."],
+dose:"Coada e no vidro escuro, dura 1 ano longe do sol e do calor.",
+dica:"Vidro de conta-gotas de 30 ml é ótimo para levar na bolsa; o de 100 ml fica em casa. É também o tamanho certo para dar de presente.",
+cuidado:"Guarde no alto, longe das crianças, como se guarda remédio. O vidrinho tem cara de remédio e cheiro gostoso, e criança pode querer beber.",
+medico:"Se uma criança beber o conteúdo de um vidrinho, ligue para o CEATOX/Disque-Intoxicação (0800 722 6001) ou vá ao pronto-socorro.",
+alertas:["crianca"]});
+
+R.push({p:1,id:"como-tomar",nome:"Como tomar as gotinhas",sub:"a medida de todo dia",tipo:"O jeito de fazer",mom:["qualquer"],ico:"💧",
+uso:"Tintura não se toma pura, de gole: se pinga umas gotas num pouco de água e se toma. A medida mais comum entre os antigos era de 20 gotas, que dá mais ou menos 1 ml. Cada receita deste livro diz a sua medida, porque umas plantas pedem menos.",
+ing:["O vidrinho de tintura","Meio copo de água (ou uma xícara de chá quente)"],
+passos:["Agite o vidrinho antes de usar.","Pingue as gotas da receita em meio copo de água.","Quem quer menos álcool: pingue numa xícara de água bem quente ou de chá quente e espere uns 5 minutos antes de beber — parte do álcool evapora.","Comece sempre pela menor medida, por alguns dias, e repare como o corpo responde.","Faça uma planta de cada vez. Não misture várias tinturas novas no mesmo dia."],
+dose:"Para a maioria das plantas: 15 a 20 gotas, de 1 a 3 vezes por dia, para adulto. Use por algumas semanas e dê um descanso de uma semana. Cada receita traz a sua medida.",
+dica:"As 20 gotas têm bem pouco álcool, menos que um bombom de licor. Mesmo assim, quem não pode tomar álcool de jeito nenhum tem a versão sem álcool no primeiro presente deste livro.",
+cuidado:"Não dê tintura com álcool para criança, grávida ou quem amamenta. Quem está em tratamento de alcoolismo, toma dissulfiram, metronidazol ou remédio de tarja preta não usa tintura com álcool. Vai dirigir? A quantidade é pequena, mas evite. Tintura não substitui remédio do médico: anda junto, nunca no lugar.",
+medico:"Se aparecer coceira, falta de ar, enjoo forte, palpitação ou qualquer coisa estranha depois de começar uma tintura, pare e procure o médico, levando o vidrinho.",
+alertas:["alcool","gravida","crianca","sedativo"]});
+
+/* ===== PARTE 2 — DIGESTÃO ===== */
+P.push({n:2,e:"🍽️",t:"Os vidrinhos da digestão — depois do almoço pesado",
+intro:"Na casa dos antigos tinha sempre um vidrinho amargo no armário da cozinha, para depois do almoço de domingo. São plantas de estômago: ajudam o corpo a lidar com a comida pesada, o gás e aquela sensação de barriga estufada. Use depois das refeições, nunca no lugar de investigar uma dor que não passa."});
+
+R.push({p:2,id:"t-gengibre",nome:"Tintura de gengibre",sub:"a raiz quente da cozinha",tipo:"Tintura",mom:["tarde","qualquer"],ico:"🫚",
+uso:"O gengibre é usado há séculos para enjoo, estômago parado e para esquentar o corpo no frio. Os estudos confirmam que ele ajuda de verdade no enjoo leve. Na tintura, ele fica forte e perfumado, e umas gotas na água morna depois da comida fazem o costume de sempre.",
+ing:["20 g de gengibre seco em lascas (ou 40 g do fresco, com casca, bem lavado e seco, em rodelas finas)","100 ml da mistura de tintura (o fresco pede a mistura forte, 9 pra 1)","1 vidro de boca larga"],
+passos:["Corte o gengibre em rodelas bem finas ou rale grosso.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde no escuro por 15 dias, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 gotas em meio copo de água morna, depois do almoço e do jantar. Para enjoo de viagem, 15 gotas meia hora antes de sair.",
+dica:"O gengibre fresco com casca dá uma tintura mais cheirosa. Só lave e seque muito bem antes de cortar.",
+cuidado:"Gengibre em quantidade afina um pouco o sangue: quem usa anticoagulante ou AAS fala com o médico antes. Quem tem gastrite ou refluxo pode sentir queimação — comece com 5 gotas. Quem tem pedra na vesícula evita. Grávida com enjoo: o gengibre é conhecido para isso, mas a tintura tem álcool — prefira o chá fraquinho e combine com o obstetra.",
+medico:"Enjoo com vômito que não para, dor forte na barriga, ou vômito com sangue: é caso de pronto-socorro, não de gotinha.",
+alertas:["alcool","anticoag","gastrite","vesicula","gravida"]});
+
+R.push({p:2,id:"t-boldo",nome:"Tintura de boldo",sub:"o amargo do fígado da vó",tipo:"Tintura",mom:["tarde"],ico:"🌿",
+uso:"O boldo é o santo amargo de toda casa brasileira, o da folha aveludada que se espreme no copo. A tradição usa depois da comida gordurosa e da bebida, quando o estômago fica pesado e a boca amarga. É um amargo que faz a digestão andar.",
+ing:["20 g de folha de boldo seca (umas 5 colheres de sopa bem cheias, amassadas)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Amasse as folhas secas com as mãos.","Ponha no vidro, cubra com a mistura e feche.","Etiquete e deixe 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"10 a 15 gotas em meio copo de água, depois da refeição pesada. Só nos dias de excesso, por no máximo 1 semana seguida. Boldo não é para todo dia.",
+dica:"É o vidrinho do almoço de domingo e das festas. Não precisa tomar sempre: guarde para quando o prato exagerou.",
+cuidado:"Grávida e quem amamenta não toma boldo. Quem tem pedra na vesícula ou doença de fígado não usa sem o médico. Não use por muitos dias seguidos: o próprio costume manda dar descanso. Quem usa anticoagulante, fale com o médico.",
+medico:"Pele ou olho amarelado, urina escura, dor forte do lado direito da barriga: pare e vá ao médico.",
+alertas:["alcool","gravida","vesicula","figado","anticoag"]});
+
+R.push({p:2,id:"t-espinheira",nome:"Tintura de espinheira-santa",sub:"para a queimação do estômago",tipo:"Tintura",mom:["tarde"],ico:"🍃",
+uso:"A espinheira-santa é a folha de espinhinho na beira, de mata brasileira, que o povo usa há gerações para queimação e azia. É uma das poucas plantas que o próprio Ministério da Saúde reconhece para o estômago.",
+ing:["20 g de folha seca de espinheira-santa, picada (umas 6 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique as folhas secas.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas numa xícara de água morna ou de chá quente (para tirar parte do álcool), antes das refeições, até 3 vezes por dia, por até 4 semanas.",
+dica:"Para queimação, o álcool pode incomodar. Use sempre na água quente e espere 5 minutos — ou faça o chá da folha, que funciona igual e não tem álcool.",
+cuidado:"Grávida não usa. Quem amamenta não usa: a espinheira-santa pode diminuir o leite. Quem tem gastrite forte ou úlcera deve preferir o chá, sem álcool, e combinar com o médico.",
+medico:"Queimação que acorda de noite, que não melhora em 2 semanas, fezes pretas, vômito com sangue ou emagrecimento sem explicação: procure o médico.",
+alertas:["alcool","gravida","gastrite"]});
+
+R.push({p:2,id:"t-erva-doce",nome:"Tintura de erva-doce",sub:"para o gás e a barriga estufada",tipo:"Tintura",mom:["tarde","noite"],ico:"🌾",
+uso:"A semente de erva-doce (funcho) é das mais antigas para barriga estufada e gases. Mastigar uns grãos depois da comida é costume no mundo todo. Na tintura, ela fica doce e perfumada.",
+ing:["20 g de semente de erva-doce (umas 3 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Amasse as sementes com o fundo de um copo ou no pilão, só para abrir.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e deixe 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água morna depois do almoço e do jantar.",
+dica:"Amassar a semente faz toda a diferença: inteira, ela quase não solta nada.",
+cuidado:"Quem tem alergia a cenoura, salsão ou aipo pode ter alergia à erva-doce, que é da mesma família. Grávida não usa a tintura. Para bebê com cólica, NUNCA tintura: converse com o pediatra.",
+medico:"Barriga muito inchada e dura, com dor forte, sem conseguir soltar gases nem evacuar: é urgência.",
+alertas:["alcool","gravida","crianca","alergia"]});
+
+R.push({p:2,id:"t-hortela",nome:"Tintura de hortelã",sub:"o frescor depois da comida",tipo:"Tintura",mom:["tarde"],ico:"🌱",
+uso:"A hortelã do canteiro é a planta mais fácil de ter e de transformar em vidrinho. Os antigos usavam para cólica de barriga, gases e para refrescar a boca depois da refeição. É ótima feita com a folha fresca.",
+ing:["Folha de hortelã fresca para encher meio vidro (ou 20 g da seca)","Mistura forte (9 de álcool pra 1 de água) se for fresca; a normal se for seca","1 vidro de boca larga"],
+passos:["Colha as folhas de manhã, sem lavar se estiverem limpas.","Pique e encha o vidro até a metade, sem apertar.","Cubra com a mistura até passar dois dedos.","Feche, etiquete e deixe 15 dias no escuro, sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"15 gotas em meio copo de água depois das refeições, até 3 vezes por dia.",
+dica:"A tintura de hortelã fica verde e depois escurece. É normal: é a luz e o tempo, não estragou.",
+cuidado:"Quem tem refluxo e azia pode piorar: a hortelã relaxa a ‘válvula’ do estômago. Não use em bebê nem criança pequena (nada de hortelã forte no nariz ou na boca dos pequenos). Grávida não usa a tintura.",
+medico:"Dor na barriga que vai para o lado direito de baixo, com febre ou vômito: pode ser apendicite. Vá ao pronto-socorro.",
+alertas:["alcool","gastrite","crianca","gravida"]});
+
+R.push({p:2,id:"t-carqueja",nome:"Tintura de carqueja",sub:"o amargo mais amargo de todos",tipo:"Tintura",mom:["tarde"],ico:"🌵",
+uso:"A carqueja, a planta de caule achatado em ‘asinhas’, é o amargo do Sul e do interior. Usada depois da comida gordurosa e para a boca amarga. É tão amarga que poucas gotas bastam.",
+ing:["20 g de carqueja seca, picada (umas 5 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a carqueja seca com tesoura.","Ponha no vidro e cubra com a mistura.","Feche, etiquete, 15 dias no escuro sacudindo todo dia.","Coe e guarde no vidro âmbar."],
+dose:"10 gotas em meio copo de água, depois da refeição gordurosa. Por no máximo 2 semanas seguidas.",
+dica:"Se o amargo for demais, pingue as gotas num chá de erva-doce morno: uma planta acalma a outra.",
+cuidado:"Grávida não usa de jeito nenhum: a carqueja é contraindicada na gravidez. Pode baixar um pouco o açúcar e a pressão: quem toma remédio de diabetes ou de pressão mede em casa e avisa o médico.",
+medico:"Tontura, fraqueza ou suor frio depois de tomar (sinais de açúcar baixo): coma algo doce e procure o médico se não passar.",
+alertas:["alcool","gravida","diabetes","pressao"]});
+
+/* ===== PARTE 3 — CALMA E SONO ===== */
+P.push({n:3,e:"🌙",t:"Os vidrinhos da calma — para a cabeça a mil e a noite comprida",
+intro:"Estas são as plantas da noite: as que a vó dava para quem estava nervoso, com o coração acelerado de preocupação ou rolando na cama. São calmantes suaves. Não derrubam ninguém — ajudam o corpo a desacelerar. Use à noite, longe do carro, e nunca junto com remédio de dormir sem falar com o médico."});
+
+R.push({p:3,id:"t-camomila",nome:"Tintura de camomila",sub:"a florzinha de toda casa",tipo:"Tintura",mom:["noite"],ico:"🌼",
+uso:"A camomila é o calmante mais conhecido das casas brasileiras, para nervoso, insônia leve e para a barriga que embrulha de preocupação. A flor seca dá uma tintura dourada e cheirosa.",
+ing:["20 g de flor de camomila seca (mais ou menos 1 xícara de chá cheia)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as flores secas no vidro, sem esmagar demais.","Cubra com a mistura e empurre as flores para baixo com a colher: elas boiam.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe espremendo bem e guarde no âmbar."],
+dose:"20 gotas numa xícara de água morna ou de chá, meia hora antes de deitar. De dia, nos momentos de nervoso, mais 1 vez.",
+dica:"As flores boiam e ficam de fora do álcool. Encha o vidro até quase em cima com a mistura, para elas ficarem sempre cobertas.",
+cuidado:"Quem tem alergia a margarida, crisântemo ou arnica pode ter alergia à camomila. Quem toma remédio de dormir ou calmante fala com o médico antes: soma o efeito. Quem usa varfarina, avise o médico. Grávida e criança: a versão sem álcool, e com o médico.",
+medico:"Insônia que dura mais de um mês, tristeza que não passa ou pensamento de se machucar: procure o médico ou ligue 188 (CVV).",
+alertas:["alcool","sedativo","alergia","anticoag","gravida","crianca"]});
+
+R.push({p:3,id:"t-melissa",nome:"Tintura de melissa (erva-cidreira de folha)",sub:"para o coração acelerado de nervoso",tipo:"Tintura",mom:["noite"],ico:"🍋",
+uso:"A melissa, a cidreira de folha com cheiro de limão, é a planta do nervoso no peito. Os antigos usavam para acalmar, para o sono e para a barriga nervosa. É uma das tinturas mais gostosas de fazer com a folha fresca do canteiro.",
+ing:["Folha fresca de melissa para encher meio vidro (ou 20 g da seca)","Mistura forte se for fresca; normal se for seca","1 vidro de boca larga"],
+passos:["Colha as folhas de manhã, secas de orvalho.","Pique e encha meio vidro sem apertar.","Cubra com a mistura até passar dois dedos.","15 dias no escuro sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"20 gotas em meio copo de água, até 3 vezes por dia nos dias de nervoso; a última meia hora antes de deitar.",
+dica:"Melissa e camomila juntas fazem a ‘dupla da noite’: 10 gotas de cada na mesma xícara.",
+cuidado:"Quem tem hipotireoidismo ou toma remédio de tireoide fala com o médico antes: a melissa pode mexer na tireoide. Soma com calmante e remédio de dormir. Grávida e criança: só a versão sem álcool e com orientação.",
+medico:"Coração disparado com dor no peito, falta de ar ou desmaio não é nervoso: é emergência. Ligue 192.",
+alertas:["alcool","tireoide","sedativo","gravida"]});
+
+R.push({p:3,id:"t-maracuja",nome:"Tintura de folha de maracujá",sub:"para as noites teimosas",tipo:"Tintura",mom:["noite"],ico:"🍈",
+uso:"Não é a fruta: é a folha do pé de maracujá, a passiflora, que o povo usa há muito tempo para a insônia e a ansiedade. É a base de vários calmantes naturais de farmácia.",
+ing:["20 g de folha de maracujá seca, picada (umas 6 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique as folhas secas.","Ponha no vidro, cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas em meio copo de água morna, meia hora antes de deitar. Use por até 4 semanas e dê um descanso.",
+dica:"Use a folha do maracujá-azedo comum, comprada seca em casa de produtos naturais. Não invente com folha de outra trepadeira.",
+cuidado:"Dá sono: não dirija nem mexa com máquina depois de tomar. Não junte com remédio de dormir, calmante de tarja preta ou bebida. Grávida não usa.",
+medico:"Se o sono não volta mesmo com os cuidados, ou se você ronca alto e acorda cansado, converse com o médico: pode ser outra coisa.",
+alertas:["alcool","sedativo","gravida"]});
+
+R.push({p:3,id:"t-capim-santo",nome:"Tintura de capim-santo",sub:"capim-cidreira, capim-limão, cidró",tipo:"Tintura",mom:["noite","tarde"],ico:"🌾",
+uso:"O capim-santo, de folha comprida e cheiro de limão, é calmante suave e bom de barriga. Fica uma tintura bem perfumada, ótima para pingar no chá da noite.",
+ing:["Folha fresca de capim-santo para encher meio vidro, cortada miudinha com tesoura (ou 20 g da seca)","Mistura forte se for fresco; normal se for seco","1 vidro de boca larga"],
+passos:["Corte as folhas bem miúdas com tesoura: elas são duras.","Encha meio vidro sem apertar.","Cubra com a mistura.","15 dias no escuro sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"20 gotas num chá ou em meio copo de água morna, à noite. De tarde, depois do almoço, mais 1 vez se quiser.",
+dica:"Cuidado com a folha: ela corta a mão. Use luva ou pegue pela base para cortar.",
+cuidado:"Grávida não usa. Soma com calmante e remédio de dormir. Pode baixar um pouquinho a pressão: quem já toma remédio de pressão repara se ficar tonto.",
+medico:"Tontura forte ao levantar, fraqueza ou desmaio: pare e procure o médico.",
+alertas:["alcool","gravida","sedativo","pressao"]});
+
+R.push({p:3,id:"t-mulungu",nome:"Tintura de mulungu",sub:"a casca calmante — com respeito",tipo:"Tintura",mom:["noite"],ico:"🌳",
+uso:"O mulungu é a árvore de flor vermelha do sertão, cuja casca o povo usa como calmante mais forte, para nervoso e insônia teimosa. Por ser mais forte, pede medida menor e mais respeito.",
+ing:["20 g de casca de mulungu seca, em pedacinhos (comprada em casa de produtos naturais de confiança)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Quebre a casca em pedaços pequenos.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"Comece com 10 gotas à noite. Se precisar, suba para no máximo 20 gotas. Só à noite, por até 2 semanas, e descanse.",
+dica:"Mulungu não é para todo dia nem para o dia: é para aquela fase em que o nervoso não deixa dormir. Passou a fase, guarde o vidrinho.",
+cuidado:"É calmante forte: nunca junte com remédio de dormir, calmante de tarja preta, antidepressivo ou bebida alcoólica. Pode baixar a pressão. Grávida, quem amamenta e criança não usam. Não dirija depois.",
+medico:"Sonolência forte durante o dia, confusão, fala enrolada ou pressão muito baixa: pare na hora e procure o médico.",
+alertas:["alcool","sedativo","pressao","gravida","crianca"]});
+
+/* ===== PARTE 4 — GARGANTA E PEITO ===== */
+P.push({n:4,e:"🤧",t:"Os vidrinhos do inverno — garganta, tosse e peito",
+intro:"Quando chega o frio, a garganta arranha e a tosse aparece, e os antigos já tinham o vidrinho pronto no armário. Aqui estão as plantas do peito e da garganta: umas para pingar na água morna com mel, outras só para gargarejar. Elas aliviam o incômodo. Febre, falta de ar e tosse que não passa são caso de médico."});
+
+R.push({p:4,id:"t-guaco",nome:"Tintura de guaco",sub:"a folha do xarope de tosse",tipo:"Tintura",mom:["qualquer"],ico:"🍃",
+uso:"O guaco é a trepadeira de folha em forma de coração que está em quase todo xarope caseiro de tosse do Brasil. O povo usa para tosse com catarro e para ‘abrir o peito’. É reconhecido pelo Ministério da Saúde para esse uso.",
+ing:["20 g de folha de guaco seca, picada (umas 6 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique as folhas secas.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 gotas numa xícara de água morna com 1 colherinha de mel, até 3 vezes por dia, por no máximo 7 dias.",
+dica:"Pingue na água bem quente, espere amornar e só então ponha o mel: o álcool evapora um pouco e o mel não perde as propriedades.",
+cuidado:"O guaco tem uma substância (cumarina) que mexe com a coagulação: quem usa anticoagulante, AAS ou vai operar não usa. Quem tem doença de fígado também não. Grávida e quem amamenta não usam. Não passe de 7 dias. Mel: nunca para bebê com menos de 1 ano.",
+medico:"Tosse com febre alta, falta de ar, chiado no peito, catarro com sangue ou tosse que passa de 2 semanas: vá ao médico.",
+alertas:["alcool","anticoag","figado","gravida","bebe"]});
+
+R.push({p:4,id:"t-propolis",nome:"Extrato de própolis",sub:"a resina da colmeia, para a garganta",tipo:"Tintura",mom:["qualquer"],ico:"🐝",
+uso:"A própolis é a resina que as abelhas juntam para proteger a colmeia. O extrato feito em casa é igual ao vendido em farmácia: umas gotas na água ou direto na garganta quando ela começa a arranhar. É um costume muito antigo e muito brasileiro.",
+ing:["30 g de própolis bruta (compre de apicultor ou casa de produtos naturais de confiança)","100 ml de álcool de cereais misturado forte: 8 de álcool para 2 de água","1 vidro de boca larga"],
+passos:["Ponha a própolis no congelador por 1 hora: ela endurece e fica fácil de quebrar.","Quebre em pedacinhos bem pequenos, dentro de um saco, batendo com um martelo de carne.","Ponha no vidro e cubra com a mistura forte.","Feche, etiquete e guarde 15 dias no escuro, sacudindo bem todo dia.","Coe num coador de papel (pode demorar, a resina é grossa) e guarde no âmbar."],
+dose:"10 a 15 gotas num pouco de água, até 3 vezes por dia, nos dias de garganta arranhando. Por até 1 semana.",
+dica:"A própolis gruda em tudo. Use um vidro e uma colher só para ela, e limpe com álcool, não com água.",
+cuidado:"Quem tem alergia a picada de abelha, a mel ou a pólen pode ter alergia forte à própolis — teste antes 2 gotas no antebraço e espere um dia. Quem tem asma, cuidado. Grávida, quem amamenta e criança não usam a versão com álcool.",
+medico:"Inchaço na boca, na língua ou nos olhos, ou falta de ar depois de usar: é alergia grave. Ligue 192.",
+alertas:["alcool","alergia","gravida","crianca"]});
+
+R.push({p:4,id:"t-tomilho",nome:"Tintura de tomilho",sub:"o tempero que acalma a tosse",tipo:"Tintura",mom:["qualquer"],ico:"🌿",
+uso:"O tomilho é tempero de cozinha e, ao mesmo tempo, uma das plantas mais usadas na Europa para tosse seca e de irritação. Fica uma tintura perfumada, que vai bem com mel.",
+ing:["20 g de tomilho seco (umas 8 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha o tomilho no vidro.","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar."],
+dose:"15 a 20 gotas numa xícara de água morna com mel, até 3 vezes por dia, por até 1 semana.",
+dica:"Tomilho e guaco juntos: 10 gotas de cada na mesma xícara para a tosse de inverno.",
+cuidado:"Grávida não usa a tintura. Quem tem alergia a orégano, alecrim ou manjericão (mesma família) pode ter alergia ao tomilho. Quem tem problema de tireoide fala com o médico. Mel: nunca para bebê com menos de 1 ano.",
+medico:"Tosse que dura mais de 2 semanas, febre, falta de ar ou chiado: procure o médico.",
+alertas:["alcool","gravida","alergia","tireoide","bebe"]});
+
+R.push({p:4,id:"t-roma",nome:"Tintura de casca de romã — só para gargarejo",sub:"o gargarejo da vó para a garganta",tipo:"Uso por fora",mom:["qualquer"],ico:"🍎",
+uso:"A casca da romã é adstringente: deixa a boca ‘amarrada’. Por isso a vó fazia gargarejo com ela quando a garganta inflamava. A tintura deixa esse gargarejo pronto o ano inteiro. É só para gargarejar e cuspir.",
+ing:["20 g de casca de romã seca, em pedacinhos","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Seque a casca da romã à sombra por uns dias (ou compre seca) e quebre em pedaços.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar, com o rótulo bem visível: SÓ GARGAREJO."],
+dose:"30 gotas em meio copo de água morna. Gargareje bem e cuspa. Até 3 vezes por dia.",
+dica:"Escreva ‘NÃO BEBER’ no rótulo, em letra grande, para ninguém da casa confundir.",
+cuidado:"NÃO ENGOLIR. A casca de romã em quantidade faz mal por dentro. Não faça em criança que ainda não sabe gargarejar e cuspir. Grávida não usa.",
+medico:"Garganta com placas brancas, febre alta, dificuldade de engolir ou de abrir a boca: é caso de médico, pode precisar de antibiótico.",
+alertas:["externo","crianca","gravida"]});
+
+/* ===== PARTE 5 — USO POR FORA ===== */
+P.push({n:5,e:"🦵",t:"Os vidrinhos de passar — fricção, pancada e pele",
+intro:"Nem todo vidrinho é de beber. Os antigos tinham também os de passar: o álcool de alecrim para as pernas cansadas, a arnica para a pancada, a calêndula para a pele. TODOS desta parte são só por fora, na pele inteira, sem ferida. Guarde separado dos vidros de beber e escreva no rótulo: USO EXTERNO."});
+
+R.push({p:5,id:"t-arnica",nome:"Tintura de arnica",sub:"para pancada e mancha roxa — NUNCA se bebe",tipo:"Uso por fora",mom:["qualquer"],ico:"🌼",
+uso:"A arnica é a planta da pancada: a criança bateu a perna, o adulto torceu o pé, apareceu a mancha roxa. A compressa de tintura de arnica é o costume mais conhecido para essas horas.",
+ing:["20 g de flor de arnica seca","100 ml da mistura de tintura","1 vidro de boca larga","Para usar: um pano limpo e água fria"],
+passos:["Ponha as flores no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO — NÃO BEBER.","Para usar: 1 colher de sopa da tintura em meio copo de água fria. Molhe o pano, torça e ponha na pancada por 15 minutos."],
+dose:"Compressa 2 a 3 vezes por dia, só nos primeiros dias depois da pancada.",
+dica:"Nas primeiras horas, gelo primeiro (enrolado num pano). Depois, a compressa de arnica.",
+cuidado:"ARNICA NUNCA SE BEBE: por dentro é venenosa. Só em pele inteira: nada de corte, arranhão ou ferida aberta. Quem tem alergia a margarida e camomila pode ter alergia. Não use pura, sempre diluída na água. Criança pequena e grávida: só com o médico.",
+medico:"Inchaço grande, dor forte que não deixa pisar, deformação ou pancada na cabeça: é pronto-socorro, pode ter fratura.",
+alertas:["externo","alergia","crianca","gravida"]});
+
+R.push({p:5,id:"t-alecrim",nome:"Álcool de alecrim",sub:"a fricção das pernas cansadas",tipo:"Uso por fora",mom:["noite"],ico:"🌿",
+uso:"O álcool de alecrim é a fricção clássica das avós: no fim do dia, uma massagem nas pernas, nos pés e nas costas com o vidrinho cheiroso. O que alivia é a massagem, o cheiro bom e a sensação de frescor do álcool na pele.",
+ing:["Ramos de alecrim fresco para encher meio vidro (ou 20 g do seco)","Álcool de cereais misturado (o de beber serve; aqui pode ser mais fraco: metade álcool, metade água)","1 vidro de boca larga"],
+passos:["Ponha o alecrim no vidro e cubra com o álcool.","Feche, etiquete e deixe 15 dias no escuro, sacudindo todo dia.","Coe e guarde num frasco com bico ou borrifador, com o rótulo: USO EXTERNO.","Para usar: espalhe nas mãos e massageie as pernas de baixo para cima, devagar."],
+dose:"Uma massagem à noite, nos dias de perna cansada.",
+dica:"O segredo é a massagem de baixo para cima, do tornozelo para o joelho, com a perna um pouco levantada. O alecrim deixa o cheiro e o momento mais gostosos.",
+cuidado:"Só por fora e em pele inteira: arde em ferida e em pele rachada. Longe dos olhos. Quem tem pele sensível testa antes num pedacinho. Álcool pega fogo: não use perto de vela ou fogão. Não passe em bebê.",
+medico:"Perna inchada de um lado só, vermelha, quente e doendo (principalmente a batata da perna) pode ser trombose: vá ao pronto-socorro.",
+alertas:["externo","alergia","crianca"]});
+
+R.push({p:5,id:"t-baleeira",nome:"Tintura de erva-baleeira",sub:"a planta da praia para dor no corpo",tipo:"Uso por fora",mom:["qualquer"],ico:"🌳",
+uso:"A erva-baleeira é um arbusto do litoral brasileiro que os pescadores usavam em dor muscular e pancada. Ela é tão conhecida que virou remédio de farmácia. Em casa, se usa a tintura em fricção sobre o músculo dolorido.",
+ing:["20 g de folha de erva-baleeira seca","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as folhas secas no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO.","Para usar: algumas gotas na palma da mão e massageie o lugar dolorido."],
+dose:"Fricção 2 a 3 vezes por dia, por alguns dias.",
+dica:"Misture umas gotas com um pouco de óleo de cozinha ou de coco na mão: a massagem desliza melhor e o álcool resseca menos a pele.",
+cuidado:"Só por fora e em pele inteira. Quem tem alergia de pele, teste antes. Grávida e criança, só com o médico. Não use em machucado aberto.",
+medico:"Dor nas costas que desce para a perna com formigamento, perda de força, ou dor com febre: procure o médico.",
+alertas:["externo","alergia","gravida","crianca"]});
+
+R.push({p:5,id:"t-calendula",nome:"Tintura de calêndula",sub:"para a pele irritada e vermelha",tipo:"Uso por fora",mom:["qualquer"],ico:"🌻",
+uso:"A calêndula, a florzinha alaranjada, é a planta da pele: assadura, pele irritada, vermelhidão. A tintura diluída na água vira uma compressa que acalma a pele.",
+ing:["20 g de flor de calêndula seca","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as flores no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO.","Para usar: 1 colher de chá em meio copo de água fervida e fria. Molhe um algodão ou pano e aplique na pele."],
+dose:"Compressa 2 vezes por dia, enquanto a pele estiver irritada.",
+dica:"Pura, o álcool arde e resseca. Sempre diluída na água fria.",
+cuidado:"Só por fora, em pele inteira ou só irritada: nada de ferida aberta, queimadura com bolha estourada ou mucosa. Quem tem alergia a margarida e camomila pode ter alergia. Em bebê, não use a tintura: converse com o pediatra.",
+medico:"Pele com pus, vermelhidão que se espalha, febre, ou mancha que muda de cor e tamanho: procure o médico.",
+alertas:["externo","alergia","crianca"]});
+
+R.push({p:5,id:"t-cravo-repelente",nome:"Álcool de cravo para o mosquito",sub:"o costume do cravo no álcool",tipo:"Uso por fora",mom:["noite"],ico:"🦟",
+uso:"O cravo-da-índia no álcool é um costume muito espalhado para espantar mosquito: o cheiro forte do cravo incomoda o bicho. Funciona por pouco tempo, então é coisa de casa, para a varanda à noite.",
+ing:["10 g de cravo-da-índia (umas 2 colheres de sopa)","100 ml de álcool de cereais misturado (metade álcool, metade água)","Frasco com borrifador"],
+passos:["Ponha o cravo no vidro com o álcool.","Feche e deixe 7 dias no escuro, sacudindo todo dia.","Coe e passe para o borrifador, com o rótulo: USO EXTERNO.","Para usar: borrife nos braços e pernas, longe do rosto."],
+dose:"Reaplique a cada hora, se precisar: o efeito passa rápido.",
+dica:"Funciona melhor nos cantos da casa e na roupa do que na pele. Um pratinho com cravos espetados em meia laranja na mesa também ajuda.",
+cuidado:"Não substitui repelente de farmácia: em área de dengue, zika ou chikungunya, use o repelente aprovado e telas. Não use em bebê, nem perto dos olhos e da boca. Pode irritar pele sensível. Álcool pega fogo.",
+medico:"Febre alta com dor no corpo, atrás dos olhos ou manchas na pele, em época de dengue: procure o posto de saúde.",
+alertas:["externo","crianca","alergia"]});
+
+/* ===== PARTE 6 — A FORÇA DA DESPENSA ===== */
+P.push({n:6,e:"🧡",t:"Os vidrinhos da despensa — as raízes e cascas de força",
+intro:"Cúrcuma, canela, casca de laranja: coisas que já estão na despensa e que os antigos também guardavam em vidrinho. São plantas de tempero, que vão bem pingadas no chá, no suco ou na água morna. São apoio do dia a dia, para quem gosta de cuidar do corpo com o que tem em casa — nunca no lugar do remédio."});
+
+R.push({p:6,id:"t-curcuma",nome:"Tintura de cúrcuma (açafrão-da-terra)",sub:"a raiz amarela das juntas",tipo:"Tintura",mom:["manha"],ico:"🟠",
+uso:"A cúrcuma, que o povo chama de açafrão-da-terra, é a raiz amarela muito estudada pela fama de ajudar nas inflamações. A tradição usa para junta dura e corpo dolorido. Na tintura, a cor fica linda, e o álcool puxa bem o que a água sozinha não puxa.",
+ing:["20 g de cúrcuma seca em pedacinhos ou em pó (umas 3 colheres de sopa do pó)","100 ml da mistura de tintura","1 pitada de pimenta-do-reino moída (opcional)","1 vidro de boca larga"],
+passos:["Ponha a cúrcuma no vidro (e a pitada de pimenta, se quiser).","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe num coador de papel (o pó é fino) e guarde no âmbar."],
+dose:"20 gotas num copo de suco ou água, de manhã, depois do café. Use por até 4 semanas e descanse 1.",
+dica:"A cúrcuma mancha tudo de amarelo: pano, pia, unha. Use luva e coador de papel. A pimenta-do-reino é costume antigo para ‘ajudar a cúrcuma a pegar’.",
+cuidado:"Quem tem pedra na vesícula não usa. Quem usa anticoagulante, fale com o médico: ela afina um pouco o sangue. Pode baixar o açúcar: quem é diabético e toma remédio avisa o médico. Quem tem gastrite pode sentir. Grávida não usa a tintura.",
+medico:"Junta quente, vermelha, muito inchada, ou dor que não passa: procure o médico. Pele amarelada: pare e vá ao médico.",
+alertas:["alcool","vesicula","anticoag","diabetes","gastrite","gravida"]});
+
+R.push({p:6,id:"t-canela",nome:"Tintura de canela",sub:"o perfume do fim do almoço",tipo:"Tintura",mom:["tarde"],ico:"🪵",
+uso:"A canela em pau é o cheiro da casa da vó. A tradição usa depois do almoço, para a digestão e como uma ajudinha leve no açúcar do dia a dia. Leve mesmo: é tempero, não é remédio de diabetes.",
+ing:["20 g de canela em pau quebrada (uns 4 a 5 paus)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Quebre os paus de canela em pedacinhos.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar."],
+dose:"15 gotas num chá ou no café, depois do almoço. Por até 4 semanas, e descanse.",
+dica:"Pingue no café da tarde: dá aquele cheiro de canela sem precisar de açúcar.",
+cuidado:"Quem é diabético não troca o remédio pela canela: continue com o que o médico mandou e meça em casa. A canela comum (cássia) em quantidade pode fazer mal ao fígado: fique na medida e dê descanso. Quem usa anticoagulante, fale com o médico. Grávida não usa a tintura.",
+medico:"Açúcar muito alto ou muito baixo, sede demais, tontura, suor frio: procure o médico.",
+alertas:["alcool","diabetes","anticoag","figado","gravida"]});
+
+R.push({p:6,id:"t-amargo-laranja",nome:"O amargo de casca de laranja",sub:"o aperitivo amargo da vó",tipo:"Tintura",mom:["tarde"],ico:"🍊",
+uso:"Antes do almoço, em muita casa antiga, se tomava umas gotas de ‘amargo’ para abrir o apetite e preparar o estômago. A base era casca de laranja seca, com um pouco de gengibre e erva-doce. É o vidrinho mais cheiroso do livro.",
+ing:["10 g de casca de laranja seca (de 2 laranjas, só a parte de fora, sem o branco)","5 g de gengibre seco ou 10 g do fresco em rodelas","5 g de semente de erva-doce amassada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Lave bem as laranjas, tire só a casca de fora com descascador e seque na sombra por 2 a 3 dias.","Ponha a casca, o gengibre e a erva-doce no vidro.","Cubra com a mistura e feche.","15 dias no escuro sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"10 a 15 gotas em meio copo de água, 15 minutos antes do almoço.",
+dica:"Prefira laranja orgânica ou de quintal: a casca de laranja de mercado pode ter agrotóxico e cera. Se for de mercado, lave com escovinha e água morna.",
+cuidado:"Quem tem gastrite ou refluxo pode sentir queimação com amargo antes da comida: use depois, ou não use. Gengibre: atenção para quem usa anticoagulante. Grávida não usa a tintura.",
+medico:"Falta de apetite que dura semanas, com emagrecimento sem explicação: procure o médico.",
+alertas:["alcool","gastrite","anticoag","gravida"]});
+
+/* ===== PARTE 7 — AS GARRAFADAS ===== */
+P.push({n:7,e:"🍾",t:"As garrafadas — o costume da cachaça com raiz",
+intro:"A garrafada é a avó da tintura: raízes, cascas e ervas deixadas na cachaça ou no vinho, numa garrafa guardada no canto da cozinha. É um costume forte do Norte, do Nordeste e do interior. Aqui você aprende o costume com juízo: só com plantas conhecidas, medida certa e cuidado — e por que nunca comprar garrafada de procedência desconhecida."});
+
+R.push({p:7,id:"g-seguranca",nome:"A garrafada dos antigos — e o perigo da garrafada de feira",sub:"leia antes de fazer qualquer garrafada",tipo:"Garrafada",mom:["qualquer"],ico:"⚠️",
+uso:"A garrafada de verdade era feita em casa, por quem conhecia cada raiz. Hoje se vende muita garrafada pronta em feira e pela internet, sem rótulo, prometendo curar de tudo. A Anvisa já achou garrafada com planta tóxica, com mofo e até com remédio de farmácia escondido dentro. Por isso a regra dos antigos vale mais que nunca: só tome o que você sabe o que é.",
+ing:["Só plantas que você conhece e comprou de lugar de confiança","Cachaça boa (ou vinho, para as de tomar logo)","Garrafa de vidro limpa, com tampa"],
+passos:["Nunca compre garrafada sem rótulo, sem dizer as plantas e sem data.","Desconfie de quem promete curar câncer, diabetes, pressão ou ‘todas as doenças’: isso não existe.","Faça em casa só as receitas deste livro, com plantas que você reconhece.","Escreva na garrafa: o que tem dentro, a data e a medida.","Garrafada na cachaça: dura até 1 ano. No vinho: guarde na geladeira e use em até 1 mês."],
+dose:"Garrafada se toma às colheres, não aos copos: 1 colher de chá (5 ml) num pouco de água ou de chá quente, como diz cada receita.",
+dica:"A garrafada é forte de álcool. Usar numa xícara de água quente e esperar uns minutos deixa evaporar parte dele, como os antigos faziam no inverno.",
+cuidado:"Garrafada é bebida alcoólica: não é para criança, grávida, quem amamenta, quem vai dirigir, quem toma remédio de tarja preta, metronidazol, dissulfiram ou está largando a bebida. Garrafada não substitui tratamento de doença nenhuma.",
+medico:"Se alguém da família tomou garrafada de feira e passou mal (vômito, dor de barriga, pele amarela, confusão), procure atendimento levando a garrafa. CEATOX: 0800 722 6001.",
+alertas:["alcool","gravida","crianca","sedativo","figado"]});
+
+R.push({p:7,id:"g-inverno",nome:"Garrafada quente do inverno",sub:"gengibre, canela, cravo e laranja na cachaça",tipo:"Garrafada",mom:["noite"],ico:"🔥",
+uso:"É a garrafada das noites frias: o gengibre, a canela, o cravo e a casca de laranja na cachaça, para pingar numa caneca de chá quente e esquentar o corpo antes de deitar. É mais costume de aconchego do que de remédio.",
+ing:["1 pedaço de gengibre do tamanho de um dedo, em rodelas","2 paus de canela","1 colher de sopa de cravo-da-índia","Casca de 1 laranja (só a parte de fora), seca","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Ponha o gengibre, a canela, o cravo e a casca de laranja na garrafa.","Cubra com a cachaça e tampe.","Escreva na garrafa: o que tem e a data.","Deixe 15 dias no escuro, sacudindo de vez em quando.","Pode coar ou deixar as especiarias dentro (o gosto vai ficando mais forte)."],
+dose:"1 colher de chá numa caneca de chá quente (de erva-cidreira ou capim-santo), à noite, nos dias frios. No máximo 1 vez por dia.",
+dica:"Para quem não toma álcool, o mesmo trio — gengibre, canela e cravo — fervido na água com a casca de laranja vira um chá quente que perfuma a casa.",
+cuidado:"É bebida alcoólica: só para adulto, e nunca para quem não pode beber. Gengibre, canela e cravo juntos afinam um pouco o sangue: quem usa anticoagulante não toma. Quem tem gastrite pode sentir.",
+medico:"Gripe com febre alta, falta de ar ou que não melhora em 3 dias: procure o médico. Garrafada não trata gripe.",
+alertas:["alcool","anticoag","gastrite","gravida","crianca"]});
+
+R.push({p:7,id:"g-amarga",nome:"Garrafada amarga da digestão",sub:"carqueja, boldo e casca de laranja",tipo:"Garrafada",mom:["tarde"],ico:"🌵",
+uso:"A garrafada amarga é a do armário da cozinha, para depois da feijoada e do churrasco. Os amargos juntos — carqueja e boldo — com a casca de laranja para perfumar. Um pouco basta.",
+ing:["2 colheres de sopa de carqueja seca","2 colheres de sopa de folha de boldo seca","Casca de 1 laranja (só a parte de fora), seca","1 colher de sopa de semente de erva-doce","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Ponha as ervas e a casca na garrafa.","Cubra com a cachaça e tampe.","Escreva na garrafa: o que tem e a data.","Deixe 15 dias no escuro, sacudindo de vez em quando.","Coe e volte para a garrafa limpa."],
+dose:"1 colher de chá em meio copo de água, depois da refeição pesada. Só nos dias de excesso, no máximo 1 semana seguida.",
+dica:"É muito amarga. Se quiser, pingue numa xícara de chá de erva-doce em vez de água.",
+cuidado:"Grávida e quem amamenta não tomam de jeito nenhum (boldo e carqueja). Quem tem pedra na vesícula ou doença de fígado não usa. Pode baixar o açúcar e a pressão: diabético e hipertenso que tomam remédio ficam atentos. É bebida alcoólica.",
+medico:"Dor forte na barriga do lado direito, pele ou olho amarelado, urina escura: pare e procure o médico.",
+alertas:["alcool","gravida","vesicula","figado","diabetes","pressao"]});
+
+/* ============================================================
+   OS 4 PRESENTES (bônus dentro do app)
+   b:1 A Farmacinha Sem Álcool
+   b:2 Do Quintal pro Vidrinho
+   b:3 Vidrinhos de Presente
+   b:4 Não Jogue Fora
+   ============================================================ */
+
+/* ===== PRESENTE 1 — A FARMACINHA SEM ÁLCOOL ===== */
+P.push({n:8,b:1,e:"👨‍👩‍👧",t:"A Farmacinha Sem Álcool — para quem não pode",
+intro:"Tem gente na casa que não pode tomar álcool, nem um pouquinho: quem está largando a bebida, quem toma certos remédios, quem simplesmente não quer. Para eles, os antigos tinham outros jeitos de guardar a força da erva: no mel, no vinagre, na glicerina e no gelo. Aqui estão esses jeitos, e a tabela de quem pode usar o quê.",
+lab:{dose:"⏱️ Medida e validade"}});
+
+R.push({p:8,id:"s-tabela",nome:"Quem pode e quem não pode — a tabela da casa",sub:"leia antes de dar qualquer vidrinho",tipo:"Sem álcool",mom:["qualquer"],ico:"📋",
+uso:"Cada pessoa da casa pede um cuidado. Esta tabela resume quem pode tomar a tintura com álcool, quem deve ficar nas versões sem álcool e quem só usa qualquer coisa depois de falar com o médico.",
+ing:["Adulto saudável: tintura com álcool, glicerito, oximel, mel de ervas ou cubinho — pode todos.","Quem não pode beber (está largando a bebida, toma dissulfiram, metronidazol ou remédio controlado): só os sem álcool.","Idoso que toma muitos remédios: prefira os sem álcool e mostre a lista ao médico.","Grávida e quem amamenta: só o que o médico liberar, de preferência o chá ou o cubinho.","Criança: nunca tintura com álcool. Os sem álcool, só com o pediatra.","Bebê com menos de 1 ano: nada com mel, nunca. Nada de vidrinho sem o pediatra."],
+passos:["Antes de começar, veja na receita da planta os cuidados dela: a versão sem álcool tira o álcool, mas não tira os cuidados da planta.","Escolha o jeito sem álcool que combina com a pessoa (veja as receitas desta parte).","Faça uma planta de cada vez, sempre começando pela menor medida."],
+dose:"Vale a medida de cada receita sem álcool desta parte.",
+dica:"Grude esta tabela na porta do armário dos vidrinhos. Na hora da pressa, ninguém erra.",
+cuidado:"Sem álcool não quer dizer sem risco: boldo continua proibido para grávida, guaco continua perigoso com anticoagulante, mulungu continua forte. Leia sempre os cuidados da planta.",
+medico:"Na dúvida sobre criança, grávida ou idoso com muitos remédios, pergunte ao médico ou ao farmacêutico do posto antes.",
+alertas:["gravida","crianca","bebe"]});
+
+R.push({p:8,id:"s-glicerito",nome:"Glicerito — a tintura sem álcool",sub:"a erva guardada na glicerina",tipo:"Sem álcool",mom:["qualquer"],ico:"🫙",
+uso:"A glicerina vegetal é um líquido grosso e adocicado, que também puxa a força das plantas e conserva, só que sem álcool. O glicerito é mais fraquinho que a tintura e tem gosto doce, por isso é o preferido para quem não pode álcool.",
+ing:["20 g da erva seca (a mesma medida da tintura)","75 ml de glicerina vegetal bidestilada (a de uso alimentício, ‘USP’, de farmácia de manipulação)","25 ml de água filtrada fervida e fria","1 vidro de boca larga, bem limpo e seco"],
+passos:["Misture a glicerina com a água no vidro.","Ponha a erva picada e mexa bem com uma colher limpa.","Feche, etiquete com nome e data e guarde no escuro.","Sacuda todo dia por 3 semanas (a glicerina puxa mais devagar que o álcool).","Coe espremendo bem e guarde em vidro âmbar, de preferência na geladeira."],
+dose:"Como é mais fraco, a medida é maior: 30 a 40 gotas (meia colher de chá) em água, de 1 a 3 vezes por dia, para adulto. Dura uns 6 meses na geladeira.",
+dica:"Use só glicerina vegetal alimentícia. A glicerina de sabonete artesanal ou a ‘glicerina líquida’ de cosmético não servem para tomar.",
+cuidado:"Glicerina em excesso solta o intestino. Quem é diabético: a glicerina tem caloria, conte na alimentação. Se aparecer mofo, cheiro azedo ou espuma, jogue fora. Os cuidados da planta continuam valendo.",
+medico:"Diarreia forte ou enjoo depois de tomar: pare e procure o médico se não passar.",
+alertas:["diabetes"]});
+
+R.push({p:8,id:"s-oximel",nome:"Oximel — o vinagre de mel com ervas",sub:"o remédio de vinagre e mel dos mais antigos",tipo:"Sem álcool",mom:["qualquer"],ico:"🍯",
+uso:"O oximel é um dos preparos mais antigos que existem: vinagre e mel, meio a meio, com ervas. O vinagre puxa a força da planta e o mel adoça e conserva. Fica um xaropinho agridoce, muito usado no inverno com tomilho, gengibre e alecrim.",
+ing:["20 g de erva seca (tomilho, gengibre, alecrim ou hortelã)","100 ml de vinagre de maçã","100 ml de mel puro","1 vidro de boca larga com tampa de plástico (o vinagre enferruja tampa de metal)"],
+passos:["Ponha a erva no vidro e cubra com o vinagre.","Feche, etiquete e deixe 15 dias no escuro, sacudindo todo dia.","Coe espremendo bem.","Misture o vinagre coado com o mel até ficar homogêneo.","Guarde em vidro limpo, na geladeira."],
+dose:"1 colher de chá em meio copo de água morna, até 3 vezes por dia. Dura 3 meses na geladeira.",
+dica:"Se a tampa do vidro for de metal, ponha um pedaço de plástico filme entre o vidro e a tampa.",
+cuidado:"Mel NUNCA para bebê com menos de 1 ano. O vinagre pode incomodar quem tem gastrite, azia ou refluxo, e os dentes: tome sempre diluído e bocheche água depois. Quem é diabético: tem mel, conte na alimentação.",
+medico:"Queimação forte no estômago depois de tomar: pare. Se não passar, procure o médico.",
+alertas:["bebe","gastrite","diabetes"]});
+
+R.push({p:8,id:"s-mel-ervas",nome:"Mel de ervas",sub:"a erva seca guardada dentro do mel",tipo:"Sem álcool",mom:["qualquer"],ico:"🐝",
+uso:"É o jeito mais simples de todos: a erva seca dentro do pote de mel por duas semanas. O mel fica perfumado e vira o adoçante do chá da garganta. Os antigos faziam com tomilho, gengibre seco e casca de laranja.",
+ing:["1 pote de 250 g de mel puro","2 colheres de sopa de erva SECA (tomilho, gengibre seco em lascas ou casca de laranja seca)","1 vidro limpo e bem seco"],
+passos:["Ponha a erva seca no fundo do vidro.","Cubra com o mel (se estiver duro, amorne o pote em banho-maria morno, sem ferver).","Mexa com uma colher limpa e seca para soltar as bolhas.","Tampe e deixe 2 semanas num canto da cozinha, virando o vidro de vez em quando.","Pode coar (amornando) ou deixar a erva dentro."],
+dose:"1 colher de chá no chá morno ou direto na colher, quando a garganta arranha. Dura meses fora da geladeira, se a erva for seca.",
+dica:"Só erva SECA. Erva fresca solta água e o mel fermenta e estraga.",
+cuidado:"Mel NUNCA para bebê com menos de 1 ano. Diabético: mel é açúcar, conte na alimentação. Os cuidados da planta continuam valendo.",
+medico:"Garganta com febre, placas brancas ou dificuldade de engolir: procure o médico.",
+alertas:["bebe","diabetes"]});
+
+R.push({p:8,id:"s-cubinhos",nome:"Chá concentrado em cubinhos de gelo",sub:"a farmacinha no congelador",tipo:"Sem álcool",mom:["qualquer"],ico:"🧊",
+uso:"Quando a casa não quer nada com álcool, nem glicerina, nem mel, os cubinhos de chá forte congelado são a solução. Faz-se o chá bem concentrado, congela na forma de gelo e, na hora, é só pôr um cubinho numa xícara de água quente.",
+ing:["4 colheres de sopa da erva seca (ou 2 punhados da fresca)","2 xícaras de água","1 forma de gelo limpa e um saquinho para guardar"],
+passos:["Ferva a água, desligue o fogo e jogue a erva (para folha e flor). Raiz e casca: ferva junto por 5 minutos.","Tampe e deixe abafar 15 minutos.","Coe, espere esfriar e encha a forma de gelo.","Congele, desenforme e guarde os cubinhos num saquinho com o nome da erva e a data."],
+dose:"1 cubinho numa xícara de água quente, até 3 vezes por dia. Dura 3 meses no congelador.",
+dica:"Cada cubinho equivale a mais ou menos uma xícara de chá normal. É ótimo para camomila, cidreira, erva-doce e hortelã.",
+cuidado:"Não deixe o chá pronto fora da geladeira de um dia para o outro: estraga. Os cuidados de cada planta continuam valendo. Para criança, só com o pediatra.",
+medico:"Os mesmos sinais de alerta da receita de cada planta.",
+alertas:["crianca"]});
+
+R.push({p:8,id:"s-trocar",nome:"Como trocar qualquer tintura deste livro pela versão sem álcool",sub:"a regra de conversão",tipo:"Sem álcool",mom:["qualquer"],ico:"🔁",
+uso:"Toda tintura deste livro tem a sua versão sem álcool. A planta e a medida da erva são as mesmas: o que muda é o líquido, o tempo de molho e o tanto de gotas.",
+ing:["Tintura (álcool) → Glicerito: mesma erva, 75 ml de glicerina + 25 ml de água, 3 semanas, 30 a 40 gotas","Tintura (álcool) → Oximel: mesma erva no vinagre, depois metade mel, 1 colher de chá","Tintura (álcool) → Cubinho: 4 colheres de erva para 2 xícaras de água, 1 cubinho","Tintura de USO EXTERNO (arnica, calêndula, alecrim): o glicerito de calêndula e o chá frio em compressa funcionam bem"],
+passos:["Abra a receita da planta que você quer e leia os cuidados dela.","Escolha o jeito sem álcool da lista acima.","Siga a receita daquele jeito, nesta mesma parte.","Escreva no rótulo ‘SEM ÁLCOOL’ e o jeito (glicerito, oximel ou cubinho)."],
+dose:"A medida do jeito escolhido.",
+dica:"Para quem toma o vidrinho todo dia, o glicerito é o mais prático. Para quem usa às vezes, os cubinhos.",
+cuidado:"Mulungu, boldo, carqueja e guaco continuam fortes sem álcool. A arnica continua NUNCA podendo ser bebida, em nenhuma versão.",
+medico:"Na dúvida, pergunte ao farmacêutico ou ao médico.",
+alertas:[]});
+
+/* ===== PRESENTE 2 — DO QUINTAL PRO VIDRINHO ===== */
+P.push({n:9,b:2,e:"🪴",t:"Do Quintal pro Vidrinho — plante, colha e guarde",
+intro:"O melhor vidrinho é o da planta que você mesmo plantou. Aqui estão as ervas mais fáceis de ter num canteiro ou num vaso na janela, com o jeito de plantar, quando colher e como secar. Com um cantinho de terra, você faz o estoque do ano inteiro.",
+lab:{uso:"Sobre a planta",ing:"Onde e como plantar",passos:"Do plantio à colheita",dose:"🗓️ Quando colher e como guardar",cuidado:"⚠️ Atenção"}});
+
+R.push({p:9,id:"q-secar",nome:"Como secar e guardar as ervas",sub:"o segredo do estoque do ano",tipo:"Do quintal",mom:["qualquer"],ico:"🧺",
+uso:"Erva bem seca dura um ano no pote e vale para chá, tintura e tempero. Erva mal seca mofa em semanas. Os antigos secavam na sombra, em lugar ventilado, nunca no sol forte, que ‘queima’ o cheiro.",
+ing:["Ervas colhidas de manhã, depois que o orvalho secou","Barbante ou peneira, ou um pano limpo","Potes de vidro com tampa, bem secos, e etiqueta"],
+passos:["Não lave a erva que está limpa. Se precisar, passe um pano úmido e deixe secar bem antes.","Folhas e ramos: amarre em maços pequenos e pendure de cabeça para baixo, na sombra, em lugar arejado.","Flores e folhas soltas: espalhe numa peneira ou pano, em camada fina, na sombra, virando todo dia.","Está seca quando a folha quebra estalando entre os dedos (de 5 a 15 dias, conforme o tempo).","Guarde em pote de vidro fechado, longe da luz, com o nome e a data."],
+dose:"Erva seca guardada direitinho dura 1 ano. Depois disso, perde o cheiro: troque.",
+dica:"Pressa? Ponha as folhas num prato com papel-toalha e leve ao micro-ondas por 30 segundos, várias vezes, mexendo, até ficarem quebradiças.",
+cuidado:"Se a erva escureceu, ficou com pó branco ou cheiro de mofo, jogue fora. Nunca guarde erva ainda mole no pote.",
+alertas:[]});
+
+R.push({p:9,id:"q-hortela",nome:"Hortelã",sub:"a mais fácil de todas",tipo:"Do quintal",mom:["qualquer"],ico:"🌱",
+uso:"A hortelã pega até de galho no copo d'água. Espalha muito, por isso o melhor é plantar em vaso, para ela não tomar o canteiro todo.",
+ing:["Vaso médio ou jardineira, com furo embaixo","Terra boa de jardim com um pouco de esterco curtido","Meia-sombra: 3 a 4 horas de sol por dia","Água: terra sempre úmida, nunca encharcada"],
+passos:["Ponha um galho de hortelã num copo d'água até soltar raiz (uma semana).","Plante no vaso com a raiz para baixo.","Regue sempre que a terra secar por cima.","Corte as pontas sempre: quanto mais corta, mais ela enche."],
+dose:"Pode colher sempre, a partir de 1 mês. Para secar, colha antes de florir, que é quando tem mais cheiro.",
+dica:"Tem várias hortelãs. A hortelã-pimenta tem mais força; a ‘hortelã-de-tempero’ é mais suave.",
+cuidado:"Vaso, sempre: no chão ela vira praga.",
+alertas:[]});
+
+R.push({p:9,id:"q-melissa",nome:"Melissa (erva-cidreira de folha)",sub:"a cidreira de cheiro de limão",tipo:"Do quintal",mom:["qualquer"],ico:"🍋",
+uso:"Planta de folha enrugada com cheiro de limão. Gosta de clima ameno e de rega certinha. É perene: bem cuidada, dura anos.",
+ing:["Vaso médio ou canteiro","Terra boa e fofa","Meia-sombra no verão, sol no inverno","Água: regular, sem encharcar"],
+passos:["Plante muda comprada ou galho enraizado.","Regue 2 a 3 vezes por semana.","Corte os galhos quando começar a florir, para ela soltar folha nova."],
+dose:"Colha de manhã, antes de florir. Seque na sombra: ela perde cheiro rápido no sol.",
+dica:"No calor forte, ela murcha: mude o vaso para a sombra da tarde.",
+cuidado:"Não confunda com a ‘cidreira de capim’ (capim-santo) nem com a lippia (‘cidreira-de-arbusto’): são plantas diferentes.",
+alertas:[]});
+
+R.push({p:9,id:"q-capim",nome:"Capim-santo",sub:"a touceira de cheiro de limão",tipo:"Do quintal",mom:["qualquer"],ico:"🌾",
+uso:"Forma uma touceira grande de folhas compridas. Gosta de sol e calor e quase não dá trabalho.",
+ing:["Canteiro ou vaso grande (ele cresce muito)","Terra comum","Sol pleno","Água: moderada; aguenta um pouco de seca"],
+passos:["Separe um pedaço da touceira com raiz (uma ‘muda’).","Corte as folhas pela metade e plante.","Regue bem nas primeiras semanas, depois só quando a terra secar."],
+dose:"Colha as folhas cortando a uns 10 cm do chão. Seque picadas, na sombra.",
+dica:"Use luva para cortar: a folha corta a mão.",
+cuidado:"Precisa de espaço: em vaso pequeno fica fraco.",
+alertas:[]});
+
+R.push({p:9,id:"q-alecrim",nome:"Alecrim",sub:"o arbusto que gosta de sol e pouca água",tipo:"Do quintal",mom:["qualquer"],ico:"🌿",
+uso:"Arbusto cheiroso, de folha fininha. É planta de sol e terra seca: o que mais mata alecrim é água demais.",
+ing:["Vaso com bastante furo ou canteiro bem drenado","Terra misturada com areia","Sol pleno, o dia todo se puder","Água: pouca, só quando a terra estiver seca"],
+passos:["Plante a muda ou um galho de 10 cm com as folhas de baixo tiradas.","Regue pouco.","Pode os galhos de vez em quando para ele encorpar."],
+dose:"Colha os raminhos o ano inteiro. Seque em maços pendurados.",
+dica:"Galho de alecrim enraíza fincado direto na terra úmida, na sombra, em umas 3 semanas.",
+cuidado:"Prato embaixo do vaso cheio de água apodrece a raiz.",
+alertas:[]});
+
+R.push({p:9,id:"q-camomila",nome:"Camomila",sub:"a flor de plantar no outono",tipo:"Do quintal",mom:["qualquer"],ico:"🌼",
+uso:"Planta anual, de semente: nasce, floresce e morre no mesmo ano. É planta de frio: no Sul e no Sudeste, semeie no outono.",
+ing:["Jardineira ou canteiro","Terra fofa, sem pedra","Sol pleno","Água: regular"],
+passos:["Espalhe as sementinhas por cima da terra, sem enterrar: elas precisam de luz para nascer.","Mantenha úmido com borrifador até nascer (umas 2 semanas).","Afine as mudas, deixando um palmo entre elas."],
+dose:"Colha as flores abertas, de manhã, em dia seco. Seque na peneira, na sombra.",
+dica:"Colhendo as flores sempre, ela solta mais flores.",
+cuidado:"Em lugar muito quente, ela sofre: plante na época fria.",
+alertas:[]});
+
+R.push({p:9,id:"q-calendula",nome:"Calêndula",sub:"a flor alaranjada da pele",tipo:"Do quintal",mom:["qualquer"],ico:"🌻",
+uso:"Flor alaranjada, fácil de semente, que enfeita o canteiro e serve para os vidrinhos da pele.",
+ing:["Canteiro ou vaso médio","Terra comum, fofa","Sol pleno","Água: regular"],
+passos:["Enterre as sementes a 1 cm de fundura, um palmo uma da outra.","Regue até nascer (1 a 2 semanas).","Floresce uns 2 meses depois."],
+dose:"Colha as flores bem abertas, num dia seco. Seque inteiras, na peneira, na sombra.",
+dica:"Deixe algumas flores secarem no pé: as sementes caem e ela nasce de novo sozinha.",
+cuidado:"Cuidado com pulgão: um borrifo de água com sabão neutro resolve.",
+alertas:[]});
+
+R.push({p:9,id:"q-gengibre",nome:"Gengibre",sub:"da raiz do mercado para o vaso",tipo:"Do quintal",mom:["qualquer"],ico:"🫚",
+uso:"Dá para plantar o gengibre comprado na feira. Ele precisa de calor, umidade e uns 8 a 10 meses até a colheita.",
+ing:["Vaso largo e fundo (a raiz cresce para os lados)","Terra fofa e rica em esterco","Meia-sombra","Água: terra úmida, nunca encharcada"],
+passos:["Escolha um pedaço gordo, com ‘olhinhos’ (os brotinhos).","Deixe de molho na água morna de um dia para o outro.","Plante deitado, a 3 dedos de fundura, com os olhinhos para cima.","Regue sempre e espere: o broto demora umas semanas."],
+dose:"Colha quando as folhas amarelarem e secarem (8 a 10 meses). Guarde um pedaço para plantar de novo.",
+dica:"Plante na primavera: ele não gosta de frio.",
+cuidado:"Terra encharcada apodrece a raiz.",
+alertas:[]});
+
+R.push({p:9,id:"q-curcuma",nome:"Cúrcuma (açafrão-da-terra)",sub:"a prima amarela do gengibre",tipo:"Do quintal",mom:["qualquer"],ico:"🟠",
+uso:"Planta-se igualzinho ao gengibre, e dá umas folhas largas muito bonitas. A raiz sai bem laranja.",
+ing:["Vaso largo e fundo ou canteiro","Terra fofa e rica","Meia-sombra","Água: regular"],
+passos:["Plante um pedaço de raiz com brotinhos, deitado, a 3 dedos de fundura.","Regue com regularidade.","No inverno, a parte de cima seca: é normal."],
+dose:"Colha quando a folhagem secar no inverno. Para secar: cozinhe a raiz 15 minutos, corte em lâminas finas e seque na sombra até quebrar.",
+dica:"Use luva para mexer: a raiz mancha as mãos de amarelo por dias.",
+cuidado:"Terra encharcada apodrece a raiz.",
+alertas:[]});
+
+R.push({p:9,id:"q-guaco",nome:"Guaco",sub:"a trepadeira do xarope",tipo:"Do quintal",mom:["qualquer"],ico:"🍃",
+uso:"Trepadeira de folha em forma de coração, de crescimento rápido. Precisa de cerca, grade ou caramanchão para subir.",
+ing:["Canteiro junto de uma cerca ou grade","Terra comum com esterco","Sol ou meia-sombra","Água: regular"],
+passos:["Plante uma estaca (galho de 20 cm) com 2 ou 3 nós enterrados.","Mantenha a terra úmida até brotar.","Guie os ramos para a cerca."],
+dose:"Colha as folhas maduras, de manhã. Seque na sombra, espalhadas.",
+dica:"Cheire a folha amassada: o guaco verdadeiro tem cheiro de baunilha.",
+cuidado:"Compre a muda de quem conhece: tem trepadeira parecida que não é guaco.",
+alertas:[]});
+
+R.push({p:9,id:"q-boldo",nome:"Boldo-de-jardim",sub:"o boldo aveludado das casas",tipo:"Do quintal",mom:["qualquer"],ico:"🌿",
+uso:"O boldo que se tem em casa (o ‘boldo-brasileiro’, de folha grossa e aveludada) pega muito fácil de galho e cresce rápido. É diferente do boldo-do-chile, que vem seco em saquinho.",
+ing:["Canteiro ou vaso grande","Terra comum","Sol ou meia-sombra","Água: regular"],
+passos:["Finque um galho de 20 cm direto na terra úmida.","Regue até pegar (umas 3 semanas).","Pode sempre para não virar um arbusto grande demais."],
+dose:"Colha as folhas o ano inteiro. Elas são grossas: para secar, corte em tiras e seque na sombra, virando todo dia.",
+dica:"Para a tintura com folha fresca de boldo-de-jardim, use a mistura forte (9 pra 1), porque a folha tem muita água.",
+cuidado:"Mesmos cuidados da receita de boldo: grávida não usa.",
+alertas:[]});
+
+/* ===== PRESENTE 3 — VIDRINHOS DE PRESENTE ===== */
+P.push({n:10,b:3,e:"🎁",t:"Vidrinhos de Presente — feitos à mão, para dar com carinho",
+intro:"Presente feito em casa vale mais que comprado. Aqui estão os vidrinhos que os antigos davam no Natal e nas visitas: sal de ervas, açúcar de canela, vinagre temperado, sachê de gaveta. São coisas de cozinha e de casa, que qualquer um pode receber. No fim do livro tem os rótulos para imprimir e colar.",
+lab:{dose:"🎀 Rende e dura",cuidado:"⚠️ Atenção"}});
+
+R.push({p:10,id:"pr-sal-ervas",nome:"Sal de ervas para o tempero",sub:"o vidrinho mais útil da cozinha",tipo:"Presente",mom:["qualquer"],ico:"🧂",
+uso:"Sal grosso batido com ervas secas: tempera carne, legume e arroz com muito mais cheiro e deixa a pessoa usar menos sal.",
+ing:["1 xícara de sal grosso","2 colheres de sopa de alecrim seco","1 colher de sopa de tomilho seco","1 colher de sopa de orégano","1 colher de chá de alho em flocos desidratado (opcional)","Vidrinhos limpos e secos"],
+passos:["Bata tudo no liquidificador em pulsos rápidos, até o sal ficar meio grosso.","Espalhe numa assadeira e deixe secar 1 hora no forno desligado (ainda morno).","Encha os vidrinhos, tampe e cole o rótulo."],
+dose:"Rende uns 4 vidrinhos de 60 g. Dura 6 meses bem fechado.",
+dica:"Amarre um raminho de alecrim seco com barbante no gargalo: fica lindo.",
+cuidado:"Use só ervas e alho SECOS: com fresco, o sal empedra e pode mofar. Para quem tem pressão alta, continua sendo sal: use pouco.",
+alertas:["pressao"]});
+
+R.push({p:10,id:"pr-acucar-canela",nome:"Açúcar de canela e casca de laranja",sub:"para o café, a rabanada e o mingau",tipo:"Presente",mom:["qualquer"],ico:"🍊",
+uso:"Açúcar perfumado com canela e raspa de laranja seca. É o presente mais pedido no Natal: vai na rabanada, no café, no arroz-doce.",
+ing:["2 xícaras de açúcar cristal ou demerara","2 colheres de sopa de canela em pó","Casca de 2 laranjas, ralada e seca","Vidrinhos limpos e secos"],
+passos:["Rale só a parte laranja da casca, sem o branco.","Espalhe num prato e deixe secar 2 dias na sombra (ou 1 hora no forno bem baixo, porta aberta).","Misture com o açúcar e a canela.","Encha os vidrinhos e cole o rótulo."],
+dose:"Rende 3 vidrinhos de 150 g. Dura 6 meses.",
+dica:"Ponha um pau de canela inteiro em pé dentro de cada vidrinho.",
+cuidado:"Diabético: continua sendo açúcar.",
+alertas:["diabetes"]});
+
+R.push({p:10,id:"pr-vinagre",nome:"Vinagre temperado de ervas",sub:"o vinagre bonito da salada",tipo:"Presente",mom:["qualquer"],ico:"🍶",
+uso:"Vinagre de vinho ou de maçã com raminhos de ervas e pimenta dentro da garrafa. Fica bonito na mesa e dá outro gosto à salada.",
+ing:["500 ml de vinagre de vinho branco ou de maçã","2 raminhos de alecrim","2 raminhos de tomilho","1 colher de chá de pimenta-do-reino em grão","1 dente de alho descascado (opcional)","Garrafinhas limpas e secas"],
+passos:["Lave e seque muito bem os raminhos (deixe secar na sombra por 1 dia).","Ponha as ervas, a pimenta e o alho nas garrafinhas.","Cubra com o vinagre até a boca e tampe.","Espere 2 semanas antes de dar: o gosto apura."],
+dose:"Rende 2 garrafinhas de 250 ml. Dura 6 meses fechado. Depois de aberto, guarde na geladeira.",
+dica:"Use tampa de rolha ou de plástico: o vinagre enferruja tampa de metal.",
+cuidado:"Sempre com as ervas totalmente cobertas pelo vinagre. Se turvar, mofar ou cheirar estranho, jogue fora.",
+alertas:[]});
+
+R.push({p:10,id:"pr-azeite",nome:"Azeite aromático — do jeito seguro",sub:"só com ervas secas",tipo:"Presente",mom:["qualquer"],ico:"🫒",
+uso:"Azeite com ervas é lindo de dar, mas tem um perigo que pouca gente conhece: alho cru e ervas frescas no óleo, fora da geladeira, podem criar a toxina do botulismo. Por isso, aqui é do jeito seguro: só ervas e pimentas SECAS.",
+ing:["500 ml de azeite","2 colheres de sopa de ervas SECAS (alecrim, tomilho, orégano)","1 colher de chá de pimenta-calabresa seca ou pimenta-do-reino em grão","Garrafinhas limpas e bem secas"],
+passos:["Ponha as ervas secas e a pimenta nas garrafinhas secas.","Cubra com o azeite.","Tampe e deixe 1 semana antes de usar."],
+dose:"Rende 2 garrafinhas de 250 ml. Use em até 2 meses.",
+dica:"Escreva no rótulo ‘Feito com ervas secas — usar em até 2 meses’.",
+cuidado:"NUNCA ponha alho cru, ervas frescas ou pimenta fresca no azeite para guardar fora da geladeira: risco de botulismo, que é grave. Se quiser com alho fresco, faça na hora, guarde na geladeira e use em até 4 dias.",
+medico:"Visão dupla, pálpebra caída, dificuldade de engolir ou de falar depois de comer conserva caseira: é emergência. Ligue 192.",
+alertas:[]});
+
+R.push({p:10,id:"pr-escalda",nome:"Sal de escalda-pés de alecrim",sub:"o presente do fim do dia",tipo:"Presente",mom:["noite"],ico:"🦶",
+uso:"Sal grosso com alecrim, lavanda e cravo, para jogar na bacia de água morna e descansar os pés à noite. É o presente certo para a mãe, a avó e quem trabalha em pé.",
+ing:["2 xícaras de sal grosso","3 colheres de sopa de alecrim seco","2 colheres de sopa de lavanda seca (opcional)","1 colher de sopa de cravo-da-índia","Vidrinhos ou saquinhos de pano"],
+passos:["Misture tudo numa tigela.","Encha os vidrinhos ou saquinhos.","Cole o rótulo com o modo de usar: ‘2 colheres de sopa numa bacia de água morna, 15 minutos’."],
+dose:"Rende 4 vidrinhos. Dura 1 ano.",
+dica:"Um saquinho de pano amarrado com barbante e um raminho seco por cima vira presente de casamento e de amigo-secreto.",
+cuidado:"Água morna, nunca quente. Diabético e quem tem pé dormente não sente a temperatura: teste a água com o cotovelo e veja os pés depois. Não use com ferida ou micose no pé.",
+medico:"Ferida no pé de diabético que não fecha, ou pé roxo e frio: procure o médico.",
+alertas:["diabetes","alergia"]});
+
+R.push({p:10,id:"pr-sache",nome:"Sachê perfumado para a gaveta",sub:"cravo, canela e alecrim",tipo:"Presente",mom:["qualquer"],ico:"👜",
+uso:"Saquinho de pano com especiarias secas, para pôr na gaveta e no armário. Perfuma a roupa e, dizem os antigos, espanta traça.",
+ing:["Saquinhos de tecido fino (organza, chita, algodão)","Cravo-da-índia, canela em pau quebrada, alecrim seco e casca de laranja seca","Barbante ou fitinha"],
+passos:["Misture as especiarias numa tigela.","Encha os saquinhos até a metade.","Feche bem com barbante e um lacinho."],
+dose:"Cada saquinho perfuma por uns 3 meses. Para reavivar, aperte o saquinho com as mãos.",
+dica:"Uma gota de tintura de cravo ou de alecrim por cima reaviva o cheiro.",
+cuidado:"Não é de comer: mantenha longe de criança pequena e de bicho.",
+alertas:["crianca"]});
+
+R.push({p:10,id:"pr-tintura-presente",nome:"O vidrinho de tintura para dar de presente",sub:"como presentear com responsabilidade",tipo:"Presente",mom:["qualquer"],ico:"🎀",
+uso:"Uma tintura de camomila ou de melissa num vidrinho âmbar com rótulo bonito é um presente que emociona. Mas é presente de adulto para adulto, e precisa ir com o modo de usar e os cuidados.",
+ing:["1 vidrinho âmbar de 30 ml com conta-gotas, cheio da tintura","Rótulo com o nome, a data e a validade (no fim do livro)","Um cartãozinho escrito à mão com a medida e os cuidados da planta"],
+passos:["Escolha uma tintura suave: camomila, melissa, capim-santo ou erva-doce.","Cole o rótulo e amarre o cartãozinho no gargalo.","No cartão, escreva: a medida, ‘contém álcool’ e os cuidados principais (copie da receita).","Entregue na mão e explique."],
+dose:"Um vidrinho de 30 ml rende umas 600 gotas: mais de um mês de uso.",
+dica:"Para quem não toma álcool, dê o glicerito ou o mel de ervas do primeiro presente.",
+cuidado:"Não dê tintura com álcool para grávida, para quem está largando a bebida, para criança nem para quem toma muitos remédios sem saber se pode. Mulungu, guaco e boldo não são para presente.",
+alertas:["alcool","gravida","crianca"]});
+
+/* ===== PRESENTE 4 — NÃO JOGUE FORA ===== */
+P.push({n:11,b:4,e:"♻️",t:"Não Jogue Fora — o que sobra vira vidrinho",
+intro:"Casa de antigo não desperdiçava nada. A casca da laranja virava chá, o gengibre que ia murchar virava estoque, o talo da erva virava tempero. Aqui estão os jeitos de aproveitar o que sobra da feira e da cozinha e de não jogar dinheiro no lixo.",
+lab:{dose:"⏱️ Dura quanto",cuidado:"⚠️ Atenção"}});
+
+R.push({p:11,id:"nj-cascas",nome:"Casca de laranja e de limão",sub:"seque, guarde e use o ano todo",tipo:"Aproveitamento",mom:["qualquer"],ico:"🍋",
+uso:"A casca é a parte mais cheirosa da fruta, e quase todo mundo joga fora. Seca, ela vai no chá, no amargo, no açúcar de presente e no tempero.",
+ing:["Cascas de laranja, tangerina ou limão, bem lavadas","Descascador de legumes","Peneira ou assadeira"],
+passos:["Lave a fruta com escovinha e água morna ANTES de descascar.","Tire só a parte colorida, sem o branco (o branco amarga).","Espalhe na peneira, na sombra, por 2 a 3 dias, até quebrar.","Guarde em pote de vidro fechado, com nome e data."],
+dose:"Seca e bem guardada, dura 6 meses.",
+dica:"Duas tiras de casca seca de laranja num chá de canela fazem o chá mais cheiroso da casa.",
+cuidado:"Fruta de mercado pode ter agrotóxico e cera na casca: lave bem. Se puder, prefira a de quintal ou orgânica.",
+alertas:[]});
+
+R.push({p:11,id:"nj-gengibre",nome:"Gengibre que ia murchar",sub:"congele e rale congelado",tipo:"Aproveitamento",mom:["qualquer"],ico:"🫚",
+uso:"O gengibre murcha e mofa na fruteira. Congelado, ele dura meses, e o melhor: congelado, rala muito mais fácil, sem fiapo.",
+ing:["Gengibre fresco","Saquinho de congelar"],
+passos:["Lave e seque bem o gengibre.","Pode congelar inteiro, com casca, ou já em rodelas.","Na hora de usar, rale congelado mesmo, direto na panela ou no chá.","As pontinhas e cascas que sobram: seque na sombra e use na tintura de gengibre."],
+dose:"Dura 6 meses no congelador.",
+dica:"Rale uma porção, faça bolinhas do tamanho de uma colher de chá e congele na forma de gelo: é só pegar uma.",
+cuidado:"Gengibre mofado, mole ou com cheiro estranho vai para o lixo, não para o congelador.",
+alertas:[]});
+
+R.push({p:11,id:"nj-maco",nome:"Maço de ervas que vai estragar",sub:"salve antes que murche",tipo:"Aproveitamento",mom:["qualquer"],ico:"🌿",
+uso:"Comprou um maço de hortelã, salsa ou manjericão e usou só um pouco? Antes que murche na geladeira, tem três saídas: secar, congelar ou virar tintura.",
+ing:["O maço de ervas que sobrou","Forma de gelo e um pouco de azeite ou água (para congelar)"],
+passos:["Para secar: siga o ‘Como secar e guardar as ervas’ do segundo presente.","Para congelar: pique, encha a forma de gelo até a metade, complete com azeite ou água e congele. Use direto na panela.","Para tintura: hortelã e melissa frescas viram tintura com a mistura forte (veja a Parte 1)."],
+dose:"Seca: 1 ano. Congelada: 3 meses.",
+dica:"Para durar mais na geladeira: ponha o maço em pé num copo com um dedo de água, como flor, e cubra com um saquinho.",
+cuidado:"Erva já escura ou melada não serve para nada disso: vai para a composteira.",
+alertas:[]});
+
+R.push({p:11,id:"nj-talos",nome:"Talos de ervas e de cheiro-verde",sub:"o tempero que ninguém aproveita",tipo:"Aproveitamento",mom:["qualquer"],ico:"🥬",
+uso:"Os talos de salsinha, coentro e manjericão têm tanto gosto quanto a folha. Os antigos picavam fininho e punham no refogado, no feijão e no caldo.",
+ing:["Talos de salsinha, coentro, manjericão","Saquinho de congelar"],
+passos:["Lave e seque os talos.","Pique bem fininho.","Use no refogado na hora, ou congele num saquinho e vá pegando um punhado."],
+dose:"Congelado, dura 3 meses.",
+dica:"Talo de salsa e de coentro na panela do feijão dá um caldo muito mais gostoso.",
+cuidado:"Talo murcho e escuro vai para a composteira.",
+alertas:[]});
+
+R.push({p:11,id:"nj-abacaxi",nome:"Chá gelado de casca de abacaxi",sub:"com gengibre e cravo",tipo:"Aproveitamento",mom:["tarde"],ico:"🍍",
+uso:"A casca do abacaxi tem muito gosto e vira um chá gelado refrescante, com gengibre e cravo, para o calor da tarde. É costume de muita casa do Nordeste.",
+ing:["A casca de 1 abacaxi, muito bem lavada com escovinha","1 pedaço de gengibre","4 cravos","1,5 litro de água"],
+passos:["Lave a casca com escovinha antes de descascar o abacaxi.","Ferva a casca, o gengibre e o cravo na água por 15 minutos.","Desligue, tampe e deixe esfriar.","Coe, adoce se quiser e leve à geladeira."],
+dose:"Guarde na geladeira e tome em até 2 dias.",
+dica:"Fica ótimo com umas folhas de hortelã no copo.",
+cuidado:"Lave a casca muito bem: ela fica no chão da feira e no caminhão. Não deixe fora da geladeira: fermenta. Quem tem gastrite pode sentir a acidez.",
+alertas:["gastrite"]});
+
+R.push({p:11,id:"nj-vinagre-limpeza",nome:"Vinagre de casca de laranja para limpeza",sub:"o limpador cheiroso da casa — não é de beber",tipo:"Aproveitamento",mom:["qualquer"],ico:"🧽",
+uso:"As cascas de laranja de molho no vinagre branco viram um limpador cheiroso para pia, fogão e azulejo. Tira gordura e deixa a cozinha perfumada.",
+ing:["Cascas de 4 ou 5 laranjas","Vinagre de álcool branco (o mais barato)","1 pote de vidro grande","1 borrifador"],
+passos:["Encha o pote com as cascas.","Cubra com o vinagre e tampe.","Deixe 2 semanas num canto escuro.","Coe e misture com a mesma quantidade de água no borrifador. Escreva no frasco: LIMPEZA — NÃO BEBER."],
+dose:"Dura meses.",
+dica:"Não use em mármore, granito e pedra natural: o vinagre mancha.",
+cuidado:"É produto de limpeza: rótulo claro e longe das crianças. Não misture com água sanitária: dá gás tóxico.",
+alertas:["externo","crianca"]});
+
+R.push({p:11,id:"nj-composteira",nome:"A erva que sobra da tintura",sub:"volta para a terra",tipo:"Aproveitamento",mom:["qualquer"],ico:"🪱",
+uso:"Depois de coar a tintura, sobra um bolo de erva encharcada de álcool. Ela não serve para chá, mas serve para a terra, fechando o ciclo do quintal ao vidrinho.",
+ing:["A erva espremida que sobrou da tintura","Um canto da horta, um vaso ou a composteira"],
+passos:["Espalhe a erva num prato, ao ar livre, por 1 ou 2 dias, para o álcool evaporar.","Depois, misture na composteira ou enterre num canto do canteiro."],
+dose:"Em umas semanas, vira terra.",
+dica:"Erva de glicerito e de oximel também pode ir para a composteira (a de mel, enterre bem, senão atrai formiga).",
+cuidado:"Não jogue a erva molhada de álcool direto no vaso da planta: o álcool queima a raiz. Espere evaporar.",
+alertas:[]});
+
+/* ============================================================
+   MOTOR DO EBOOK  —  A Botica dos Antigos
+   Para trocar o nome do narrador, mude a constante abaixo.
+   ============================================================ */
+const NARRADOR="Seu Antônio";
+
+const ALERTAS={
+  alcool:{i:"🍷",t:"Contém álcool: não para quem não pode beber"},
+  externo:{i:"🚫",t:"Só por fora — NÃO BEBER"},
+  gravida:{i:"🤰",t:"Grávidas e quem amamenta"},
+  bebe:{i:"👶",t:"Mel: nunca para bebê com menos de 1 ano"},
+  crianca:{i:"🧒",t:"Crianças"},
+  anticoag:{i:"🩸",t:"Quem usa anticoagulante ou AAS"},
+  diabetes:{i:"🍬",t:"Quem tem diabetes"},
+  pressao:{i:"❤️",t:"Remédio de pressão, diurético ou coração"},
+  sedativo:{i:"😴",t:"Calmante ou remédio para dormir"},
+  tireoide:{i:"🦋",t:"Problemas de tireoide"},
+  vesicula:{i:"🟡",t:"Pedra na vesícula"},
+  gastrite:{i:"🔥",t:"Gastrite, azia ou refluxo"},
+  figado:{i:"🟤",t:"Problema de fígado"},
+  alergia:{i:"🤧",t:"Alergia à planta ou à família dela"}
+};
+const PERFIL_OPCOES=[
+  ["alcool","🍷 Não posso tomar álcool"],
+  ["anticoag","🩸 Uso anticoagulante / AAS"],
+  ["diabetes","🍬 Tenho diabetes"],
+  ["pressao","❤️ Remédio de pressão, diurético ou coração"],
+  ["sedativo","😴 Calmante / remédio para dormir"],
+  ["tireoide","🦋 Tireoide"],
+  ["gravida","🤰 Grávida ou amamentando"],
+  ["vesicula","🟡 Pedra na vesícula"],
+  ["gastrite","🔥 Gastrite ou refluxo"],
+  ["figado","🟤 Problema de fígado"]
+];
+const SINTOMAS=[
+  ["🍽️","Comi demais, a barriga está pesada",2],["🔥","Queimação no estômago",2],
+  ["💨","Gases e barriga estufada",2],["😰","Nervoso, cabeça a mil",3],
+  ["🌙","Não consigo pegar no sono",3],["🤧","Garganta arranhando e tosse",4],
+  ["🦵","Perna cansada ou pancada",5],["🩹","Pele irritada e vermelha",5],
+  ["🦟","Mosquito na varanda",5],["🧡","Junta dura de manhã",6],
+  ["🍾","Quero fazer uma garrafada",7],["🍷","Não posso tomar álcool",8]
+];
+const PRESENTES=[
+  [1,"👨‍👩‍👧","A Farmacinha Sem Álcool","Glicerito, oximel, mel de ervas e cubinhos de chá, mais a tabela de quem pode usar o quê."],
+  [2,"🪴","Do Quintal pro Vidrinho","As 10 ervas mais fáceis de plantar em vaso ou canteiro: como plantar, quando colher e como secar."],
+  [3,"🎁","Vidrinhos de Presente","Sal de ervas, açúcar de canela, vinagre temperado, escalda-pés e sachê: presentes feitos à mão."],
+  [4,"♻️","Não Jogue Fora","Casca, talo, gengibre murcho e maço que sobrou: o que ia para o lixo vira vidrinho."]
+];
+/* dias de molho e meses de validade, quando diferem do padrão (15 dias, 12 meses) */
+const TEMPOS={"t-cravo-repelente":[7,12],"s-glicerito":[21,6],"s-oximel":[15,3],"s-mel-ervas":[14,6],"pr-vinagre":[14,6],"pr-azeite":[7,2],"nj-vinagre-limpeza":[14,12]};
+const TIPOS=["Todas","Tintura","Garrafada","Uso por fora","O jeito de fazer","Sem álcool","Do quintal","Presente","Aproveitamento"];
+const MOMENTO={manha:"Manhã",tarde:"Tarde",noite:"Noite",qualquer:"Qualquer hora"};
+const LAB_PADRAO={uso:"Para que os antigos usavam",ing:"O que você vai precisar",passos:"Como fazer",dose:"⏱️ Quanto e de quanto em quanto",cuidado:"⚠️ Cuidados",medico:"🚑 Quando procurar o médico"};
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const store={
+  get(k,d){try{const v=localStorage.getItem('tda_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('tda_'+k,JSON.stringify(v))}catch(e){}}
+};
+
+let perfil=new Set(store.get('perfil',[]));
+let fav=new Set(store.get('fav',[]));
+let vidros=store.get('vidros',[]);
+let fs=store.get('fs',18);
+let tema=store.get('tema','dia');
+let filtroTipo="Todas", especial="", busca="";
+const porId={}, parteN={};
+P.forEach(p=>parteN[p.n]=p);
+R.forEach(r=>{porId[r.id]=r;r._h=norm([r.nome,r.sub,r.tipo,r.uso,r.ing.join(' '),r.passos.join(' ')].join(' '));});
+const PRINC=P.filter(p=>!p.b), PRES=P.filter(p=>p.b);
+const nPrinc=R.filter(r=>!parteN[r.p].b).length, nPres=R.length-nPrinc;
+const FAZIVEIS=R.filter(r=>["Tintura","Garrafada","Uso por fora"].includes(r.tipo)&&r.id!=="g-seguranca"||["s-glicerito","s-oximel","s-mel-ervas","pr-vinagre","pr-azeite","nj-vinagre-limpeza"].includes(r.id));
+
+/* ---------- blocos de página ---------- */
+function htmlCapa(){
+  return `<section class="capa">
+    <div class="wrap">
+      <img class="foto" src="assets/capa.jpg" alt="" onerror="this.remove()">
+      <div class="selo">🏺</div>
+      <div class="faixa">Tinturas e garrafadas · Edição 1.0</div>
+      <h1><em>A Botica</em>dos Antigos</h1>
+      <p class="lead">Os vidrinhos que a vó guardava no armário: a erva no álcool de beber, coada, em gotinhas que duram um ano — com a medida certa e os cuidados de cada um.</p>
+      <div class="selos"><span>🏺 ${nPrinc} preparos</span><span>📚 ${PRINC.length} partes</span><span>⚠️ Cuidados em cada vidrinho</span><span>🎁 ${PRES.length} presentes</span></div>
+      <a class="btn btn-ouro" href="#como">Começar agora</a>
+      <a class="btn btn-vazado" href="#sintomas">Achar pelo que sinto</a>
+    </div></section>`;
+}
+function htmlCarta(){
+  return `<div class="wrap"><section class="bloco-pag" id="carta">
+    <h2 class="sec-tit">Uma palavra de ${esc(NARRADOR)}</h2>
+    <div class="card carta">
+      <p>Na casa da minha avó tinha um armário só de vidrinhos. Cada um com uma erva diferente de molho na cachaça, cada um com o seu nome escrito a lápis num papelzinho. Quando alguém chegava do almoço de domingo com a barriga pesada, ou não conseguia dormir de preocupação, ela abria o armário, pingava umas gotas num copo d'água e pronto. Era a nossa botica, como os antigos chamavam a farmácia.</p>
+      <p>Esse costume foi sumindo. Ficou a fama de ‘garrafada’, muitas vezes vendida em feira sem ninguém saber o que tem dentro. Este livro é para trazer o costume de volta do jeito certo: com álcool de beber, medida certa, quinze dias de paciência e os cuidados de cada planta escritos com todas as letras.</p>
+      <p>Faça o primeiro vidrinho com calma. Depois do primeiro, você não para mais.</p>
+      <p class="assina">— ${esc(NARRADOR)}</p>
+    </div>
+    <div class="destaque-aviso">
+      <h3>⚠️ O aviso mais importante do livro</h3>
+      <p>Tudo aqui é <b>tradição popular</b>, costume de casa. <b>Não é remédio de médico e não substitui o que o seu doutor receitou.</b> Se você toma remédio de pressão, de açúcar, de coração, de tireoide, de dormir ou anticoagulante, continue tomando direitinho: os vidrinhos andam <b>junto</b>, nunca por cima.</p>
+      <p>As tinturas e garrafadas <b>têm álcool</b>. Não são para criança, grávida, quem amamenta, quem está largando a bebida ou quem toma remédio que não combina com álcool — para eles existe o primeiro presente, a Farmacinha Sem Álcool. Dor forte, febre, falta de ar ou algo que não melhora em poucos dias: <b>procure atendimento médico.</b></p>
+    </div>
+  </section></div>`;
+}
+function htmlComo(){
+  return `<div class="wrap"><section class="bloco-pag" id="como">
+    <h2 class="sec-tit">Como usar este livro</h2>
+    <p class="sec-sub">A regra de ouro dos vidrinhos, em três números:</p>
+    <div class="regra-ouro"><div><b>1 : 5</b>1 parte de erva seca para 5 de álcool</div><div><b>15</b>dias de molho, no escuro, sacudindo todo dia</div><div><b>1 ano</b>de validade depois de coada</div></div>
+    <div class="card passos3" style="margin-top:14px">
+      <div class="passo3"><span class="n">1</span><div><b>Comece pela Parte 1</b>Ela ensina o álcool certo (e o que nunca usar), a medida, o tempo e o vidro. Com isso, todos os outros vidrinhos saem iguais.</div></div>
+      <div class="passo3"><span class="n">2</span><div><b>Ache pelo que você sente</b>Use os atalhos logo abaixo ou a busca. Cada parte cuida de uma coisa: digestão, calma, inverno, corpo cansado...</div></div>
+      <div class="passo3"><span class="n">3</span><div><b>Marque o seu perfil de cuidado</b>Diga se não pode tomar álcool, que remédios usa e o livro destaca em amarelo os vidrinhos que pedem atenção para você.</div></div>
+      <div class="passo3"><span class="n">4</span><div><b>Anote os seus vidrinhos</b>Em ‘Meus vidrinhos’, diga o que botou de molho e quando: o livro avisa o dia de coar e o dia em que vence.</div></div>
+    </div>
+    <p class="sec-sub" style="margin-top:14px">💡 Toque no ☆ para guardar as favoritas. Toque em A+ lá em cima para aumentar a letra.</p>
+  </section></div>`;
+}
+function htmlPresentesAtalho(){
+  const it=PRESENTES.map(p=>{const parte=PRES.find(x=>x.b===p[0]);return `<a class="presente-atalho" href="#parte-${parte.n}"><span class="e">${p[1]}</span><span><small>Presente ${p[0]}</small><b>${esc(p[2])}</b>${esc(p[3])}</span></a>`;}).join('');
+  return `<div class="wrap"><section class="bloco-pag" id="presentes">
+    <h2 class="sec-tit">🎁 Os ${PRES.length} presentes que vêm junto</h2>
+    <p class="sec-sub">${nPres} receitas e guias a mais, dentro deste mesmo livro.</p>
+    <div class="presentes-grade">${it}</div>
+  </section></div>`;
+}
+function htmlSintomas(){
+  const tiles=SINTOMAS.map(s=>`<a class="tile" href="#parte-${s[2]}"><span class="e">${s[0]}</span><span>${esc(s[1])}<small>${parteN[s[2]].b?'Presente '+parteN[s[2]].b:'Parte '+s[2]}</small></span></a>`).join('');
+  const item=p=>`<a class="sum-item" href="#parte-${p.n}"><span class="num">${p.b?'🎁':p.n}</span><span><b>${esc(p.e)} ${esc(p.t.split(' — ')[0])}</b><small>${R.filter(r=>r.p===p.n).length} ${p.b?'itens':'preparos'}</small></span></a>`;
+  return `<div class="wrap"><section class="bloco-pag" id="sintomas">
+    <h2 class="sec-tit">Quando bate... olhe aqui</h2>
+    <p class="sec-sub">Toque no que você está sentindo e vá direto à parte certa.</p>
+    <div class="grade">${tiles}</div>
+    <h2 class="sec-tit" style="margin-top:34px">Sumário</h2>
+    <p class="sec-sub">As ${PRINC.length} partes do livro e os ${PRES.length} presentes.</p>
+    <div class="sumario">${PRINC.map(item).join('')}${PRES.map(item).join('')}<a class="sum-item" href="#rotulos"><span class="num">🏷️</span><span><b>Rótulos para imprimir</b><small>para colar nos vidrinhos</small></span></a></div>
+  </section></div>`;
+}
+function htmlPerfil(){
+  const chips=PERFIL_OPCOES.map(o=>`<button class="pchip" data-perfil="${o[0]}" aria-pressed="${perfil.has(o[0])}">${esc(o[1])}</button>`).join('');
+  return `<div class="wrap"><section class="bloco-pag" id="perfilCard">
+    <h2 class="sec-tit">Meu perfil de cuidado</h2>
+    <p class="sec-sub">Marque o que vale para você. Fica salvo só neste aparelho e serve para destacar avisos.</p>
+    <div class="card">
+      <div class="perfil-chips">${chips}</div>
+      <p id="perfilResumo"></p>
+      <p class="sec-sub" style="margin:10px 0 0">Isto não substitui a opinião do seu médico: é só um lembrete visual.</p>
+    </div>
+  </section></div>`;
+}
+function htmlVidrinhos(){
+  const hoje=new Date().toISOString().slice(0,10);
+  const ops=FAZIVEIS.map(r=>`<option value="${r.id}">${r.ico} ${esc(r.nome)}</option>`).join('');
+  return `<div class="wrap"><section class="bloco-pag" id="vidrinhos">
+    <h2 class="sec-tit">🗓️ Meus vidrinhos</h2>
+    <p class="sec-sub">Botou um vidrinho de molho? Anote aqui: o livro lembra o dia de coar e o dia em que vence. Fica salvo só neste aparelho.</p>
+    <div class="card">
+      <div class="vid-form">
+        <select id="vidSel" aria-label="Qual vidrinho">${ops}</select>
+        <input id="vidData" type="date" value="${hoje}" aria-label="Dia em que botou de molho">
+        <button class="btn btn-verde" id="vidAdd">+ Botei de molho neste dia</button>
+      </div>
+      <ul class="vid-lista" id="vidLista"></ul>
+    </div>
+  </section></div>`;
+}
+function htmlFerramentas(){
+  const chips=TIPOS.map(t=>`<button class="fchip${t==='Todas'?' on':''}" data-tipo="${t}">${t}</button>`).join('')
+    +`<button class="fchip" data-esp="fav">⭐ Minhas favoritas</button><button class="fchip" data-esp="atencao" id="chipAtencao" hidden>⚠️ Pedem atenção para mim</button>`;
+  return `<div class="wrap"><section class="bloco-pag" id="receitas">
+    <h2 class="sec-tit">Todos os vidrinhos</h2>
+    <p class="sec-sub">Busque por nome, planta ou problema (ex.: “sono”, “tosse”, “gengibre”, “sem álcool”).</p>
+    <div class="ferramentas">
+      <input id="busca" type="search" placeholder="🔍 Buscar..." autocomplete="off">
+      <div class="filtros">${chips}</div>
+      <div class="ferr-linha"><span id="resultado"></span>
+        <span><button class="link-btn" id="abrirTodas">Abrir todas</button> · <button class="link-btn" id="fecharTodas">Fechar todas</button> · <button class="link-btn" id="limpar">Limpar filtros</button></span></div>
+    </div>
+  </section></div>`;
+}
+function htmlRec(r){
+  const L=Object.assign({},LAB_PADRAO,parteN[r.p].lab||{});
+  const al=r.alertas.map(a=>ALERTAS[a]);
+  const icones=al.slice(0,3).map(a=>`<span title="${esc(a.t)}">${a.i}</span>`).join('');
+  const chips=al.map(a=>`<span>${a.i} ${esc(a.t)}</span>`).join('');
+  return `<details class="rec" id="r-${r.id}" data-id="${r.id}">
+    <summary>
+      <span class="rec-ico">${r.ico}</span>
+      <span class="rec-tit"><b>${esc(r.nome)}</b><small>${esc(r.sub)}</small></span>
+      <span class="rec-alertas">${icones}</span>
+      <button class="fav no-print" data-fav="${r.id}" aria-label="Favoritar">☆</button>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="rec-corpo">
+      <div class="meta"><span class="tag">${esc(r.tipo)}</span><span class="tag t2">${MOMENTO[r.mom[0]]||''}${r.mom.length>1?' · '+MOMENTO[r.mom[1]]:''}</span></div>
+      <div class="perfil-aviso" data-perfil-box></div>
+      <div class="bl uso"><h4>${esc(L.uso)}</h4><p>${esc(r.uso)}</p></div>
+      <div class="bl ing"><h4>${esc(L.ing)}</h4><ul>${r.ing.map(i=>`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul></div>
+      <div class="bl passos"><h4>${esc(L.passos)}</h4><ol>${r.passos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+      ${r.dose?`<p class="dose"><b>${esc(L.dose)}:</b> ${esc(r.dose)}</p>`:''}
+      ${r.dica?`<div class="dica"><b class="t">💡 A dica de ${esc(NARRADOR)}</b>${esc(r.dica)}</div>`:''}
+      ${r.cuidado?`<div class="cuidado"><b class="t">${esc(L.cuidado)}</b>${esc(r.cuidado)}${chips?`<div class="chips">${chips}</div>`:''}</div>`:''}
+      ${r.medico?`<div class="medico"><b class="t">${esc(L.medico)}</b>${esc(r.medico)}</div>`:''}
+    </div>
+  </details>`;
+}
+function htmlParte(p){
+  const recs=R.filter(r=>r.p===p.n);
+  const cab=p.b===1?`<div class="wrap"><h2 class="grupo-tit">🎁 Os presentes</h2><p class="sec-sub">Tudo o que vem junto com o livro.</p></div>`:'';
+  return `${cab}<div class="wrap"><section class="parte${p.b?' presente-parte':''}" id="parte-${p.n}">
+    <div class="parte-cab"><span class="emo">${p.e}</span>
+      <div class="rot">${p.b?'Presente '+p.b:'Parte '+p.n}</div>
+      <h2>${esc(p.t)}</h2>
+      <p>${esc(p.intro)}</p>
+      <span class="contagem"></span>
+    </div>
+    <div class="lista-rec">${recs.map(htmlRec).join('')}</div>
+  </section></div>`;
+}
+function htmlRotulos(){
+  const lista=FAZIVEIS.concat(R.filter(r=>r.tipo==="Presente"&&!FAZIVEIS.includes(r)&&r.id!=="pr-tintura-presente"));
+  const rot=r=>{
+    const ext=r.alertas.includes('externo'), alc=r.alertas.includes('alcool');
+    const aviso=ext?'<b>USO EXTERNO — NÃO BEBER</b>':(alc?'Contém álcool · Agite antes de usar':'Feito à mão');
+    return `<div class="rotulo"><div class="rn"><span>${r.ico}</span><span>${esc(r.nome.replace(/ — .*/,''))}</span></div>
+      <p>Feito em: <span class="rl"></span></p><p>Pronto em: <span class="rl"></span></p><p>Vence em: <span class="rl"></span></p>
+      <p class="rp">${aviso} · A Botica dos Antigos</p></div>`;};
+  return `<div class="wrap"><section class="bloco-pag" id="rotulos">
+    <h2 class="sec-tit">🏷️ Rótulos para imprimir</h2>
+    <p class="sec-sub">Imprima em papel adesivo (ou papel comum e cola), recorte e cole nos vidrinhos. Escreva as datas à mão.</p>
+    <div class="card no-print"><button class="btn btn-verde" id="btnRotulos">🖨️ Imprimir só os rótulos</button></div>
+    <div class="rotulos">${lista.map(rot).join('')}</div>
+  </section></div>`;
+}
+function htmlTabela(){
+  return `<div class="wrap"><section class="bloco-pag" id="avisos">
+    <h2 class="sec-tit">Os avisos que valem para o livro inteiro</h2>
+    <p class="sec-sub">Releia sempre que tiver dúvida.</p>
+    <ul class="lista-avisos">
+      <li><span class="ic">🥃</span><span><b>Só álcool de beber</b>: álcool de cereais, cachaça ou vodka. <b>Nunca</b> álcool de farmácia, de limpeza, em gel ou de posto.</span></li>
+      <li><span class="ic">💊</span><span><b>Nunca largue o remédio que o seu médico mandou.</b> Os vidrinhos vão junto, para ajudar — nunca no lugar.</span></li>
+      <li><span class="ic">🍷</span><span>Tintura e garrafada <b>têm álcool</b>: nada para criança, grávida, quem amamenta, quem está largando a bebida ou toma remédio que não combina com álcool. Para eles, a Farmacinha Sem Álcool.</span></li>
+      <li><span class="ic">🩸</span><span>Quem toma remédio para <b>afinar o sangue</b> vai com cuidado no gengibre, na cúrcuma, na canela, no cravo e <b>não usa guaco</b>. Pergunte ao médico antes.</span></li>
+      <li><span class="ic">🚫</span><span><b>Arnica, calêndula, alecrim, erva-baleeira, cravo e romã</b> desta coleção são de passar ou gargarejar. Guarde separado e escreva no rótulo: NÃO BEBER.</span></li>
+      <li><span class="ic">🔒</span><span>Guarde os vidrinhos <b>no alto, longe das crianças</b>, como se guarda remédio.</span></li>
+      <li><span class="ic">🏪</span><span><b>Não compre garrafada sem rótulo</b> nem de quem promete curar doença. Faça em casa, sabendo o que tem dentro.</span></li>
+      <li><span class="ic">🚑</span><span><b>Se piorar, se der febre, dor forte, ou se não passar em poucos dias — procure o médico.</b> Intoxicação: CEATOX 0800 722 6001.</span></li>
+    </ul>
+  </section></div>`;
+}
+function htmlDespedida(){
+  return `<div class="wrap"><section class="bloco-pag" id="despedida">
+    <h2 class="sec-tit">Um abraço de ${esc(NARRADOR)}</h2>
+    <div class="card carta">
+      <p>O armário de vidrinhos da minha avó não existe mais, mas agora existe o seu. Cada vidro que você botar de molho, sacudir todo dia e coar com cuidado é um pedaço desse saber que continua vivo.</p>
+      <p>Ensine a quem você ama: a filha, o neto, a vizinha. Mostre o álcool certo, a medida, a paciência dos quinze dias. E ensine também os cuidados, que valem tanto quanto as receitas.</p>
+      <p>Um abraço apertado, com muito carinho.</p>
+      <p class="assina">— ${esc(NARRADOR)}</p>
+    </div>
+  </section></div>`;
+}
+function htmlRodape(){
+  return `<footer class="rodape"><div class="wrap">
+    <div class="legal">Conteúdo de tradição popular, com fins de informação. Não é remédio de médico e não substitui a orientação do seu doutor. As tinturas e garrafadas contêm álcool. Grávidas, crianças, quem amamenta e quem toma remédio de uso contínuo devem conversar com o médico antes. Se aparecer dor forte, febre, falta de ar ou algo que não passa em poucos dias, procure atendimento médico.</div>
+    © A Botica dos Antigos · Tinturas e Garrafadas · Edição 1.0 · Conteúdo de tradição popular, com fins informativos.
+  </div></footer>`;
+}
+
+/* ---------- montagem ---------- */
+function montar(){
+  $('#app').innerHTML=[htmlCapa(),htmlCarta(),htmlComo(),htmlPresentesAtalho(),htmlSintomas(),htmlPerfil(),htmlVidrinhos(),htmlFerramentas(),
+    P.map(htmlParte).join(''),htmlRotulos(),htmlTabela(),htmlDespedida(),htmlRodape()].join('');
+  ligarEventos();
+  atualizarPerfil();
+  atualizarFavoritos();
+  desenharVidros();
+  aplicar();
+}
+
+/* ---------- meus vidrinhos ---------- */
+function somaDias(iso,d){const x=new Date(iso+'T12:00:00');x.setDate(x.getDate()+d);return x;}
+function somaMeses(dt,m){const x=new Date(dt);x.setMonth(x.getMonth()+m);return x;}
+const br=d=>d.toLocaleDateString('pt-BR');
+function desenharVidros(){
+  const ul=$('#vidLista');if(!ul)return;
+  if(!vidros.length){ul.innerHTML='<li><span class="vi">🫙</span><span class="vt">Nenhum vidrinho anotado ainda.</span></li>';return;}
+  const agora=new Date();
+  ul.innerHTML=vidros.map((v,i)=>{
+    const r=porId[v.id];if(!r)return'';
+    const t=TEMPOS[v.id]||[15,12];
+    const pronto=somaDias(v.d,t[0]), vence=somaMeses(pronto,t[1]);
+    let st,cls;
+    if(agora<pronto){const f=Math.ceil((pronto-agora)/864e5);st=f===1?'coar amanhã':`coar em ${f} dias`;cls='esperando';}
+    else if(agora<vence){st='pronto';cls='pronto';}
+    else{st='vencido';cls='vencido';}
+    return `<li><span class="vi">${r.ico}</span><span class="vt"><b>${esc(r.nome.replace(/ — .*/,''))}</b>De molho em ${br(new Date(v.d+'T12:00:00'))} · coar em ${br(pronto)} · vence em ${br(vence)}</span><span class="vid-st ${cls}">${st}</span><button class="vid-x" data-del="${i}" aria-label="Apagar">✕</button></li>`;
+  }).join('');
+  $$('[data-del]',ul).forEach(b=>b.addEventListener('click',()=>{vidros.splice(+b.dataset.del,1);store.set('vidros',vidros);desenharVidros();}));
+}
+
+/* ---------- estado visual ---------- */
+function aplicarEstilo(){
+  document.documentElement.style.setProperty('--fs',fs+'px');
+  document.body.classList.toggle('noite',tema==='noite');
+  $('#btnTema').textContent=tema==='noite'?'☀️':'🌙';
+}
+function atualizarPerfil(){
+  $$('.pchip').forEach(b=>b.setAttribute('aria-pressed',perfil.has(b.dataset.perfil)));
+  let contagem=0;
+  $$('.rec').forEach(el=>{
+    const r=porId[el.dataset.id];
+    const m=r.alertas.filter(a=>perfil.has(a));
+    const box=$('[data-perfil-box]',el);
+    let txt=m.length?`⚠️ <b>Atenção para o seu perfil:</b> ${m.map(a=>ALERTAS[a].i+' '+esc(ALERTAS[a].t)).join('; ')}.<br>Converse com o seu médico antes de usar.`:'';
+    if(m.includes('alcool'))txt+=`<br>👉 Veja a versão sem álcool em <a href="#r-s-trocar" data-abrir="s-trocar">Como trocar pela versão sem álcool</a>.`;
+    box.innerHTML=txt;
+    el.classList.toggle('atencao',m.length>0);
+    const prev=$('.badge-perfil',el); if(prev) prev.remove();
+    if(m.length){const b=document.createElement('span');b.className='badge-perfil';b.textContent='⚠ atenção';$('.rec-tit',el).appendChild(b);contagem++;}
+  });
+  $$('[data-perfil-box] [data-abrir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrir(a.dataset.abrir);}));
+  const res=$('#perfilResumo');
+  if(res) res.textContent=perfil.size?`${contagem} itens pedem atenção com o seu perfil — estão marcados em amarelo.`:'Nenhum item marcado.';
+  const ch=$('#chipAtencao'); if(ch){ch.hidden=!perfil.size; if(!perfil.size&&especial==='atencao'){especial='';ch.classList.remove('on');}}
+}
+function atualizarFavoritos(){
+  $$('.fav').forEach(b=>{const on=fav.has(b.dataset.fav);b.classList.toggle('on',on);b.textContent=on?'★':'☆';});
+}
+function aplicar(){
+  const nq=norm(busca.trim());let total=0;
+  R.forEach(r=>{
+    const el=document.getElementById('r-'+r.id);let ok=true;
+    if(filtroTipo!=='Todas'&&r.tipo!==filtroTipo)ok=false;
+    if(especial==='fav'&&!fav.has(r.id))ok=false;
+    if(especial==='atencao'&&!r.alertas.some(a=>perfil.has(a)))ok=false;
+    if(ok&&nq&&!r._h.includes(nq))ok=false;
+    el.hidden=!ok;if(ok)total++;
+  });
+  if(nq&&total<=3)$$('.rec:not([hidden])').forEach(e=>e.open=true);
+  P.forEach(p=>{
+    const s=document.getElementById('parte-'+p.n);
+    const vis=$$('.rec:not([hidden])',s).length;
+    s.classList.toggle('vazia',!vis);
+    $('.contagem',s).textContent=vis+(p.b?(vis===1?' item':' itens'):(vis===1?' preparo':' preparos'));
+  });
+  const filtrando=nq||filtroTipo!=='Todas'||especial;
+  $('#resultado').textContent=filtrando?`${total} ${total===1?'encontrado':'encontrados'}`:`${nPrinc} preparos + ${nPres} nos presentes`;
+}
+function limparFiltros(){
+  busca="";filtroTipo="Todas";especial="";
+  const b=$('#busca');if(b)b.value="";
+  $$('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.tipo==='Todas'));
+  $$('.fchip[data-esp]').forEach(c=>c.classList.remove('on'));
+  aplicar();
+}
+function abrir(id){
+  const el=document.getElementById('r-'+id);if(!el)return;
+  if(el.hidden)limparFiltros();
+  el.open=true;
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+
+/* ---------- eventos ---------- */
+function ligarEventos(){
+  $('#busca').addEventListener('input',e=>{busca=e.target.value;aplicar();});
+  $$('.fchip[data-tipo]').forEach(c=>c.addEventListener('click',()=>{
+    filtroTipo=c.dataset.tipo;
+    $$('.fchip[data-tipo]').forEach(x=>x.classList.toggle('on',x===c));
+    aplicar();
+  }));
+  $$('.fchip[data-esp]').forEach(c=>c.addEventListener('click',()=>{
+    especial=(especial===c.dataset.esp)?'':c.dataset.esp;
+    $$('.fchip[data-esp]').forEach(x=>x.classList.toggle('on',x.dataset.esp===especial));
+    aplicar();
+  }));
+  $('#limpar').addEventListener('click',limparFiltros);
+  $('#abrirTodas').addEventListener('click',()=>$$('.rec:not([hidden])').forEach(e=>e.open=true));
+  $('#fecharTodas').addEventListener('click',()=>$$('.rec').forEach(e=>e.open=false));
+  $$('.pchip').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.perfil;perfil.has(k)?perfil.delete(k):perfil.add(k);
+    store.set('perfil',[...perfil]);atualizarPerfil();aplicar();
+  }));
+  $$('.fav').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault();e.stopPropagation();
+    const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);
+    store.set('fav',[...fav]);atualizarFavoritos();if(especial==='fav')aplicar();
+  }));
+  $$('[data-abrir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrir(a.dataset.abrir);}));
+  $('#vidAdd').addEventListener('click',()=>{
+    const id=$('#vidSel').value, d=$('#vidData').value;
+    if(!id||!d)return;
+    vidros.push({id,d});vidros.sort((a,b)=>a.d<b.d?-1:1);store.set('vidros',vidros);desenharVidros();
+  });
+  $('#btnRotulos').addEventListener('click',()=>{
+    const s=$('#rotulos');s.classList.add('alvo-print');document.body.classList.add('imprime-so');
+    window.print();
+    setTimeout(()=>{document.body.classList.remove('imprime-so');s.classList.remove('alvo-print');},500);
+  });
+}
+
+/* ---------- barra superior ---------- */
+$('#fMais').addEventListener('click',()=>{fs=Math.min(26,fs+2);store.set('fs',fs);aplicarEstilo();});
+$('#fMenos').addEventListener('click',()=>{fs=Math.max(14,fs-2);store.set('fs',fs);aplicarEstilo();});
+$('#btnTema').addEventListener('click',()=>{tema=tema==='noite'?'dia':'noite';store.set('tema',tema);aplicarEstilo();});
+$('#btnBusca').addEventListener('click',()=>{const s=document.getElementById('receitas');if(s){s.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#busca').focus(),500);}});
+$('#btnPdf').addEventListener('click',()=>window.print());
+$('#topoBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))*100;
+  $('#barra').style.width=pct+'%';
+  $('#topoBtn').classList.toggle('on',h.scrollTop>900);
+},{passive:true});
+
+/* ---------- impressão: abre tudo e limpa filtros ---------- */
+window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('imprime-so')){limparFiltros();$$('.rec').forEach(e=>{e._aberta=e.open;e.open=true;});}});
+window.addEventListener('afterprint',()=>{$$('.rec').forEach(e=>{if(e._aberta!==undefined)e.open=!!e._aberta;});});
+
+/* ---------- início ---------- */
+aplicarEstilo();
+montar();
+if(location.hash.startsWith('#r-')){abrir(location.hash.slice(3));}
+else if(location.hash.length>1){const alvo=document.getElementById(location.hash.slice(1));if(alvo)alvo.scrollIntoView();}
+if(/[?&]print/.test(location.search)){limparFiltros();$$('.rec').forEach(e=>e.open=true);}
+</script>
+</body>
+</html>
