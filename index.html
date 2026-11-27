@@ -2,341 +2,332 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4A2C12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2D21">
 <meta name="robots" content="noindex, nofollow">
-<link rel="apple-touch-icon" href="assets/capa.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Botica">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="icon" type="image/png" href="assets/icone-192.png">
 <title>A Botica dos Antigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* ============ identidade: lousa verde, letra de ouro, papel de botica, âmbar da tintura ============ */
 :root{
-  --bg:#FBF6EC; --card:#FFFDF8; --ink:#3A2E22; --muted:#7A6A57; --line:#E8DCC6;
-  --green:#2F5D3A; --green-d:#234A2E; --green-s:#EAF1E5;
-  --terra:#B4572A; --terra-s:#FBEBE3;
-  --amber:#B87A12; --amber-s:#FFF3D6;
-  --red:#A8392B; --red-s:#FCEAE7;
-  --blue-s:#EAF0F4;
+  --papel:#F5EFE1; --cartao:#FFFCF4; --tinta:#2A2218; --suave:#6F604B; --linha:#E2D5BB;
+  --lousa:#1E2D21; --lousa2:#2C4230; --ouro:#E4B957; --ouro2:#F4DA94;
+  --verde:#2F5D3A; --verde-s:#E4EDDC;
+  --ambar:#94570F; --ambar-s:#F7E8CC; --terra:#A94F26;
+  --verm:#A8392B; --verm-s:#FBE8E3; --azul-s:#E6EDF1;
+  --barra-bg:rgba(245,239,225,.94);
   --fs:18px;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,Arial,sans-serif;
-  --serif:Georgia,'Times New Roman',serif;
+  --disp:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+  --larg:620px;
 }
 body.noite{
-  --bg:#1C1A16; --card:#26231D; --ink:#F0E8D8; --muted:#B5A78F; --line:#3D372C;
-  --green:#8FC79B; --green-d:#6FB07E; --green-s:#25322A;
-  --terra:#E59A74; --terra-s:#3A2A22;
-  --amber:#E3B04F; --amber-s:#3A3020;
-  --red:#F0958A; --red-s:#3C2522;
-  --blue-s:#242B30;
+  --papel:#151915; --cartao:#1E241E; --tinta:#EFE7D6; --suave:#ADA28C; --linha:#323A30;
+  --lousa:#101812; --lousa2:#1C2A1F;
+  --verde:#93C99E; --verde-s:#22302545;
+  --ambar:#E3B04F; --ambar-s:#33291A; --terra:#E59A74;
+  --verm:#F0958A; --verm-s:#3A2421; --azul-s:#202A2E;
+  --barra-bg:rgba(21,25,21,.94);
 }
+body.noite{--verde-s:#223025}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.65;-webkit-text-size-adjust:100%}
-img{max-width:100%}
-a{color:var(--green)}
-h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-section.bloco-pag{padding:34px 0 6px}
-.sec-tit{font-size:1.5em;color:var(--green);margin-bottom:6px}
-.sec-sub{color:var(--muted);margin:0 0 18px;font-size:.92em}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:var(--fs);line-height:1.6;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15}
+h1,h2,h3,.tit,.regra b,.l-ico.num,.passos li::before,.passo-uso .n,.pres-card small,.lousa .rot{font-variant-numeric:lining-nums}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* barra superior */
-.topbar{position:sticky;top:0;z-index:50;background:#4A2C12;color:#FFF8EA;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.topbar .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
-.brand{font-family:var(--serif);font-weight:700;font-size:1.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-btn{background:rgba(255,255,255,.14);color:#FFF8EA;border:0;border-radius:10px;min-width:42px;height:40px;padding:0 10px;font-weight:700}
-.tb-btn:hover{background:rgba(255,255,255,.26)}
-.progresso{height:3px;background:rgba(255,255,255,.2)}
-.progresso i{display:block;height:100%;width:0;background:#F3C969}
-
-/* capa */
-.capa{position:relative;overflow:hidden;color:#FFF8EA;text-align:center;padding:54px 18px 46px;
-  background:radial-gradient(circle at 15% 20%,rgba(243,201,105,.18) 0 90px,transparent 91px),
-             radial-gradient(circle at 88% 78%,rgba(255,255,255,.08) 0 130px,transparent 131px),
-             linear-gradient(165deg,#2E1A0B 0%,#5A3414 50%,#8A5A1E 100%)}
-.capa .selo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#F3C969;color:#3A2E22;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 0 6px rgba(243,201,105,.35)}
-.capa .faixa{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#F3C969}
-.capa h1{font-size:2.5em;margin:10px 0 8px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
-.capa h1 em{display:block;font-size:.5em;font-style:normal;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#F3C969;margin-bottom:2px}
-.capa p.lead{max-width:520px;margin:0 auto 18px;font-size:1.02em;opacity:.95}
-.capa img.foto{display:block;max-width:300px;width:70%;margin:0 auto 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.capa .selos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
-.capa .selos span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:.78em;font-weight:600}
-.btn{display:inline-block;border:0;border-radius:14px;padding:14px 24px;font-weight:800;text-decoration:none;font-size:.95em}
-.btn-ouro{background:#F3C969;color:#3A2E22}
-.btn-ouro:hover{background:#FFD97E}
-.btn-vazado{background:transparent;color:#FFF8EA;border:2px solid rgba(255,255,255,.55);margin-left:6px}
-
-/* cartões gerais */
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(70,50,20,.05)}
-.carta p{margin:0 0 12px}
-.carta .assina{font-family:var(--serif);font-weight:700;color:var(--green);margin:0}
-.passos3{display:grid;gap:12px}
-.passo3{display:flex;gap:14px;align-items:flex-start}
-.passo3 .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--serif)}
-.passo3 b{display:block}
-.destaque-aviso{background:var(--red-s);border-left:6px solid var(--red);border-radius:12px;padding:16px 18px;margin-top:16px}
-.destaque-aviso h3{color:var(--red);font-size:1.12em;margin-bottom:6px}
-.destaque-aviso p{margin:0 0 8px}
-
-/* sintomas e sumário */
-.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-size:.86em;line-height:1.35;text-decoration:none;font-weight:600;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12);border-color:var(--green)}
-.tile .e{font-size:1.55em;flex:none}
-.tile small{display:block;color:var(--muted);font-weight:500;font-size:.85em}
-.sumario{display:grid;gap:8px}
-.sum-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;color:var(--ink)}
-.sum-item:hover{border-color:var(--green);background:var(--green-s)}
-.sum-item .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em}
-.sum-item b{font-family:var(--serif);display:block;line-height:1.25}
-.sum-item small{color:var(--muted)}
-
-/* perfil */
-.perfil-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.84em;font-weight:600}
-.pchip[aria-pressed="true"]{background:var(--amber-s);border-color:var(--amber);color:var(--ink)}
-.pchip[aria-pressed="true"]::before{content:'✓ '}
-#perfilResumo{margin:6px 0 0;font-size:.9em;color:var(--muted)}
-
-/* rotina */
-.rotina{display:grid;gap:12px}
-.periodo{border-radius:16px;padding:16px;border:1px solid var(--line)}
-.periodo h3{font-size:1.1em;margin-bottom:8px}
-.periodo.manha{background:linear-gradient(180deg,#FFF3D6,var(--card))}
-.periodo.tarde{background:linear-gradient(180deg,#FBEBE3,var(--card))}
-.periodo.noite{background:linear-gradient(180deg,#E3EAF3,var(--card))}
-body.noite .periodo.manha,body.noite .periodo.tarde,body.noite .periodo.noite{background:var(--card)}
-.periodo ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.periodo a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:.9em;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.55)}
-body.noite .periodo a{background:rgba(255,255,255,.05)}
-.periodo a:hover{background:var(--green-s)}
-
-/* busca e filtros */
-.ferramentas{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:60px;z-index:30;box-shadow:0 4px 14px rgba(70,50,20,.08)}
-#busca{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}
-#busca:focus{outline:none;border-color:var(--green)}
-.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.fchip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.78em;font-weight:700}
-.fchip.on{background:var(--green);color:#fff;border-color:var(--green)}
-body.noite .fchip.on{color:#10210F}
-.ferr-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.8em;color:var(--muted);flex-wrap:wrap}
-.link-btn{background:none;border:0;color:var(--green);font-weight:700;text-decoration:underline;padding:4px 2px}
-
-/* partes */
-.parte{margin-top:34px}
-.parte.vazia{display:none}
-.parte-cab{background:linear-gradient(135deg,var(--green-d),var(--green));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
-body.noite .parte-cab{background:linear-gradient(135deg,#2A4733,#365A41)}
-.parte-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.16}
-.parte-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#F3C969;text-transform:uppercase}
-.parte-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
-.parte-cab p{margin:0;font-size:.92em;opacity:.95}
-.parte-cab .contagem{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-size:.74em;font-weight:700}
-.lista-rec{display:grid;gap:10px;margin-top:12px}
-
-/* receita */
-.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(70,50,20,.05)}
-.rec[hidden]{display:none!important}
-.rec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
-.rec>summary::-webkit-details-marker{display:none}
-.rec[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
-.rec.atencao{border-color:var(--amber)}
-.rec-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--green-s);display:flex;align-items:center;justify-content:center;font-size:26px}
-.rec[open] .rec-ico{background:var(--card)}
-.rec-tit{flex:1;min-width:0}
-.rec-tit b{font-family:var(--serif);font-size:1.02em;display:block;line-height:1.25}
-.rec-tit small{color:var(--muted);font-size:.78em;display:block;margin-top:2px}
-.rec-alertas{display:flex;gap:2px;font-size:.95em;flex-wrap:nowrap;justify-content:flex-end}
-@media (max-width:420px){.rec-alertas{display:none}}
-.badge-perfil{background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);font-size:.68em;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
-.fav{flex:none;background:none;border:0;font-size:1.5em;line-height:1;color:var(--muted);padding:4px}
-.fav.on{color:#E0A100}
-.chevron{flex:none;color:var(--muted);transition:transform .2s;font-size:.9em}
-.rec[open] .chevron{transform:rotate(180deg)}
-.rec-corpo{padding:16px 16px 20px;display:grid;gap:14px}
-.meta{display:flex;gap:6px;flex-wrap:wrap}
-.tag{background:var(--green-s);color:var(--green);border-radius:999px;padding:2px 12px;font-size:.74em;font-weight:800}
-.tag.t2{background:var(--amber-s);color:var(--amber)}
-.perfil-aviso{background:var(--amber-s);border:2px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.92em}
-.perfil-aviso:empty{display:none}
-.bl h4{font-size:.98em;color:var(--terra);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--sans);font-weight:800}
-.bl p{margin:0}
-.uso{background:var(--green-s);border-left:5px solid var(--green);border-radius:12px;padding:12px 14px}
-.ing ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.ing li label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg);cursor:pointer}
-.ing input{margin-top:6px;width:20px;height:20px;accent-color:var(--green);flex:none}
-.ing input:checked+span{text-decoration:line-through;opacity:.55}
-.passos ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}
-.passos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
-.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em;margin-top:2px}
-.dose{background:var(--blue-s);border-radius:12px;padding:12px 14px;margin:0;font-size:.95em}
-.dica{background:var(--amber-s);border-left:5px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.95em}
-.cuidado{background:var(--red-s);border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
-.cuidado b.t,.medico b.t,.dica b.t{display:block;margin-bottom:4px}
-.cuidado b.t{color:var(--red)}
-.cuidado .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cuidado .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.78em;padding:2px 10px;font-weight:600}
-.cuidado .chips span.meu{background:var(--amber-s);border-color:var(--amber)}
-.medico{background:var(--card);border:2px dashed var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
-.medico b.t{color:var(--red)}
-
-/* avisos finais e despedida */
-.lista-avisos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.lista-avisos li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:.95em}
-.lista-avisos .ic{flex:none;font-size:1.4em}
-.rodape{margin-top:36px;padding:26px 16px 60px;text-align:center;font-size:.8em;color:var(--muted);border-top:1px solid var(--line)}
-.rodape .legal{max-width:600px;margin:0 auto 12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
-.topo-btn{position:fixed;right:14px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:1.3em;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40;display:none}
-.topo-btn.on{display:block}
-
-@media (min-width:640px){
-  .grade{grid-template-columns:repeat(3,1fr)}
-  .rotina{grid-template-columns:repeat(3,1fr)}
-  .capa h1{font-size:3em}
+/* ============ moldura do app ============ */
+.app{max-width:var(--larg);margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--papel);position:relative}
+@media (min-width:700px){
+  body{background:#E7DECB}
+  body.noite{background:#0C0F0C}
+  .app{box-shadow:0 0 0 1px var(--linha),0 20px 60px rgba(40,25,5,.12)}
 }
+.tela{padding:0 0 calc(96px + env(safe-area-inset-bottom))}
+.tela.entra{animation:entra .22s ease-out}
+.tela.volta{animation:volta .22s ease-out}
+@keyframes entra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes volta{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tela.entra,.tela.volta{animation:none}}
 
-/* ===== os 3 presentes ===== */
-.presentes-grade{display:grid;gap:10px}
-.presente-atalho{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none;font-size:.9em;line-height:1.45;box-shadow:0 2px 8px rgba(70,50,20,.06);transition:transform .15s,box-shadow .15s}
-.presente-atalho:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12)}
-.presente-atalho .e{flex:none;width:52px;height:52px;border-radius:14px;background:var(--amber-s);display:flex;align-items:center;justify-content:center;font-size:28px}
-.presente-atalho small{display:block;color:var(--amber);font-weight:800;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
-.presente-atalho b{display:block;font-family:var(--serif);font-size:1.12em;color:var(--green);margin:1px 0 3px}
-.presente-cab{background:linear-gradient(135deg,#7A4A12,var(--amber));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
-body.noite .presente-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
-.presente-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.18}
-.presente-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#FFE7A8;text-transform:uppercase}
-.presente-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
-.presente-cab p{margin:0;font-size:.92em;opacity:.95}
-.mini-tit{font-size:1.15em;color:var(--green);margin-bottom:10px}
-.btn-verde{background:var(--green);color:#fff}
-body.noite .btn-verde{color:#10210F}
-.btn-claro{background:var(--green-s);color:var(--green)}
-/* presente 1 */
-.conds{display:grid;gap:10px}
-.cond{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.cond.meu{border:2px solid var(--amber)}
-.cond>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:700}
-.cond>summary::-webkit-details-marker{display:none}
-.cond[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
-.cond-tit{flex:1;line-height:1.3}
-.cond-n{flex:none;font-size:.72em;font-weight:800;background:var(--amber-s);color:var(--amber);border-radius:999px;padding:2px 10px}
-.cond[open] .chevron{transform:rotate(180deg)}
-.cond-corpo{padding:14px 16px 18px;display:grid;gap:12px;font-size:.95em}
-.cond-quem{margin:0;color:var(--muted);font-style:italic}
-.cond-links{display:flex;flex-wrap:wrap;gap:6px}
-.cond-links a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.84em;text-decoration:none;color:var(--ink);font-weight:600}
-.cond-links a:hover{border-color:var(--green)}
-.fm-papel{background:#fff;color:#2b2418;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.92em}
-.fm-cab{margin:0 0 10px;font-family:var(--serif);font-size:1.08em}
-.fm-perfil{margin:0 0 6px}
-.fm-vazio{color:#8a7a62;font-style:italic}
-.fm-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92em}
-.fm-tab th{text-align:left;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;color:#7A6A57;border-bottom:2px solid #E8DCC6;padding:6px 4px}
-.fm-tab td{border-bottom:1px solid #E8DCC6;padding:8px 4px;vertical-align:top}
-.fm-tab td small{display:block;color:#7A6A57;font-size:.85em;line-height:1.35;margin-top:2px}
-.fm-tab .ok-col{white-space:nowrap}
-.fm-linhas{height:84px;background:repeating-linear-gradient(transparent 0 27px,#E8DCC6 27px 28px)}
-/* presente 2 */
-.feira-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
-.feira-grupo+.feira-grupo{margin-top:18px}
-.feira{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.feira label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--bg);cursor:pointer}
-.feira input{width:22px;height:22px;accent-color:var(--green);flex:none}
-.feira .fe{flex:none;font-size:1.3em}
-.feira .ft{flex:1;line-height:1.3}
-.feira .ft small{display:block;color:var(--muted);font-size:.8em}
-.feira .fn{flex:none;font-size:.7em;font-weight:800;color:var(--green);background:var(--green-s);border-radius:999px;padding:2px 9px}
-.feira input:checked~.ft{text-decoration:line-through;opacity:.5}
-/* presente 3 */
-.gel-cartao{background:#FFFDF6;color:#2b2418;border:2px solid #2F5D3A;border-radius:16px;padding:16px;margin-top:12px}
-.gel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #2F5D3A;padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap}
-.gel-cab b{font-family:var(--serif);font-size:1.25em;color:#2F5D3A}
-.gel-cab span{font-size:.8em;color:#7A6A57;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.gel-grade{display:grid;gap:14px}
-.gel-bloco h3{font-size:1em;color:#B4572A;margin-bottom:6px}
-.gel-item{border:1px solid #E8DCC6;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.86em;line-height:1.4;background:#fff}
-.gel-item p{margin:2px 0}
-.gel-nome{display:flex;gap:8px;align-items:center;font-family:var(--serif);font-weight:700;font-size:1.08em;margin-bottom:4px}
-.gel-nome a{color:#2F5D3A;text-decoration:none}
-.gel-at{color:#A8392B}
-.gel-rodape{margin:10px 0 0;font-size:.75em;color:#7A6A57;text-align:center}
-@media (min-width:640px){
-  .gel-grade{grid-template-columns:1fr 1fr}
-}
+/* barra de cima */
+.barra{position:sticky;top:0;z-index:40;background:var(--lousa);color:#F4ECD8;padding-top:env(safe-area-inset-top)}
+.barra[hidden]{display:none}
+.barra-in{display:flex;align-items:center;gap:4px;min-height:58px;padding:0 8px}
+.barra h1{flex:1;min-width:0;font-family:var(--disp);font-weight:700;font-size:1.35em;color:var(--ouro2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;letter-spacing:.01em}
+.barra h1:first-child{padding-left:12px}
+.bb{background:none;border:0;color:#F4ECD8;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:.9em;flex:none}
+.bb:active{background:rgba(255,255,255,.12)}
+.bb.on{color:var(--ouro)}
+.bb.on svg{fill:currentColor}
 
-/* ===== tinturas: partes de presente, vidrinhos e rótulos ===== */
-.parte.presente-parte .parte-cab{background:linear-gradient(135deg,#7A4A12,var(--amber))}
-body.noite .parte.presente-parte .parte-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
-.parte.presente-parte .parte-cab .rot{color:#FFE7A8}
-.grupo-tit{font-size:1.5em;color:var(--amber);margin:44px 0 4px}
-.regra-ouro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.regra-ouro div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:.82em;line-height:1.35}
-.regra-ouro b{display:block;font-family:var(--serif);font-size:1.6em;color:var(--terra)}
-.vid-form{display:grid;gap:10px}
-.vid-form select,.vid-form input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--bg);color:var(--ink)}
-.vid-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.vid-lista li{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.88em;line-height:1.4}
-.vid-lista .vi{flex:none;font-size:1.6em}
-.vid-lista .vt{flex:1}
-.vid-lista .vt b{font-family:var(--serif);display:block}
-.vid-st{flex:none;font-size:.72em;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.vid-st.esperando{background:var(--amber-s);color:var(--amber)}
-.vid-st.pronto{background:var(--green-s);color:var(--green)}
-.vid-st.vencido{background:var(--red-s);color:var(--red)}
-.vid-x{flex:none;background:none;border:0;color:var(--muted);font-size:1.2em;padding:4px}
-.rotulos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.rotulo{background:#FFFDF6;color:#2b2418;border:2px solid #5A3414;border-radius:12px;padding:10px 12px;font-size:.78em;line-height:1.35;page-break-inside:avoid}
-.rotulo .rn{font-family:var(--serif);font-weight:700;font-size:1.25em;color:#5A3414;display:flex;gap:6px;align-items:center;border-bottom:1.5px solid #5A3414;padding-bottom:4px;margin-bottom:6px}
+/* abas de baixo */
+.abas{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--larg);z-index:45;display:grid;grid-template-columns:repeat(5,1fr);background:var(--barra-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--linha);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.aba{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--suave);font-size:.68em;font-weight:600;padding:4px 0;border-radius:14px;position:relative}
+.aba .bolha{width:56px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.aba.on{color:var(--verde)}
+.aba.on .bolha{background:var(--verde-s)}
+.aba.on svg{stroke-width:2.2}
+.aba .ponto{position:absolute;top:2px;left:calc(50% + 10px);min-width:18px;height:18px;border-radius:9px;background:var(--terra);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* ============ peças comuns ============ */
+.miolo{padding:0 16px}
+.sec{margin-top:30px}
+.tit{font-family:var(--disp);font-weight:700;font-size:1.55em;color:var(--verde);margin:0 0 4px}
+.sub{color:var(--suave);font-size:.9em;margin:0 0 14px}
+.tit-linha{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tit-linha a{font-size:.85em;font-weight:700;color:var(--verde);text-decoration:none;white-space:nowrap}
+
+/* lousa: o quadro pintado da capa */
+.lousa{position:relative;overflow:hidden;color:#EFE6D2;
+  background:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.08),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(0,0,0,.28),transparent 70%),var(--lousa);
+  border-radius:20px 26px 18px 24px/24px 18px 26px 20px;padding:24px 20px 22px}
+.lousa.presente{background:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.1),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(0,0,0,.25),transparent 70%),#5A3A13}
+.lousa .rot{font-family:var(--disp);font-style:italic;font-weight:600;color:var(--ouro);font-size:1.05em;margin:0}
+.lousa h1,.lousa h2{font-family:var(--disp);font-weight:700;color:var(--ouro2);font-size:2.05em;line-height:1.02;margin:4px 0 0;letter-spacing:.005em}
+.lousa .lsub{margin:10px 0 0;font-size:.92em;color:#E6DCC6}
+.lousa .emo-fundo{position:absolute;right:-6px;bottom:-14px;font-size:96px;opacity:.13;line-height:1;pointer-events:none}
+.orn{display:flex;align-items:center;gap:10px;color:var(--ouro);margin:12px 0 0;font-size:.9em;max-width:240px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ouro))}
+.orn::after{background:linear-gradient(270deg,transparent,var(--ouro))}
+
+/* linhas de lista (estilo app) */
+.lista{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.linha{display:flex;align-items:center;gap:14px;padding:13px 14px;text-decoration:none;color:var(--tinta);background:none;border:0;width:100%;text-align:left;min-height:64px}
+.linha+.linha{border-top:1px solid var(--linha)}
+.linha:active{background:var(--verde-s)}
+.l-ico{flex:none;width:46px;height:46px;border-radius:13px;background:var(--verde-s);display:flex;align-items:center;justify-content:center;font-size:25px}
+.l-ico.num{font-family:var(--disp);font-weight:700;font-size:1.35em;color:var(--verde)}
+.l-ico.pres{background:var(--ambar-s)}
+.l-txt{flex:1;min-width:0}
+.l-txt b{display:block;font-weight:700;line-height:1.3}
+.l-txt small{display:block;color:var(--suave);font-size:.8em;line-height:1.35;margin-top:2px}
+.l-fim{flex:none;display:flex;align-items:center;gap:6px;color:var(--suave)}
+.l-fim svg.i{width:20px;height:20px}
+.l-estrela{color:#D49A12;font-size:1em}
+.selo-at{background:var(--ambar-s);color:var(--ambar);border:1px solid currentColor;font-size:.68em;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;font-size:.95em;min-height:52px}
+.btn-ouro{background:var(--ouro);color:#2A2218}
+.btn-verde{background:var(--verde);color:#fff}
+body.noite .btn-verde{color:#0F1A10}
+.btn-linha{background:transparent;border:1.5px solid var(--linha);color:var(--tinta)}
+.btn-largo{width:100%}
+.lnk{background:none;border:0;color:var(--verde);font-weight:700;text-decoration:underline;padding:6px 2px}
+
+/* chips */
+.chips-x{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;margin:0 -16px;scrollbar-width:none}
+.chips-x::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--linha);background:var(--cartao);color:var(--tinta);border-radius:999px;padding:8px 15px;font-size:.84em;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+body.noite .chip.on{color:#0F1A10}
+.chip.at.on{background:var(--ambar);border-color:var(--ambar)}
+
+/* vazio */
+.vazio{text-align:center;padding:34px 18px;color:var(--suave);background:var(--cartao);border:1.5px dashed var(--linha);border-radius:18px}
+.vazio .e{font-size:44px;line-height:1;margin-bottom:10px}
+.vazio b{display:block;color:var(--tinta);font-size:1.05em;margin-bottom:4px}
+.vazio p{margin:0 0 14px;font-size:.92em}
+
+/* aviso */
+.aviso{display:flex;gap:12px;align-items:flex-start;background:var(--verm-s);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--tinta);font-size:.92em;line-height:1.45}
+.aviso .e{font-size:1.5em;line-height:1.1}
+.aviso b{display:block;color:var(--verm)}
+
+/* ============ início ============ */
+.heroi{position:relative}
+.heroi-foto{position:relative;background:var(--lousa)}
+.heroi-img{width:100%;aspect-ratio:900/820;object-fit:cover;object-position:50% 0}
+.heroi-foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,var(--papel));pointer-events:none}
+.heroi-txt{position:relative;z-index:2;padding:0 16px;margin-top:-30px}
+.saud{font-family:var(--disp);font-weight:700;font-size:1.6em;line-height:1.1;margin:14px 2px 0;color:var(--tinta)}
+.heroi-txt .buscador{position:relative}
+.buscador{display:flex;align-items:center;gap:10px;width:100%;background:var(--cartao);border:1.5px solid var(--linha);border-radius:16px;padding:0 16px;min-height:56px;color:var(--suave);text-decoration:none;font-size:.95em;box-shadow:0 6px 20px rgba(40,25,5,.10)}
+.continuar{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--lousa);color:#EFE6D2;border-radius:18px;padding:14px 16px;text-decoration:none}
+.continuar .l-ico{background:rgba(255,255,255,.1)}
+.continuar small{display:block;color:var(--ouro);font-family:var(--disp);font-style:italic;font-weight:600;font-size:1.02em}
+.continuar b{display:block;line-height:1.3}
+.continuar svg.i{color:var(--ouro)}
+.sintomas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sint{display:flex;align-items:center;gap:10px;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:11px 12px;text-decoration:none;color:var(--tinta);font-size:.84em;font-weight:600;line-height:1.3;min-height:60px}
+.sint:active{border-color:var(--verde);background:var(--verde-s)}
+.sint .e{font-size:1.5em;flex:none}
+.regra{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.regra div{padding:14px 8px;text-align:center;font-size:.78em;line-height:1.3;color:var(--suave)}
+.regra div+div{border-left:1px solid var(--linha)}
+.regra b{display:block;font-family:var(--disp);font-size:2.1em;line-height:1;color:var(--ambar);margin-bottom:4px}
+.presentes-x{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.presentes-x::-webkit-scrollbar{display:none}
+.pres-card{flex:0 0 76%;scroll-snap-align:start;background:#5A3A13;color:#EFE6D2;border-radius:18px 22px 16px 20px;padding:18px 16px;text-decoration:none;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column}
+.pres-card .e{font-size:34px;line-height:1}
+.pres-card small{font-family:var(--disp);font-style:italic;font-weight:600;color:var(--ouro);font-size:1.02em;margin-top:10px}
+.pres-card b{font-family:var(--disp);font-size:1.45em;line-height:1.05;color:var(--ouro2);margin:2px 0 6px}
+.pres-card span.d{font-size:.8em;line-height:1.4;color:#E3D6BC}
+.vid-resumo{display:block;text-decoration:none;color:var(--tinta)}
+.vid-resumo .lista{border-color:var(--ambar)}
+
+/* ============ livro / busca ============ */
+.busca-fixa{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:30;background:var(--papel);padding:12px 16px 10px;border-bottom:1px solid transparent}
+.busca-fixa.rolou{border-bottom-color:var(--linha)}
+.campo-busca{display:flex;align-items:center;gap:10px;background:var(--cartao);border:1.5px solid var(--linha);border-radius:16px;padding:0 6px 0 14px;min-height:54px;color:var(--suave)}
+.campo-busca:focus-within{border-color:var(--verde)}
+.campo-busca input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--tinta);padding:12px 0;outline:none}
+.campo-busca input::-webkit-search-cancel-button{display:none}
+.limpa-busca{background:none;border:0;color:var(--suave);width:40px;height:40px;border-radius:50%;font-size:1.1em}
+.busca-fixa .chips-x{margin-top:10px}
+.contador{font-size:.82em;color:var(--suave);margin:4px 0 10px}
+
+/* ============ parte ============ */
+.intro{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-top:14px;font-size:.95em}
+.intro p{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.intro.aberta p{display:block}
+.intro .lnk{margin-top:4px}
+.navs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.nav-rec{display:flex;flex-direction:column;gap:2px;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tinta);font-size:.84em;line-height:1.3;min-height:64px}
+.nav-rec small{color:var(--suave)}
+.nav-rec.prox{text-align:right;grid-column:2}
+
+/* ============ receita ============ */
+.rec-cab{margin:14px 16px 0}
+.medalha{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--ouro),0 0 0 5px rgba(228,185,87,.14);margin-bottom:14px}
+.rec-cab h1{font-size:1.85em}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{background:rgba(255,255,255,.1);color:#EFE6D2;border-radius:999px;padding:3px 12px;font-size:.74em;font-weight:700}
+.rec-corpo{padding:0 16px;display:grid;gap:14px;margin-top:16px}
+.bloco h3{font-family:var(--disp);font-weight:700;font-size:1.3em;color:var(--verde);margin:6px 0 8px}
+.bloco p{margin:0}
+.uso{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.ing ul{list-style:none;margin:0;padding:0;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.ing li+li{border-top:1px solid var(--linha)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;line-height:1.45}
+.ing input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--linha);border-radius:7px;margin:1px 0 0;background:var(--papel);display:grid;place-content:center}
+.ing input::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ing input:checked{background:var(--verde);border-color:var(--verde)}
+.ing input:checked::after{opacity:1}
+.ing input:checked+span{text-decoration:line-through;opacity:.5}
+.passos ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:0}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;padding:10px 0;position:relative}
+.passos li::before{content:counter(p);flex:none;width:32px;height:32px;border-radius:50%;background:var(--lousa);color:var(--ouro2);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:1.05em;position:relative;z-index:1}
+.passos li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:42px;bottom:-10px;width:1.5px;background:var(--linha)}
+body.noite .passos li::before{background:#2C4230}
+.caixa{border-radius:16px;padding:14px 16px;font-size:.94em;line-height:1.5}
+.caixa b.t{display:block;margin-bottom:4px}
+.dose{background:var(--azul-s)}
+.dica{background:var(--ambar-s)}
+.dica b.t{font-family:var(--disp);font-style:italic;font-size:1.15em;color:var(--ambar)}
+.cuidado{background:var(--verm-s)}
+.cuidado b.t{color:var(--verm)}
+.cuidado .al{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cuidado .al span{background:var(--cartao);border-radius:999px;font-size:.78em;padding:3px 10px;font-weight:600}
+.cuidado .al span.meu{background:var(--ambar-s);box-shadow:inset 0 0 0 1.5px var(--ambar)}
+.medico{border:2px dashed var(--verm)}
+.medico b.t{color:var(--verm)}
+.perfil-aviso{background:var(--ambar-s);box-shadow:inset 0 0 0 2px var(--ambar);border-radius:16px;padding:14px 16px;font-size:.92em}
+.perfil-aviso a{color:var(--verde);font-weight:700}
+.acao-molho{margin-top:6px}
+
+/* ============ vidrinhos ============ */
+.jarro{flex:none;position:relative;width:44px;height:52px;margin:6px 1px 0;border:2px solid var(--suave);border-radius:7px 7px 13px 13px;overflow:hidden;background:var(--papel)}
+.jarro::before{content:"";position:absolute;left:8px;right:8px;top:-2px;height:5px;background:var(--suave);border-radius:0 0 3px 3px;z-index:3}
+.jarro i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:linear-gradient(180deg,#D69A3A,#8A4E0E);transition:height .6s ease}
+.jarro.vencido i{background:linear-gradient(180deg,#B7AE9F,#8C8476)}
+.jarro em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;z-index:2}
+.vid-st{font-size:.72em;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vid-st.esperando{background:var(--ambar-s);color:var(--ambar)}
+.vid-st.pronto{background:var(--verde-s);color:var(--verde)}
+.vid-st.vencido{background:var(--verm-s);color:var(--verm)}
+.vid-x{background:none;border:0;color:var(--suave);width:40px;height:40px;border-radius:50%;font-size:1.05em}
+.form{display:grid;gap:10px;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.form label{font-size:.82em;font-weight:700;color:var(--suave);display:grid;gap:6px}
+.form select,.form input{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font:inherit;font-size:1rem;background:var(--papel);color:var(--tinta);min-height:50px}
+
+/* ============ mais ============ */
+.grupo-tit{font-size:.82em;font-weight:700;color:var(--suave);margin:26px 4px 8px}
+.ajuste{display:flex;align-items:center;gap:6px}
+.ajuste button{width:44px;height:40px;border-radius:12px;border:1.5px solid var(--linha);background:var(--papel);font-weight:700}
+.ajuste output{min-width:30px;text-align:center;font-weight:700}
+.chave{width:52px;height:30px;border-radius:999px;background:var(--linha);position:relative;transition:background .2s;flex:none}
+.chave::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.chave.on{background:var(--verde)}
+.chave.on::after{transform:translateX(22px)}
+.texto{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:18px}
+.texto p{margin:0 0 12px}
+.texto p:last-child{margin:0}
+.assina{font-family:var(--disp);font-style:italic;font-weight:700;font-size:1.3em;color:var(--verde)}
+.pchips{display:grid;gap:8px}
+.pchip{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--linha);background:var(--cartao);border-radius:14px;padding:12px 14px;font-size:.92em;font-weight:600;min-height:54px}
+.pchip .cx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--linha);display:grid;place-content:center;color:#fff;font-size:14px;font-weight:700}
+.pchip[aria-pressed="true"]{border-color:var(--ambar);background:var(--ambar-s)}
+.pchip[aria-pressed="true"] .cx{background:var(--ambar);border-color:var(--ambar)}
+.avisos{list-style:none;margin:0;padding:0}
+.avisos li{display:flex;gap:14px;padding:14px 16px;font-size:.94em;line-height:1.5}
+.avisos li+li{border-top:1px solid var(--linha)}
+.avisos .e{flex:none;font-size:1.4em;line-height:1.2}
+.passo-uso{display:flex;gap:14px;padding:14px 16px}
+.passo-uso+.passo-uso{border-top:1px solid var(--linha)}
+.passo-uso .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lousa);color:var(--ouro2);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:1.15em}
+.passo-uso b{display:block}
+.legal{font-size:.78em;color:var(--suave);text-align:center;padding:26px 8px 0;line-height:1.5}
+.rotulos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.rotulo{background:#FFFDF6;color:#2b2418;border:2px solid #1E2D21;border-radius:10px;padding:10px 12px;font-size:.74em;line-height:1.35;break-inside:avoid}
+.rotulo .rn{font-family:var(--disp);font-weight:700;font-size:1.35em;color:#1E2D21;display:flex;gap:6px;align-items:center;border-bottom:1.5px solid #1E2D21;padding-bottom:4px;margin-bottom:6px;line-height:1.1}
 .rotulo p{margin:2px 0}
-.rotulo .rl{border-bottom:1px dotted #8a7a62;display:inline-block;min-width:70px}
-.rotulo .rp{font-size:.85em;color:#7A6A57;margin-top:5px}
-@media (min-width:640px){.rotulos{grid-template-columns:repeat(3,1fr)}}
+.rotulo .rl{border-bottom:1px dotted #8a7a62;display:inline-block;min-width:60px}
+.rotulo .rp{font-size:.88em;color:#6F604B;margin-top:5px}
+.passos-inst{counter-reset:k;list-style:none;margin:0;padding:0}
+.passos-inst li{counter-increment:k;display:flex;gap:12px;padding:8px 0;align-items:flex-start}
+.passos-inst li::before{content:counter(k);flex:none;width:28px;height:28px;border-radius:50%;background:var(--verde-s);color:var(--verde);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85em}
 
-/* impressão / PDF */
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--lousa);color:#F4ECD8;padding:12px 18px;border-radius:14px;font-size:.9em;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast a{color:var(--ouro);font-weight:700;pointer-events:auto;margin-left:8px}
+
+@media (min-width:520px){
+  .rotulos{grid-template-columns:repeat(3,1fr)}
+  .pres-card{flex-basis:44%}
+}
+
+/* ============ impressão ============ */
+.impressao .rec-print{break-inside:avoid;margin:18px 0;border:1px solid #ddd;border-radius:12px;padding:12px 14px}
 @media print{
-  body.imprime-so #app>*:not(.alvo-print){display:none!important}
-  body.imprime-so .alvo-print .sec-tit,body.imprime-so .alvo-print .sec-sub,body.imprime-so .alvo-print .card:not(.rotulos-card){display:none!important}
-  .rotulos{grid-template-columns:repeat(3,1fr)!important;gap:4mm}
-  #vidrinhos{display:none!important}
-  body.imprime-so .presente{page-break-before:auto;margin-top:0}
-  .presente{page-break-before:always}
-  .presente-cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cond{page-break-inside:avoid}
-  .cond-corpo{display:grid!important}
-  .gel-cartao{border-width:1.5px;padding:8px;font-size:9pt}
-  .gel-grade{grid-template-columns:1fr 1fr!important;gap:6px}
-  .gel-item{padding:5px 7px;margin-bottom:4px;page-break-inside:avoid}
-  #presente-geladeira .presente-cab{display:none}
-  body.imprime-so #presente-remedio>*:not(#folhaMedico){display:none!important}
-  .fm-papel{border:0;padding:0}
-  @page{margin:12mm}
-  :root{--fs:12pt}
-  body,body.noite{background:#fff;color:#222;--bg:#fff;--card:#fff;--ink:#222}
-  .topbar,.ferramentas,.topo-btn,.capa .btn,.fav,.chevron,.perfil-chips,#perfilCard,.no-print{display:none!important}
-  .capa{padding:40px 10px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .parte{page-break-before:always}
-  .rec{page-break-inside:avoid;box-shadow:none}
-  .rec[hidden]{display:none!important}
-  .wrap{max-width:none;padding:0 6mm}
+  :root,body.noite{--papel:#fff;--cartao:#fff;--tinta:#222;--fs:11.5pt}
+  body{background:#fff}
+  .barra,.abas,.toast,.no-print{display:none!important}
+  .app{box-shadow:none;max-width:none}
+  .tela{padding:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.so-rotulos .tela>*:not(.miolo){display:none!important}
+  body.so-rotulos .miolo>*:not(.rotulos){display:none!important}
+  .rotulos{grid-template-columns:repeat(3,1fr)!important;gap:4mm}
+  .impressao .parte-print{break-before:page}
+  @page{margin:12mm}
 }
 </style>
 </head>
 <body>
-<header class="topbar no-print">
-  <div class="wrap">
-    <div class="brand">🏺 A Botica dos Antigos</div>
-    <button class="tb-btn" id="fMenos" aria-label="Diminuir letra">A−</button>
-    <button class="tb-btn" id="fMais" aria-label="Aumentar letra">A+</button>
-    <button class="tb-btn" id="btnTema" aria-label="Modo noturno">🌙</button>
-    <button class="tb-btn" id="btnBusca" aria-label="Buscar receita">🔍</button>
-    <button class="tb-btn" id="btnPdf" aria-label="Salvar em PDF">PDF</button>
-  </div>
-  <div class="progresso"><i id="barra"></i></div>
-</header>
-<main id="app"></main>
-<button class="topo-btn" id="topoBtn" aria-label="Voltar ao topo">↑</button>
+<div class="app">
+  <header class="barra" id="barra"></header>
+  <main class="tela" id="tela"></main>
+</div>
+<nav class="abas" id="abas" aria-label="Navegação"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const P=[],R=[];
 
@@ -995,7 +986,7 @@ cuidado:"Não jogue a erva molhada de álcool direto no vaso da planta: o álcoo
 alertas:[]});
 
 /* ============================================================
-   MOTOR DO EBOOK  —  A Botica dos Antigos
+   MOTOR DO APP  —  A Botica dos Antigos  (v2: app em telas)
    Para trocar o nome do narrador, mude a constante abaixo.
    ============================================================ */
 const NARRADOR="Seu Antônio";
@@ -1017,16 +1008,16 @@ const ALERTAS={
   alergia:{i:"🤧",t:"Alergia à planta ou à família dela"}
 };
 const PERFIL_OPCOES=[
-  ["alcool","🍷 Não posso tomar álcool"],
-  ["anticoag","🩸 Uso anticoagulante / AAS"],
-  ["diabetes","🍬 Tenho diabetes"],
-  ["pressao","❤️ Remédio de pressão, diurético ou coração"],
-  ["sedativo","😴 Calmante / remédio para dormir"],
-  ["tireoide","🦋 Tireoide"],
-  ["gravida","🤰 Grávida ou amamentando"],
-  ["vesicula","🟡 Pedra na vesícula"],
-  ["gastrite","🔥 Gastrite ou refluxo"],
-  ["figado","🟤 Problema de fígado"]
+  ["alcool","🍷","Não posso tomar álcool"],
+  ["anticoag","🩸","Uso anticoagulante ou AAS"],
+  ["diabetes","🍬","Tenho diabetes"],
+  ["pressao","❤️","Remédio de pressão, diurético ou coração"],
+  ["sedativo","😴","Calmante ou remédio para dormir"],
+  ["tireoide","🦋","Tireoide"],
+  ["gravida","🤰","Grávida ou amamentando"],
+  ["vesicula","🟡","Pedra na vesícula"],
+  ["gastrite","🔥","Gastrite ou refluxo"],
+  ["figado","🟤","Problema de fígado"]
 ];
 const SINTOMAS=[
   ["🍽️","Comi demais, a barriga está pesada",2],["🔥","Queimação no estômago",2],
@@ -1045,8 +1036,9 @@ const PRESENTES=[
 /* dias de molho e meses de validade, quando diferem do padrão (15 dias, 12 meses) */
 const TEMPOS={"t-cravo-repelente":[7,12],"s-glicerito":[21,6],"s-oximel":[15,3],"s-mel-ervas":[14,6],"pr-vinagre":[14,6],"pr-azeite":[7,2],"nj-vinagre-limpeza":[14,12]};
 const TIPOS=["Todas","Tintura","Garrafada","Uso por fora","O jeito de fazer","Sem álcool","Do quintal","Presente","Aproveitamento"];
-const MOMENTO={manha:"Manhã",tarde:"Tarde",noite:"Noite",qualquer:"Qualquer hora"};
+const MOMENTO={manha:"☀️ Manhã",tarde:"🌤️ Tarde",noite:"🌙 Noite",qualquer:"🕰️ Qualquer hora"};
 const LAB_PADRAO={uso:"Para que os antigos usavam",ing:"O que você vai precisar",passos:"Como fazer",dose:"⏱️ Quanto e de quanto em quanto",cuidado:"⚠️ Cuidados",medico:"🚑 Quando procurar o médico"};
+const PDF="a-botica-dos-antigos.pdf";
 
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1062,6 +1054,7 @@ let fav=new Set(store.get('fav',[]));
 let vidros=store.get('vidros',[]);
 let fs=store.get('fs',18);
 let tema=store.get('tema','dia');
+let ultima=store.get('ultima',null);
 let filtroTipo="Todas", especial="", busca="";
 const porId={}, parteN={};
 P.forEach(p=>parteN[p.n]=p);
@@ -1069,357 +1062,455 @@ R.forEach(r=>{porId[r.id]=r;r._h=norm([r.nome,r.sub,r.tipo,r.uso,r.ing.join(' ')
 const PRINC=P.filter(p=>!p.b), PRES=P.filter(p=>p.b);
 const nPrinc=R.filter(r=>!parteN[r.p].b).length, nPres=R.length-nPrinc;
 const FAZIVEIS=R.filter(r=>["Tintura","Garrafada","Uso por fora"].includes(r.tipo)&&r.id!=="g-seguranca"||["s-glicerito","s-oximel","s-mel-ervas","pr-vinagre","pr-azeite","nj-vinagre-limpeza"].includes(r.id));
+const recsDa=n=>R.filter(r=>r.p===n);
+const curto=s=>String(s).split(' — ')[0];
+const resto=s=>String(s).split(' — ').slice(1).join(' — ');
+const rotParte=p=>p.b?'Presente '+p.b:'Parte '+p.n;
+const precisaAtencao=r=>r.alertas.some(a=>perfil.has(a));
 
-/* ---------- blocos de página ---------- */
-function htmlCapa(){
-  return `<section class="capa">
-    <div class="wrap">
-      <img class="foto" src="assets/capa.jpg" alt="" onerror="this.remove()">
-      <div class="selo">🏺</div>
-      <div class="faixa">Tinturas e garrafadas · Edição 1.0</div>
-      <h1><em>A Botica</em>dos Antigos</h1>
-      <p class="lead">Os vidrinhos que a vó guardava no armário: a erva no álcool de beber, coada, em gotinhas que duram um ano — com a medida certa e os cuidados de cada um.</p>
-      <div class="selos"><span>🏺 ${nPrinc} preparos</span><span>📚 ${PRINC.length} partes</span><span>⚠️ Cuidados em cada vidrinho</span><span>🎁 ${PRES.length} presentes</span></div>
-      <a class="btn btn-ouro" href="#como">Começar agora</a>
-      <a class="btn btn-vazado" href="#sintomas">Achar pelo que sinto</a>
-    </div></section>`;
-}
-function htmlCarta(){
-  return `<div class="wrap"><section class="bloco-pag" id="carta">
-    <h2 class="sec-tit">Uma palavra de ${esc(NARRADOR)}</h2>
-    <div class="card carta">
-      <p>Na casa da minha avó tinha um armário só de vidrinhos. Cada um com uma erva diferente de molho na cachaça, cada um com o seu nome escrito a lápis num papelzinho. Quando alguém chegava do almoço de domingo com a barriga pesada, ou não conseguia dormir de preocupação, ela abria o armário, pingava umas gotas num copo d'água e pronto. Era a nossa botica, como os antigos chamavam a farmácia.</p>
-      <p>Esse costume foi sumindo. Ficou a fama de ‘garrafada’, muitas vezes vendida em feira sem ninguém saber o que tem dentro. Este livro é para trazer o costume de volta do jeito certo: com álcool de beber, medida certa, quinze dias de paciência e os cuidados de cada planta escritos com todas as letras.</p>
-      <p>Faça o primeiro vidrinho com calma. Depois do primeiro, você não para mais.</p>
-      <p class="assina">— ${esc(NARRADOR)}</p>
-    </div>
-    <div class="destaque-aviso">
-      <h3>⚠️ O aviso mais importante do livro</h3>
-      <p>Tudo aqui é <b>tradição popular</b>, costume de casa. <b>Não é remédio de médico e não substitui o que o seu doutor receitou.</b> Se você toma remédio de pressão, de açúcar, de coração, de tireoide, de dormir ou anticoagulante, continue tomando direitinho: os vidrinhos andam <b>junto</b>, nunca por cima.</p>
-      <p>As tinturas e garrafadas <b>têm álcool</b>. Não são para criança, grávida, quem amamenta, quem está largando a bebida ou quem toma remédio que não combina com álcool — para eles existe o primeiro presente, a Farmacinha Sem Álcool. Dor forte, febre, falta de ar ou algo que não melhora em poucos dias: <b>procure atendimento médico.</b></p>
-    </div>
-  </section></div>`;
-}
-function htmlComo(){
-  return `<div class="wrap"><section class="bloco-pag" id="como">
-    <h2 class="sec-tit">Como usar este livro</h2>
-    <p class="sec-sub">A regra de ouro dos vidrinhos, em três números:</p>
-    <div class="regra-ouro"><div><b>1 : 5</b>1 parte de erva seca para 5 de álcool</div><div><b>15</b>dias de molho, no escuro, sacudindo todo dia</div><div><b>1 ano</b>de validade depois de coada</div></div>
-    <div class="card passos3" style="margin-top:14px">
-      <div class="passo3"><span class="n">1</span><div><b>Comece pela Parte 1</b>Ela ensina o álcool certo (e o que nunca usar), a medida, o tempo e o vidro. Com isso, todos os outros vidrinhos saem iguais.</div></div>
-      <div class="passo3"><span class="n">2</span><div><b>Ache pelo que você sente</b>Use os atalhos logo abaixo ou a busca. Cada parte cuida de uma coisa: digestão, calma, inverno, corpo cansado...</div></div>
-      <div class="passo3"><span class="n">3</span><div><b>Marque o seu perfil de cuidado</b>Diga se não pode tomar álcool, que remédios usa e o livro destaca em amarelo os vidrinhos que pedem atenção para você.</div></div>
-      <div class="passo3"><span class="n">4</span><div><b>Anote os seus vidrinhos</b>Em ‘Meus vidrinhos’, diga o que botou de molho e quando: o livro avisa o dia de coar e o dia em que vence.</div></div>
-    </div>
-    <p class="sec-sub" style="margin-top:14px">💡 Toque no ☆ para guardar as favoritas. Toque em A+ lá em cima para aumentar a letra.</p>
-  </section></div>`;
-}
-function htmlPresentesAtalho(){
-  const it=PRESENTES.map(p=>{const parte=PRES.find(x=>x.b===p[0]);return `<a class="presente-atalho" href="#parte-${parte.n}"><span class="e">${p[1]}</span><span><small>Presente ${p[0]}</small><b>${esc(p[2])}</b>${esc(p[3])}</span></a>`;}).join('');
-  return `<div class="wrap"><section class="bloco-pag" id="presentes">
-    <h2 class="sec-tit">🎁 Os ${PRES.length} presentes que vêm junto</h2>
-    <p class="sec-sub">${nPres} receitas e guias a mais, dentro deste mesmo livro.</p>
-    <div class="presentes-grade">${it}</div>
-  </section></div>`;
-}
-function htmlSintomas(){
-  const tiles=SINTOMAS.map(s=>`<a class="tile" href="#parte-${s[2]}"><span class="e">${s[0]}</span><span>${esc(s[1])}<small>${parteN[s[2]].b?'Presente '+parteN[s[2]].b:'Parte '+s[2]}</small></span></a>`).join('');
-  const item=p=>`<a class="sum-item" href="#parte-${p.n}"><span class="num">${p.b?'🎁':p.n}</span><span><b>${esc(p.e)} ${esc(p.t.split(' — ')[0])}</b><small>${R.filter(r=>r.p===p.n).length} ${p.b?'itens':'preparos'}</small></span></a>`;
-  return `<div class="wrap"><section class="bloco-pag" id="sintomas">
-    <h2 class="sec-tit">Quando bate... olhe aqui</h2>
-    <p class="sec-sub">Toque no que você está sentindo e vá direto à parte certa.</p>
-    <div class="grade">${tiles}</div>
-    <h2 class="sec-tit" style="margin-top:34px">Sumário</h2>
-    <p class="sec-sub">As ${PRINC.length} partes do livro e os ${PRES.length} presentes.</p>
-    <div class="sumario">${PRINC.map(item).join('')}${PRES.map(item).join('')}<a class="sum-item" href="#rotulos"><span class="num">🏷️</span><span><b>Rótulos para imprimir</b><small>para colar nos vidrinhos</small></span></a></div>
-  </section></div>`;
-}
-function htmlPerfil(){
-  const chips=PERFIL_OPCOES.map(o=>`<button class="pchip" data-perfil="${o[0]}" aria-pressed="${perfil.has(o[0])}">${esc(o[1])}</button>`).join('');
-  return `<div class="wrap"><section class="bloco-pag" id="perfilCard">
-    <h2 class="sec-tit">Meu perfil de cuidado</h2>
-    <p class="sec-sub">Marque o que vale para você. Fica salvo só neste aparelho e serve para destacar avisos.</p>
-    <div class="card">
-      <div class="perfil-chips">${chips}</div>
-      <p id="perfilResumo"></p>
-      <p class="sec-sub" style="margin:10px 0 0">Isto não substitui a opinião do seu médico: é só um lembrete visual.</p>
-    </div>
-  </section></div>`;
-}
-function htmlVidrinhos(){
-  const hoje=new Date().toISOString().slice(0,10);
-  const ops=FAZIVEIS.map(r=>`<option value="${r.id}">${r.ico} ${esc(r.nome)}</option>`).join('');
-  return `<div class="wrap"><section class="bloco-pag" id="vidrinhos">
-    <h2 class="sec-tit">🗓️ Meus vidrinhos</h2>
-    <p class="sec-sub">Botou um vidrinho de molho? Anote aqui: o livro lembra o dia de coar e o dia em que vence. Fica salvo só neste aparelho.</p>
-    <div class="card">
-      <div class="vid-form">
-        <select id="vidSel" aria-label="Qual vidrinho">${ops}</select>
-        <input id="vidData" type="date" value="${hoje}" aria-label="Dia em que botou de molho">
-        <button class="btn btn-verde" id="vidAdd">+ Botei de molho neste dia</button>
-      </div>
-      <ul class="vid-lista" id="vidLista"></ul>
-    </div>
-  </section></div>`;
-}
-function htmlFerramentas(){
-  const chips=TIPOS.map(t=>`<button class="fchip${t==='Todas'?' on':''}" data-tipo="${t}">${t}</button>`).join('')
-    +`<button class="fchip" data-esp="fav">⭐ Minhas favoritas</button><button class="fchip" data-esp="atencao" id="chipAtencao" hidden>⚠️ Pedem atenção para mim</button>`;
-  return `<div class="wrap"><section class="bloco-pag" id="receitas">
-    <h2 class="sec-tit">Todos os vidrinhos</h2>
-    <p class="sec-sub">Busque por nome, planta ou problema (ex.: “sono”, “tosse”, “gengibre”, “sem álcool”).</p>
-    <div class="ferramentas">
-      <input id="busca" type="search" placeholder="🔍 Buscar..." autocomplete="off">
-      <div class="filtros">${chips}</div>
-      <div class="ferr-linha"><span id="resultado"></span>
-        <span><button class="link-btn" id="abrirTodas">Abrir todas</button> · <button class="link-btn" id="fecharTodas">Fechar todas</button> · <button class="link-btn" id="limpar">Limpar filtros</button></span></div>
-    </div>
-  </section></div>`;
-}
-function htmlRec(r){
-  const L=Object.assign({},LAB_PADRAO,parteN[r.p].lab||{});
-  const al=r.alertas.map(a=>ALERTAS[a]);
-  const icones=al.slice(0,3).map(a=>`<span title="${esc(a.t)}">${a.i}</span>`).join('');
-  const chips=al.map(a=>`<span>${a.i} ${esc(a.t)}</span>`).join('');
-  return `<details class="rec" id="r-${r.id}" data-id="${r.id}">
-    <summary>
-      <span class="rec-ico">${r.ico}</span>
-      <span class="rec-tit"><b>${esc(r.nome)}</b><small>${esc(r.sub)}</small></span>
-      <span class="rec-alertas">${icones}</span>
-      <button class="fav no-print" data-fav="${r.id}" aria-label="Favoritar">☆</button>
-      <span class="chevron">▼</span>
-    </summary>
-    <div class="rec-corpo">
-      <div class="meta"><span class="tag">${esc(r.tipo)}</span><span class="tag t2">${MOMENTO[r.mom[0]]||''}${r.mom.length>1?' · '+MOMENTO[r.mom[1]]:''}</span></div>
-      <div class="perfil-aviso" data-perfil-box></div>
-      <div class="bl uso"><h4>${esc(L.uso)}</h4><p>${esc(r.uso)}</p></div>
-      <div class="bl ing"><h4>${esc(L.ing)}</h4><ul>${r.ing.map(i=>`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul></div>
-      <div class="bl passos"><h4>${esc(L.passos)}</h4><ol>${r.passos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
-      ${r.dose?`<p class="dose"><b>${esc(L.dose)}:</b> ${esc(r.dose)}</p>`:''}
-      ${r.dica?`<div class="dica"><b class="t">💡 A dica de ${esc(NARRADOR)}</b>${esc(r.dica)}</div>`:''}
-      ${r.cuidado?`<div class="cuidado"><b class="t">${esc(L.cuidado)}</b>${esc(r.cuidado)}${chips?`<div class="chips">${chips}</div>`:''}</div>`:''}
-      ${r.medico?`<div class="medico"><b class="t">${esc(L.medico)}</b>${esc(r.medico)}</div>`:''}
-    </div>
-  </details>`;
-}
-function htmlParte(p){
-  const recs=R.filter(r=>r.p===p.n);
-  const cab=p.b===1?`<div class="wrap"><h2 class="grupo-tit">🎁 Os presentes</h2><p class="sec-sub">Tudo o que vem junto com o livro.</p></div>`:'';
-  return `${cab}<div class="wrap"><section class="parte${p.b?' presente-parte':''}" id="parte-${p.n}">
-    <div class="parte-cab"><span class="emo">${p.e}</span>
-      <div class="rot">${p.b?'Presente '+p.b:'Parte '+p.n}</div>
-      <h2>${esc(p.t)}</h2>
-      <p>${esc(p.intro)}</p>
-      <span class="contagem"></span>
-    </div>
-    <div class="lista-rec">${recs.map(htmlRec).join('')}</div>
-  </section></div>`;
-}
-function htmlRotulos(){
-  const lista=FAZIVEIS.concat(R.filter(r=>r.tipo==="Presente"&&!FAZIVEIS.includes(r)&&r.id!=="pr-tintura-presente"));
-  const rot=r=>{
-    const ext=r.alertas.includes('externo'), alc=r.alertas.includes('alcool');
-    const aviso=ext?'<b>USO EXTERNO — NÃO BEBER</b>':(alc?'Contém álcool · Agite antes de usar':'Feito à mão');
-    return `<div class="rotulo"><div class="rn"><span>${r.ico}</span><span>${esc(r.nome.replace(/ — .*/,''))}</span></div>
-      <p>Feito em: <span class="rl"></span></p><p>Pronto em: <span class="rl"></span></p><p>Vence em: <span class="rl"></span></p>
-      <p class="rp">${aviso} · A Botica dos Antigos</p></div>`;};
-  return `<div class="wrap"><section class="bloco-pag" id="rotulos">
-    <h2 class="sec-tit">🏷️ Rótulos para imprimir</h2>
-    <p class="sec-sub">Imprima em papel adesivo (ou papel comum e cola), recorte e cole nos vidrinhos. Escreva as datas à mão.</p>
-    <div class="card no-print"><button class="btn btn-verde" id="btnRotulos">🖨️ Imprimir só os rótulos</button></div>
-    <div class="rotulos">${lista.map(rot).join('')}</div>
-  </section></div>`;
-}
-function htmlTabela(){
-  return `<div class="wrap"><section class="bloco-pag" id="avisos">
-    <h2 class="sec-tit">Os avisos que valem para o livro inteiro</h2>
-    <p class="sec-sub">Releia sempre que tiver dúvida.</p>
-    <ul class="lista-avisos">
-      <li><span class="ic">🥃</span><span><b>Só álcool de beber</b>: álcool de cereais, cachaça ou vodka. <b>Nunca</b> álcool de farmácia, de limpeza, em gel ou de posto.</span></li>
-      <li><span class="ic">💊</span><span><b>Nunca largue o remédio que o seu médico mandou.</b> Os vidrinhos vão junto, para ajudar — nunca no lugar.</span></li>
-      <li><span class="ic">🍷</span><span>Tintura e garrafada <b>têm álcool</b>: nada para criança, grávida, quem amamenta, quem está largando a bebida ou toma remédio que não combina com álcool. Para eles, a Farmacinha Sem Álcool.</span></li>
-      <li><span class="ic">🩸</span><span>Quem toma remédio para <b>afinar o sangue</b> vai com cuidado no gengibre, na cúrcuma, na canela, no cravo e <b>não usa guaco</b>. Pergunte ao médico antes.</span></li>
-      <li><span class="ic">🚫</span><span><b>Arnica, calêndula, alecrim, erva-baleeira, cravo e romã</b> desta coleção são de passar ou gargarejar. Guarde separado e escreva no rótulo: NÃO BEBER.</span></li>
-      <li><span class="ic">🔒</span><span>Guarde os vidrinhos <b>no alto, longe das crianças</b>, como se guarda remédio.</span></li>
-      <li><span class="ic">🏪</span><span><b>Não compre garrafada sem rótulo</b> nem de quem promete curar doença. Faça em casa, sabendo o que tem dentro.</span></li>
-      <li><span class="ic">🚑</span><span><b>Se piorar, se der febre, dor forte, ou se não passar em poucos dias — procure o médico.</b> Intoxicação: CEATOX 0800 722 6001.</span></li>
-    </ul>
-  </section></div>`;
-}
-function htmlDespedida(){
-  return `<div class="wrap"><section class="bloco-pag" id="despedida">
-    <h2 class="sec-tit">Um abraço de ${esc(NARRADOR)}</h2>
-    <div class="card carta">
-      <p>O armário de vidrinhos da minha avó não existe mais, mas agora existe o seu. Cada vidro que você botar de molho, sacudir todo dia e coar com cuidado é um pedaço desse saber que continua vivo.</p>
-      <p>Ensine a quem você ama: a filha, o neto, a vizinha. Mostre o álcool certo, a medida, a paciência dos quinze dias. E ensine também os cuidados, que valem tanto quanto as receitas.</p>
-      <p>Um abraço apertado, com muito carinho.</p>
-      <p class="assina">— ${esc(NARRADOR)}</p>
-    </div>
-  </section></div>`;
-}
-function htmlRodape(){
-  return `<footer class="rodape"><div class="wrap">
-    <div class="legal">Conteúdo de tradição popular, com fins de informação. Não é remédio de médico e não substitui a orientação do seu doutor. As tinturas e garrafadas contêm álcool. Grávidas, crianças, quem amamenta e quem toma remédio de uso contínuo devem conversar com o médico antes. Se aparecer dor forte, febre, falta de ar ou algo que não passa em poucos dias, procure atendimento médico.</div>
-    © A Botica dos Antigos · Tinturas e Garrafadas · Edição 1.0 · Conteúdo de tradição popular, com fins informativos.
-  </div></footer>`;
-}
+const IC={
+  inicio:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  livro:'<path d="M12 6.5C10 5 7.5 4.5 4.5 4.8v13.4c3-.3 5.5.2 7.5 1.8 2-1.6 4.5-2.1 7.5-1.8V4.8C16.5 4.5 14 5 12 6.5zM12 6.5V20"/>',
+  vidro:'<path d="M9 3.5h6M9.5 3.5v3L7 9v10a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19V9l-2.5-2.5v-3M7 13h10"/>',
+  estrela:'<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.6-5 2.6 1-5.6-4.1-3.9 5.6-.8z"/>',
+  mais:'<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
+  voltar:'<path d="M15 5 8 12l7 7"/>',
+  busca:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  seta:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+  letra:'<path d="M3 19 8 6l5 13M4.8 14.5h6.4M14.5 19l3.2-8.5L21 19M15.6 16.3h4.3"/>',
+  pdf:'<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>'
+};
+const ico=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
-/* ---------- montagem ---------- */
-function montar(){
-  $('#app').innerHTML=[htmlCapa(),htmlCarta(),htmlComo(),htmlPresentesAtalho(),htmlSintomas(),htmlPerfil(),htmlVidrinhos(),htmlFerramentas(),
-    P.map(htmlParte).join(''),htmlRotulos(),htmlTabela(),htmlDespedida(),htmlRodape()].join('');
-  ligarEventos();
-  atualizarPerfil();
-  atualizarFavoritos();
-  desenharVidros();
-  aplicar();
-}
-
-/* ---------- meus vidrinhos ---------- */
+/* ---------- datas ---------- */
+const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
 function somaDias(iso,d){const x=new Date(iso+'T12:00:00');x.setDate(x.getDate()+d);return x;}
 function somaMeses(dt,m){const x=new Date(dt);x.setMonth(x.getMonth()+m);return x;}
 const br=d=>d.toLocaleDateString('pt-BR');
-function desenharVidros(){
-  const ul=$('#vidLista');if(!ul)return;
-  if(!vidros.length){ul.innerHTML='<li><span class="vi">🫙</span><span class="vt">Nenhum vidrinho anotado ainda.</span></li>';return;}
-  const agora=new Date();
-  ul.innerHTML=vidros.map((v,i)=>{
-    const r=porId[v.id];if(!r)return'';
-    const t=TEMPOS[v.id]||[15,12];
-    const pronto=somaDias(v.d,t[0]), vence=somaMeses(pronto,t[1]);
-    let st,cls;
-    if(agora<pronto){const f=Math.ceil((pronto-agora)/864e5);st=f===1?'coar amanhã':`coar em ${f} dias`;cls='esperando';}
-    else if(agora<vence){st='pronto';cls='pronto';}
-    else{st='vencido';cls='vencido';}
-    return `<li><span class="vi">${r.ico}</span><span class="vt"><b>${esc(r.nome.replace(/ — .*/,''))}</b>De molho em ${br(new Date(v.d+'T12:00:00'))} · coar em ${br(pronto)} · vence em ${br(vence)}</span><span class="vid-st ${cls}">${st}</span><button class="vid-x" data-del="${i}" aria-label="Apagar">✕</button></li>`;
-  }).join('');
-  $$('[data-del]',ul).forEach(b=>b.addEventListener('click',()=>{vidros.splice(+b.dataset.del,1);store.set('vidros',vidros);desenharVidros();}));
+const brCurto=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function estadoVidro(v){
+  const t=TEMPOS[v.id]||[15,12];
+  const ini=new Date(v.d+'T12:00:00'), pronto=somaDias(v.d,t[0]), vence=somaMeses(pronto,t[1]), agora=new Date();
+  if(agora<pronto){
+    const f=Math.ceil((pronto-agora)/864e5);
+    return {cls:'esperando',st:f<=1?'Coar amanhã':`Coar em ${f} dias`,p:Math.max(.12,Math.min(.95,(agora-ini)/(pronto-ini))),pronto,vence,f};
+  }
+  if(agora<vence)return {cls:'pronto',st:'Pronto',p:1,pronto,vence};
+  return {cls:'vencido',st:'Vencido',p:1,pronto,vence};
+}
+const jarro=(r,e)=>`<span class="jarro ${e.cls}" aria-hidden="true"><i style="--p:${e.p.toFixed(2)}"></i><em>${r.ico}</em></span>`;
+const esperando=()=>vidros.filter(v=>porId[v.id]&&estadoVidro(v).cls==='esperando').length;
+
+/* ---------- peças ---------- */
+function linhaRec(r){
+  const at=precisaAtencao(r);
+  return `<a class="linha" href="#/r/${r.id}">
+    <span class="l-ico${parteN[r.p].b?' pres':''}">${r.ico}</span>
+    <span class="l-txt"><b>${esc(r.nome)}</b><small>${esc(r.sub)}</small></span>
+    <span class="l-fim">${at?'<span class="selo-at">atenção</span>':''}${fav.has(r.id)?'<span class="l-estrela" aria-label="salva">★</span>':''}${ico('seta')}</span></a>`;
+}
+function linhaParte(p){
+  const n=recsDa(p.n).length;
+  return `<a class="linha" href="#/parte/${p.n}">
+    <span class="l-ico${p.b?' pres':''}">${p.e}</span>
+    <span class="l-txt"><b>${esc(curto(p.t))}</b><small>${rotParte(p)} · ${n} ${p.b?'itens':'preparos'}</small></span>
+    <span class="l-fim">${ico('seta')}</span></a>`;
+}
+function barra(t){
+  const b=$('#barra');
+  if(!t.titulo){b.hidden=true;b.innerHTML='';return;}
+  b.hidden=false;
+  b.innerHTML=`<div class="barra-in">${t.pai!=null?`<button class="bb" id="bVoltar" aria-label="Voltar">${ico('voltar')}</button>`:''}<h1>${esc(t.titulo)}</h1>${t.acoes||''}</div>`;
+  const v=$('#bVoltar');if(v)v.addEventListener('click',()=>voltar(t.pai));
+}
+function abas(atual){
+  const n=esperando();
+  const A=[["inicio","#/","Início"],["livro","#/livro","Receitas"],["vidro","#/vidrinhos","Vidrinhos"],["estrela","#/salvos","Salvas"],["mais","#/mais","Mais"]];
+  $('#abas').innerHTML=A.map(([k,h,t])=>`<a class="aba${atual===k?' on':''}" href="${h}"${atual===k?' aria-current="page"':''}><span class="bolha">${ico(k)}</span>${t}${k==='vidro'&&n?`<span class="ponto">${n}</span>`:''}</a>`).join('');
+}
+let toastT;
+function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200);}
+
+/* ============ TELAS ============ */
+function saudacao(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
+
+function telaInicio(){
+  const ult=ultima&&porId[ultima];
+  const ativos=vidros.map(v=>({v,r:porId[v.id]})).filter(x=>x.r).map(x=>Object.assign(x,{e:estadoVidro(x.v)})).filter(x=>x.e.cls!=='vencido')
+    .sort((a,b)=>a.e.pronto-b.e.pronto).slice(0,2);
+  const cont=ult?`<a class="continuar" href="#/r/${ult.id}"><span class="l-ico">${ult.ico}</span><span class="l-txt"><small>Continue de onde parou</small><b>${esc(curto(ult.nome))}</b></span>${ico('seta')}</a>`
+    :`<a class="continuar" href="#/parte/1"><span class="l-ico">🏺</span><span class="l-txt"><small>Primeira vez aqui?</small><b>Comece pelo jeito certo de fazer</b></span>${ico('seta')}</a>`;
+  const vid=ativos.length?`<section class="sec"><div class="tit-linha"><h2 class="tit">De molho agora</h2><a href="#/vidrinhos">Ver todos</a></div>
+    <div class="lista">${ativos.map(x=>`<a class="linha" href="#/vidrinhos">${jarro(x.r,x.e)}<span class="l-txt"><b>${esc(curto(x.r.nome))}</b><small>${x.e.cls==='esperando'?'coar em '+br(x.e.pronto):'vence em '+br(x.e.vence)}</small></span><span class="vid-st ${x.e.cls}">${x.e.st}</span></a>`).join('')}</div></section>`:'';
+  const pres=PRESENTES.map(p=>{const parte=PRES.find(x=>x.b===p[0]);return `<a class="pres-card" href="#/parte/${parte.n}"><span class="e">${p[1]}</span><small>Presente ${p[0]}</small><b>${esc(p[2])}</b><span class="d">${esc(p[3])}</span></a>`;}).join('');
+  return {aba:'inicio',titulo:null,doc:'A Botica dos Antigos',html:`
+  <section class="heroi">
+    <div class="heroi-foto"><img class="heroi-img" src="assets/capa.jpg" alt="A Botica dos Antigos: Seu Antônio segurando um vidrinho de tintura"></div>
+    <div class="heroi-txt">
+      <a class="buscador" href="#/livro/buscar">${ico('busca')}<span>Buscar erva, receita ou o que sente</span></a>
+      <p class="saud">${saudacao()}! A sua botica está aberta.</p>
+    </div>
+  </section>
+  <div class="miolo">
+    ${cont}
+    ${vid}
+    <section class="sec"><h2 class="tit">O que você está sentindo?</h2><p class="sub">Toque e vá direto aos vidrinhos certos.</p>
+      <div class="sintomas">${SINTOMAS.map(s=>`<a class="sint" href="#/parte/${s[2]}"><span class="e">${s[0]}</span><span>${esc(s[1])}</span></a>`).join('')}</div></section>
+    <section class="sec"><h2 class="tit">A regra de ouro</h2><p class="sub">Vale para quase todos os vidrinhos do livro.</p>
+      <div class="regra"><div><b>1:5</b>1 parte de erva seca para 5 de álcool</div><div><b>15</b>dias de molho, no escuro, sacudindo</div><div><b>1 ano</b>de validade depois de coada</div></div></section>
+    <section class="sec"><div class="tit-linha"><h2 class="tit">O livro</h2><a href="#/livro">Ver tudo</a></div><p class="sub">${nPrinc} preparos em ${PRINC.length} partes.</p>
+      <div class="lista">${PRINC.map(linhaParte).join('')}</div></section>
+    <section class="sec"><h2 class="tit">Os ${PRES.length} presentes</h2><p class="sub">Vieram junto com o livro: mais ${nPres} receitas e guias.</p>
+      <div class="presentes-x">${pres}</div></section>
+    <section class="sec"><a class="aviso" href="#/mais/avisos"><span class="e">⚠️</span><span><b>Leia antes do primeiro vidrinho</b>Tradição popular não substitui o remédio do médico. Veja os avisos que valem para o livro inteiro.</span></a></section>
+  </div>`};
 }
 
-/* ---------- estado visual ---------- */
+function telaLivro(arg){
+  const tipos=TIPOS.map(t=>`<button class="chip${filtroTipo===t?' on':''}" data-tipo="${t}">${t}</button>`).join('')
+    +(perfil.size?`<button class="chip at${especial==='atencao'?' on':''}" data-esp="atencao">⚠️ Pedem atenção pra mim</button>`:'');
+  return {aba:'livro',titulo:'Receitas',doc:'Receitas · A Botica dos Antigos',html:`
+  <div class="busca-fixa" id="buscaFixa">
+    <label class="campo-busca">${ico('busca')}<span class="sr">Buscar</span><input id="busca" type="search" placeholder="Erva, receita ou o que sente" autocomplete="off" value="${esc(busca)}" enterkeyhint="search"><button class="limpa-busca" id="limpaBusca" aria-label="Limpar busca"${busca?'':' hidden'}>✕</button></label>
+    <div class="chips-x" role="group" aria-label="Filtrar por tipo">${tipos}</div>
+  </div>
+  <div class="miolo" id="resultado"></div>`,
+  depois(){
+    const inp=$('#busca');
+    inp.addEventListener('input',()=>{busca=inp.value;$('#limpaBusca').hidden=!busca;desenharResultado();});
+    $('#limpaBusca').addEventListener('click',e=>{e.preventDefault();busca='';inp.value='';$('#limpaBusca').hidden=true;desenharResultado();inp.focus();});
+    $$('[data-tipo]').forEach(c=>c.addEventListener('click',()=>{filtroTipo=c.dataset.tipo;$$('[data-tipo]').forEach(x=>x.classList.toggle('on',x===c));desenharResultado();}));
+    $$('[data-esp]').forEach(c=>c.addEventListener('click',()=>{especial=especial===c.dataset.esp?'':c.dataset.esp;c.classList.toggle('on',!!especial);desenharResultado();}));
+    desenharResultado();
+    if(arg==='buscar')setTimeout(()=>inp.focus(),60);
+  }};
+}
+function desenharResultado(){
+  const box=$('#resultado');if(!box)return;
+  const nq=norm(busca.trim());
+  const filtrando=nq||filtroTipo!=='Todas'||especial;
+  if(!filtrando){
+    box.innerHTML=`<section class="sec" style="margin-top:14px"><h2 class="tit">As ${PRINC.length} partes</h2><p class="sub">${nPrinc} preparos, do jeito certo de fazer às garrafadas.</p><div class="lista">${PRINC.map(linhaParte).join('')}</div></section>
+      <section class="sec"><h2 class="tit">Os ${PRES.length} presentes</h2><p class="sub">${nPres} receitas e guias a mais.</p><div class="lista">${PRES.map(linhaParte).join('')}</div></section>
+      <section class="sec"><div class="lista"><a class="linha" href="#/mais/rotulos"><span class="l-ico">🏷️</span><span class="l-txt"><b>Rótulos para imprimir</b><small>para colar nos vidrinhos</small></span><span class="l-fim">${ico('seta')}</span></a></div></section>`;
+    return;
+  }
+  const lista=R.filter(r=>{
+    if(filtroTipo!=='Todas'&&r.tipo!==filtroTipo)return false;
+    if(especial==='atencao'&&!precisaAtencao(r))return false;
+    if(nq&&!r._h.includes(nq))return false;
+    return true;
+  });
+  box.innerHTML=lista.length?`<p class="contador">${lista.length} ${lista.length===1?'receita encontrada':'receitas encontradas'}</p><div class="lista">${lista.map(linhaRec).join('')}</div>`
+    :`<div class="vazio" style="margin-top:14px"><div class="e">🔍</div><b>Nada encontrado${nq?' para “'+esc(busca.trim())+'”':''}</b><p>Tente o nome de uma erva (gengibre, boldo) ou o que você sente (sono, tosse).</p><button class="btn btn-linha" id="limparTudo">Limpar busca e filtros</button></div>`;
+  const lt=$('#limparTudo');
+  if(lt)lt.addEventListener('click',()=>{busca='';filtroTipo='Todas';especial='';render();});
+}
+
+function telaParte(n){
+  const p=parteN[+n];if(!p)return telaLivro();
+  const recs=recsDa(p.n), sub=resto(p.t);
+  return {aba:'livro',titulo:rotParte(p),pai:'#/livro',doc:curto(p.t)+' · A Botica dos Antigos',html:`
+  <div class="miolo" style="padding-top:14px">
+    <header class="lousa${p.b?' presente':''}"><span class="emo-fundo">${p.e}</span>
+      <p class="rot">${rotParte(p)}</p><h1>${esc(curto(p.t))}</h1>${sub?`<p class="lsub">${esc(sub)}</p>`:''}
+      <div class="orn">❦</div></header>
+    <div class="intro" id="intro"><p>${esc(p.intro)}</p><button class="lnk" id="lerMais">Ler mais</button></div>
+    <section class="sec" style="margin-top:20px"><p class="contador">${recs.length} ${p.b?'itens':'preparos'}</p><div class="lista">${recs.map(linhaRec).join('')}</div></section>
+  </div>`,
+  depois(){
+    const it=$('#intro'),b=$('#lerMais'),pp=$('p',it);
+    if(pp.scrollHeight<=pp.clientHeight+4)b.hidden=true;
+    b.addEventListener('click',()=>{const a=it.classList.toggle('aberta');b.textContent=a?'Ler menos':'Ler mais';});
+  }};
+}
+
+function telaReceita(id){
+  const r=porId[id];if(!r)return telaLivro();
+  const p=parteN[r.p], L=Object.assign({},LAB_PADRAO,p.lab||{});
+  ultima=r.id;store.set('ultima',ultima);
+  const meus=r.alertas.filter(a=>perfil.has(a));
+  let pav='';
+  if(meus.length){
+    pav=`<div class="perfil-aviso">⚠️ <b>Atenção para o seu perfil:</b> ${meus.map(a=>ALERTAS[a].i+' '+esc(ALERTAS[a].t)).join('; ')}.<br>Converse com o seu médico antes de usar.`
+      +(meus.includes('alcool')&&r.id!=='s-trocar'?`<br>👉 Veja <a href="#/r/s-trocar">como trocar pela versão sem álcool</a>.`:'')+`</div>`;
+  }
+  const chips=r.alertas.map(a=>`<span${perfil.has(a)?' class="meu"':''}>${ALERTAS[a].i} ${esc(ALERTAS[a].t)}</span>`).join('');
+  const recs=recsDa(r.p), i=recs.indexOf(r), ant=recs[i-1], prox=recs[i+1];
+  const fazivel=FAZIVEIS.includes(r);
+  const t=TEMPOS[r.id]||[15,12];
+  return {aba:'livro',titulo:rotParte(p),pai:'#/parte/'+p.n,doc:curto(r.nome)+' · A Botica dos Antigos',
+  acoes:`<button class="bb" id="bLetra" aria-label="Mudar o tamanho da letra">${ico('letra')}</button><button class="bb${fav.has(r.id)?' on':''}" id="bFav" aria-label="${fav.has(r.id)?'Tirar das salvas':'Salvar receita'}" aria-pressed="${fav.has(r.id)}">${ico('estrela')}</button>`,
+  html:`
+  <header class="lousa${p.b?' presente':''} rec-cab"><span class="medalha">${r.ico}</span>
+    <p class="rot">${esc(curto(p.t))}</p><h1>${esc(r.nome)}</h1><p class="lsub">${esc(r.sub)}</p>
+    <div class="tags"><span class="tag">${esc(r.tipo)}</span>${r.mom.map(m=>`<span class="tag">${MOMENTO[m]||''}</span>`).join('')}</div></header>
+  <div class="rec-corpo">
+    ${pav}
+    <div class="bloco"><h3>${esc(L.uso)}</h3><div class="uso"><p>${esc(r.uso)}</p></div></div>
+    <div class="bloco ing"><h3>${esc(L.ing)}</h3><ul>${r.ing.map(x=>`<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul></div>
+    <div class="bloco passos"><h3>${esc(L.passos)}</h3><ol>${r.passos.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
+    ${r.dose?`<div class="caixa dose"><b class="t">${esc(L.dose)}</b>${esc(r.dose)}</div>`:''}
+    ${r.dica?`<div class="caixa dica"><b class="t">A dica de ${esc(NARRADOR)}</b>${esc(r.dica)}</div>`:''}
+    ${r.cuidado?`<div class="caixa cuidado"><b class="t">${esc(L.cuidado)}</b>${esc(r.cuidado)}${chips?`<div class="al">${chips}</div>`:''}</div>`:''}
+    ${r.medico?`<div class="caixa medico"><b class="t">${esc(L.medico)}</b>${esc(r.medico)}</div>`:''}
+    ${fazivel?`<div class="acao-molho"><button class="btn btn-verde btn-largo" id="bMolho">🫙 Botei de molho hoje</button><p class="sub" style="margin:8px 0 0;text-align:center">O app avisa o dia de coar (${t[0]} dias) em Meus vidrinhos.</p></div>`:''}
+    <nav class="navs" aria-label="Outras receitas desta parte">
+      ${ant?`<a class="nav-rec" href="#/r/${ant.id}"><small>‹ Anterior</small>${esc(curto(ant.nome))}</a>`:''}
+      ${prox?`<a class="nav-rec prox" href="#/r/${prox.id}"><small>Próxima ›</small>${esc(curto(prox.nome))}</a>`:''}
+    </nav>
+  </div>`,
+  depois(){
+    $('#bFav').addEventListener('click',e=>{
+      const b=e.currentTarget, on=!fav.has(r.id);
+      on?fav.add(r.id):fav.delete(r.id);store.set('fav',[...fav]);
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Tirar das salvas':'Salvar receita');
+      toast(on?'Receita salva<a href="#/salvos">Ver salvas</a>':'Tirada das salvas');
+    });
+    $('#bLetra').addEventListener('click',()=>{fs=fs>=24?16:fs+2;store.set('fs',fs);aplicarEstilo();toast('Tamanho da letra: '+fs);});
+    const m=$('#bMolho');
+    if(m)m.addEventListener('click',()=>{
+      const v={id:r.id,d:hojeISO()};vidros.push(v);vidros.sort((a,b)=>a.d<b.d?-1:1);store.set('vidros',vidros);
+      abas('livro');toast(`Anotado! Coar em ${br(estadoVidro(v).pronto)}<a href="#/vidrinhos">Ver</a>`);
+    });
+  }};
+}
+
+function telaVidrinhos(){
+  const grupos=P.map(p=>{const f=FAZIVEIS.filter(r=>r.p===p.n);return f.length?`<optgroup label="${esc(rotParte(p)+': '+curto(p.t))}">${f.map(r=>`<option value="${r.id}">${r.ico} ${esc(curto(r.nome))}</option>`).join('')}</optgroup>`:'';}).join('');
+  const itens=vidros.map((v,i)=>({v,i,r:porId[v.id]})).filter(x=>x.r);
+  const lista=itens.length?`<div class="lista">${itens.map(({v,i,r})=>{const e=estadoVidro(v);return `<div class="linha">${jarro(r,e)}
+      <a class="l-txt" href="#/r/${r.id}" style="text-decoration:none"><b>${esc(curto(r.nome))}</b><small>De molho em ${br(new Date(v.d+'T12:00:00'))}<br>Coar em ${br(e.pronto)} · vence em ${br(e.vence)}</small></a>
+      <span class="l-fim" style="flex-direction:column;align-items:flex-end;gap:2px"><span class="vid-st ${e.cls}">${e.st}</span><button class="vid-x" data-del="${i}" aria-label="Apagar ${esc(curto(r.nome))}">✕</button></span></div>`;}).join('')}</div>`
+    :`<div class="vazio"><div class="e">🫙</div><b>Nenhum vidrinho de molho</b><p>Abra uma receita e toque em “Botei de molho hoje”, ou anote aqui embaixo. O app avisa o dia de coar.</p><a class="btn btn-linha" href="#/livro">Escolher uma receita</a></div>`;
+  return {aba:'vidro',titulo:'Meus vidrinhos',doc:'Meus vidrinhos · A Botica dos Antigos',html:`
+  <div class="miolo">
+    <p class="sub" style="margin-top:16px">O vidro vai enchendo de cor conforme os dias de molho passam. Fica salvo só neste aparelho.</p>
+    ${lista}
+    <section class="sec"><h2 class="tit">Anotar um vidrinho</h2>
+      <div class="form">
+        <label>Qual vidrinho<select id="vidSel">${grupos}</select></label>
+        <label>Dia em que botou de molho<input id="vidData" type="date" value="${hojeISO()}" max="${hojeISO()}"></label>
+        <button class="btn btn-verde" id="vidAdd">Anotar vidrinho</button>
+      </div></section>
+  </div>`,
+  depois(){
+    $('#vidAdd').addEventListener('click',()=>{
+      const id=$('#vidSel').value,d=$('#vidData').value;if(!id||!d)return;
+      vidros.push({id,d});vidros.sort((a,b)=>a.d<b.d?-1:1);store.set('vidros',vidros);render();toast('Vidrinho anotado');
+    });
+    $$('[data-del]').forEach(b=>b.addEventListener('click',()=>{
+      const r=porId[vidros[+b.dataset.del].id];
+      if(!confirm(`Apagar o vidrinho de ${curto(r.nome)}?`))return;
+      vidros.splice(+b.dataset.del,1);store.set('vidros',vidros);render();toast('Vidrinho apagado');
+    }));
+  }};
+}
+
+function telaSalvos(){
+  const l=R.filter(r=>fav.has(r.id));
+  return {aba:'estrela',titulo:'Receitas salvas',doc:'Salvas · A Botica dos Antigos',html:`
+  <div class="miolo" style="padding-top:16px">${l.length?`<p class="contador">${l.length} ${l.length===1?'receita salva':'receitas salvas'}</p><div class="lista">${l.map(linhaRec).join('')}</div>`
+    :`<div class="vazio"><div class="e">⭐</div><b>Nenhuma receita salva</b><p>Dentro de uma receita, toque na estrela lá em cima para guardar aqui as que você mais usa.</p><a class="btn btn-linha" href="#/livro">Ver as receitas</a></div>`}</div>`};
+}
+
+/* ---------- Mais ---------- */
+const linhaMais=(h,e,t,s)=>`<a class="linha" href="${h}"><span class="l-ico">${e}</span><span class="l-txt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="l-fim">${ico('seta')}</span></a>`;
+function telaMais(sub){
+  if(sub&&SUBMAIS[sub])return SUBMAIS[sub]();
+  const nAt=R.filter(precisaAtencao).length;
+  return {aba:'mais',titulo:'Mais',doc:'Mais · A Botica dos Antigos',html:`
+  <div class="miolo">
+    <p class="grupo-tit">Para você</p>
+    <div class="lista">
+      ${linhaMais('#/mais/perfil','🩺','Meu perfil de cuidado',perfil.size?`${perfil.size} marcado${perfil.size>1?'s':''} · ${nAt} receitas pedem atenção`:'Marque os remédios que você toma')}
+      <div class="linha"><span class="l-ico">🔠</span><span class="l-txt"><b>Tamanho da letra</b></span><span class="ajuste"><button id="fMenos" aria-label="Diminuir letra">A−</button><output id="fsVal">${fs}</output><button id="fMais" aria-label="Aumentar letra">A+</button></span></div>
+      <button class="linha" id="tTema" role="switch" aria-checked="${tema==='noite'}"><span class="l-ico">🌙</span><span class="l-txt"><b>Modo noturno</b><small>Tela escura para ler à noite</small></span><span class="chave${tema==='noite'?' on':''}"></span></button>
+    </div>
+    <p class="grupo-tit">O livro</p>
+    <div class="lista">
+      ${linhaMais('#/mais/como','🧭','Como usar o livro','A regra de ouro e por onde começar')}
+      ${linhaMais('#/mais/carta','✉️','Uma palavra de '+esc(NARRADOR),'')}
+      ${linhaMais('#/mais/avisos','⚠️','Avisos que valem para o livro inteiro','Releia sempre que tiver dúvida')}
+      ${linhaMais('#/mais/rotulos','🏷️','Rótulos para imprimir','Para colar nos vidrinhos')}
+      <a class="linha" href="${PDF}" download><span class="l-ico">📄</span><span class="l-txt"><b>Baixar o livro em PDF</b><small>Para imprimir ou guardar</small></span><span class="l-fim">${ico('pdf')}</span></a>
+      ${linhaMais('#/mais/instalar','📲','Pôr o app na tela inicial','Abra com um toque, como um aplicativo')}
+      ${linhaMais('#/mais/abraco','🤎','Um abraço de '+esc(NARRADOR),'')}
+    </div>
+    <p class="legal">Conteúdo de tradição popular, com fins de informação. Não é remédio de médico e não substitui a orientação do seu doutor. As tinturas e garrafadas contêm álcool. Grávidas, crianças, quem amamenta e quem toma remédio de uso contínuo devem conversar com o médico antes. Se aparecer dor forte, febre, falta de ar ou algo que não passa em poucos dias, procure atendimento médico.<br><br>© A Botica dos Antigos · Edição 1.0</p>
+  </div>`,
+  depois(){
+    $('#fMais').addEventListener('click',()=>{fs=Math.min(26,fs+2);store.set('fs',fs);aplicarEstilo();$('#fsVal').textContent=fs;});
+    $('#fMenos').addEventListener('click',()=>{fs=Math.max(14,fs-2);store.set('fs',fs);aplicarEstilo();$('#fsVal').textContent=fs;});
+    $('#tTema').addEventListener('click',e=>{tema=tema==='noite'?'dia':'noite';store.set('tema',tema);aplicarEstilo();const b=e.currentTarget;b.setAttribute('aria-checked',tema==='noite');$('.chave',b).classList.toggle('on',tema==='noite');});
+  }};
+}
+const pagMais=(titulo,html,depois)=>({aba:'mais',titulo,pai:'#/mais',doc:titulo+' · A Botica dos Antigos',html:`<div class="miolo" style="padding-top:16px">${html}</div>`,depois});
+const SUBMAIS={
+  perfil(){
+    const at=R.filter(precisaAtencao);
+    return pagMais('Meu perfil de cuidado',`
+      <p class="sub">Marque o que vale para você. As receitas que pedem atenção ganham um aviso amarelo. Fica salvo só neste aparelho.</p>
+      <div class="pchips">${PERFIL_OPCOES.map(o=>`<button class="pchip" data-perfil="${o[0]}" aria-pressed="${perfil.has(o[0])}"><span class="cx">✓</span><span>${o[1]} ${esc(o[2])}</span></button>`).join('')}</div>
+      <p class="sub" style="margin-top:12px">Isto não substitui a opinião do seu médico: é só um lembrete visual.</p>
+      ${perfil.size?`<section class="sec"><h2 class="tit">Pedem atenção para você</h2><p class="sub">${at.length} ${at.length===1?'receita':'receitas'}. Leia o aviso de cada uma antes de usar.</p>${at.length?`<div class="lista">${at.map(linhaRec).join('')}</div>`:''}</section>`:''}`,
+      ()=>$$('[data-perfil]').forEach(b=>b.addEventListener('click',()=>{
+        const k=b.dataset.perfil;perfil.has(k)?perfil.delete(k):perfil.add(k);store.set('perfil',[...perfil]);
+        if(!perfil.size&&especial==='atencao')especial='';
+        const y=scrollY;render(true);scrollTo(0,y);
+      })));
+  },
+  como(){
+    return pagMais('Como usar o livro',`
+      <div class="regra"><div><b>1:5</b>1 parte de erva seca para 5 de álcool</div><div><b>15</b>dias de molho, no escuro, sacudindo</div><div><b>1 ano</b>de validade depois de coada</div></div>
+      <section class="sec"><div class="lista">
+        <div class="passo-uso"><span class="n">1</span><div><b>Comece pela Parte 1</b>Ela ensina o álcool certo (e o que nunca usar), a medida, o tempo e o vidro. Com isso, todos os outros vidrinhos saem iguais.</div></div>
+        <div class="passo-uso"><span class="n">2</span><div><b>Ache pelo que você sente</b>Na tela de início, toque no que está sentindo, ou use a busca em Receitas.</div></div>
+        <div class="passo-uso"><span class="n">3</span><div><b>Marque o seu perfil de cuidado</b>Diga se não pode tomar álcool e que remédios usa: o app avisa em amarelo os vidrinhos que pedem atenção para você.</div></div>
+        <div class="passo-uso"><span class="n">4</span><div><b>Anote os seus vidrinhos</b>Na receita, toque em “Botei de molho hoje”. O app avisa o dia de coar e o dia em que vence.</div></div>
+      </div></section>
+      <section class="sec"><a class="btn btn-verde btn-largo" href="#/parte/1">Começar pela Parte 1</a></section>`);
+  },
+  carta(){
+    return pagMais('Uma palavra de '+NARRADOR,`
+      <div class="texto">
+      <p>Na casa da minha avó tinha um armário só de vidrinhos. Cada um com uma erva diferente de molho na cachaça, cada um com o seu nome escrito a lápis num papelzinho. Quando alguém chegava do almoço de domingo com a barriga pesada, ou não conseguia dormir de preocupação, ela abria o armário, pingava umas gotas num copo d'água e pronto. Era a nossa botica, como os antigos chamavam a farmácia.</p>
+      <p>Esse costume foi sumindo. Ficou a fama de ‘garrafada’, muitas vezes vendida em feira sem ninguém saber o que tem dentro. Este livro é para trazer o costume de volta do jeito certo: com álcool de beber, medida certa, quinze dias de paciência e os cuidados de cada planta escritos com todas as letras.</p>
+      <p>Faça o primeiro vidrinho com calma. Depois do primeiro, você não para mais.</p>
+      <p class="assina">${esc(NARRADOR)}</p></div>
+      <section class="sec"><div class="aviso" style="display:block"><b>⚠️ O aviso mais importante do livro</b>
+      <p style="margin:6px 0">Tudo aqui é <b style="display:inline;color:inherit">tradição popular</b>, costume de casa. Não é remédio de médico e não substitui o que o seu doutor receitou. Se você toma remédio de pressão, de açúcar, de coração, de tireoide, de dormir ou anticoagulante, continue tomando direitinho: os vidrinhos andam junto, nunca por cima.</p>
+      <p style="margin:0">As tinturas e garrafadas têm álcool. Não são para criança, grávida, quem amamenta, quem está largando a bebida ou quem toma remédio que não combina com álcool: para eles existe o primeiro presente, a Farmacinha Sem Álcool. Dor forte, febre, falta de ar ou algo que não melhora em poucos dias: procure atendimento médico.</p></div></section>`);
+  },
+  avisos(){
+    const A=[["🥃","<b>Só álcool de beber</b>: álcool de cereais, cachaça ou vodka. <b>Nunca</b> álcool de farmácia, de limpeza, em gel ou de posto."],
+      ["💊","<b>Nunca largue o remédio que o seu médico mandou.</b> Os vidrinhos vão junto, para ajudar, nunca no lugar."],
+      ["🍷","Tintura e garrafada <b>têm álcool</b>: nada para criança, grávida, quem amamenta, quem está largando a bebida ou toma remédio que não combina com álcool. Para eles, a Farmacinha Sem Álcool."],
+      ["🩸","Quem toma remédio para <b>afinar o sangue</b> vai com cuidado no gengibre, na cúrcuma, na canela, no cravo e <b>não usa guaco</b>. Pergunte ao médico antes."],
+      ["🚫","<b>Arnica, calêndula, alecrim, erva-baleeira, cravo e romã</b> desta coleção são de passar ou gargarejar. Guarde separado e escreva no rótulo: NÃO BEBER."],
+      ["🔒","Guarde os vidrinhos <b>no alto, longe das crianças</b>, como se guarda remédio."],
+      ["🏪","<b>Não compre garrafada sem rótulo</b> nem de quem promete curar doença. Faça em casa, sabendo o que tem dentro."],
+      ["🚑","<b>Se piorar, se der febre, dor forte, ou se não passar em poucos dias, procure o médico.</b> Intoxicação: CEATOX 0800 722 6001."]];
+    return pagMais('Avisos importantes',`<p class="sub">Valem para o livro inteiro. Releia sempre que tiver dúvida.</p><div class="lista"><ul class="avisos">${A.map(a=>`<li><span class="e">${a[0]}</span><span>${a[1]}</span></li>`).join('')}</ul></div>`);
+  },
+  rotulos(){
+    const lista=FAZIVEIS.concat(R.filter(r=>r.tipo==="Presente"&&!FAZIVEIS.includes(r)&&r.id!=="pr-tintura-presente"));
+    const rot=r=>{
+      const ext=r.alertas.includes('externo'), alc=r.alertas.includes('alcool');
+      const aviso=ext?'<b>USO EXTERNO: NÃO BEBER</b>':(alc?'Contém álcool · Agite antes de usar':'Feito à mão');
+      return `<div class="rotulo"><div class="rn"><span>${r.ico}</span><span>${esc(curto(r.nome))}</span></div>
+        <p>Feito em: <span class="rl"></span></p><p>Pronto em: <span class="rl"></span></p><p>Vence em: <span class="rl"></span></p>
+        <p class="rp">${aviso} · A Botica dos Antigos</p></div>`;};
+    return pagMais('Rótulos para imprimir',`
+      <p class="sub">Imprima em papel adesivo (ou papel comum e cola), recorte e cole nos vidrinhos. Escreva as datas à mão.</p>
+      <button class="btn btn-verde btn-largo no-print" id="btnRotulos">🖨️ Imprimir os rótulos</button>
+      <div class="rotulos">${lista.map(rot).join('')}</div>`,
+      ()=>$('#btnRotulos').addEventListener('click',()=>{document.body.classList.add('so-rotulos');window.print();setTimeout(()=>document.body.classList.remove('so-rotulos'),600);}));
+  },
+  instalar(){
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    return pagMais('Pôr na tela inicial',`
+      ${instalado?`<div class="vazio" style="margin-bottom:16px"><div class="e">✅</div><b>O app já está na sua tela inicial</b><p>É só tocar no ícone da Botica para abrir.</p></div>`:''}
+      <p class="sub">Assim a Botica vira um ícone no seu celular e abre com um toque, como um aplicativo. Não precisa baixar nada da loja.</p>
+      <button class="btn btn-ouro btn-largo" id="bInstalar" hidden>📲 Pôr na tela inicial agora</button>
+      <section class="sec"><h2 class="tit">${ios?'No iPhone':'No Android'}</h2><div class="texto"><ol class="passos-inst">
+      ${ios?'<li>Abra este link no Safari.</li><li>Toque no botão de compartilhar (o quadrado com a setinha para cima), embaixo da tela.</li><li>Role e toque em “Adicionar à Tela de Início”.</li><li>Toque em “Adicionar”.</li>'
+        :'<li>Abra este link no Google Chrome.</li><li>Toque nos três pontinhos, no canto de cima da tela.</li><li>Toque em “Adicionar à tela inicial” ou “Instalar app”.</li><li>Confirme em “Adicionar”.</li>'}
+      </ol></div></section>
+      <section class="sec"><h2 class="tit">${ios?'No Android':'No iPhone'}</h2><div class="texto"><ol class="passos-inst">
+      ${!ios?'<li>Abra este link no Safari.</li><li>Toque no botão de compartilhar (o quadrado com a setinha para cima).</li><li>Toque em “Adicionar à Tela de Início”.</li>'
+        :'<li>Abra este link no Google Chrome.</li><li>Toque nos três pontinhos, no canto de cima.</li><li>Toque em “Adicionar à tela inicial”.</li>'}
+      </ol></div></section>`,
+      ()=>{const b=$('#bInstalar');if(pedidoInstalar&&!instalado){b.hidden=false;b.addEventListener('click',async()=>{pedidoInstalar.prompt();await pedidoInstalar.userChoice.catch(()=>{});pedidoInstalar=null;b.hidden=true;});}});
+  },
+  abraco(){
+    return pagMais('Um abraço',`
+      <div class="texto">
+      <p>O armário de vidrinhos da minha avó não existe mais, mas agora existe o seu. Cada vidro que você botar de molho, sacudir todo dia e coar com cuidado é um pedaço desse saber que continua vivo.</p>
+      <p>Ensine a quem você ama: a filha, o neto, a vizinha. Mostre o álcool certo, a medida, a paciência dos quinze dias. E ensine também os cuidados, que valem tanto quanto as receitas.</p>
+      <p>Um abraço apertado, com muito carinho.</p>
+      <p class="assina">${esc(NARRADOR)}</p></div>`);
+  }
+};
+
+/* ============ ROTEADOR ============ */
+const TELAS={'':telaInicio,livro:telaLivro,parte:telaParte,r:telaReceita,vidrinhos:telaVidrinhos,salvos:telaSalvos,mais:telaMais};
+const pilha=[location.hash||'#/'];
+const posicoes={};
+let direcao='';
+function rotaAtual(){return location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);}
+function voltar(pai){if(pilha.length>1)history.back();else location.hash=pai;}
+function render(mesmo){
+  const [base='',arg]=rotaAtual();
+  const t=(TELAS[base]||telaInicio)(arg);
+  barra(t);abas(t.aba);
+  const tela=$('#tela');
+  tela.innerHTML=t.html;
+  document.title=t.doc||'A Botica dos Antigos';
+  if(!mesmo){
+    tela.classList.remove('entra','volta');void tela.offsetWidth;
+    if(direcao)tela.classList.add(direcao);
+  }
+  if(t.depois)t.depois();
+}
+function aoMudarRota(e){
+  const velho=e&&e.oldURL?('#'+(e.oldURL.split('#')[1]||'/')):null;
+  if(velho)posicoes[velho]=scrollY;
+  const novo=location.hash||'#/';
+  if(pilha.length>1&&pilha[pilha.length-2]===novo){pilha.pop();direcao='volta';}
+  else{pilha.push(novo);direcao='entra';}
+  render();
+  const y=direcao==='volta'?(posicoes[novo]||0):0;
+  scrollTo(0,y);
+}
 function aplicarEstilo(){
   document.documentElement.style.setProperty('--fs',fs+'px');
   document.body.classList.toggle('noite',tema==='noite');
-  $('#btnTema').textContent=tema==='noite'?'☀️':'🌙';
+  const m=$('meta[name="theme-color"]');if(m)m.content=tema==='noite'?'#101812':'#1E2D21';
 }
-function atualizarPerfil(){
-  $$('.pchip').forEach(b=>b.setAttribute('aria-pressed',perfil.has(b.dataset.perfil)));
-  let contagem=0;
-  $$('.rec').forEach(el=>{
-    const r=porId[el.dataset.id];
-    const m=r.alertas.filter(a=>perfil.has(a));
-    const box=$('[data-perfil-box]',el);
-    let txt=m.length?`⚠️ <b>Atenção para o seu perfil:</b> ${m.map(a=>ALERTAS[a].i+' '+esc(ALERTAS[a].t)).join('; ')}.<br>Converse com o seu médico antes de usar.`:'';
-    if(m.includes('alcool'))txt+=`<br>👉 Veja a versão sem álcool em <a href="#r-s-trocar" data-abrir="s-trocar">Como trocar pela versão sem álcool</a>.`;
-    box.innerHTML=txt;
-    el.classList.toggle('atencao',m.length>0);
-    const prev=$('.badge-perfil',el); if(prev) prev.remove();
-    if(m.length){const b=document.createElement('span');b.className='badge-perfil';b.textContent='⚠ atenção';$('.rec-tit',el).appendChild(b);contagem++;}
-  });
-  $$('[data-perfil-box] [data-abrir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrir(a.dataset.abrir);}));
-  const res=$('#perfilResumo');
-  if(res) res.textContent=perfil.size?`${contagem} itens pedem atenção com o seu perfil — estão marcados em amarelo.`:'Nenhum item marcado.';
-  const ch=$('#chipAtencao'); if(ch){ch.hidden=!perfil.size; if(!perfil.size&&especial==='atencao'){especial='';ch.classList.remove('on');}}
-}
-function atualizarFavoritos(){
-  $$('.fav').forEach(b=>{const on=fav.has(b.dataset.fav);b.classList.toggle('on',on);b.textContent=on?'★':'☆';});
-}
-function aplicar(){
-  const nq=norm(busca.trim());let total=0;
-  R.forEach(r=>{
-    const el=document.getElementById('r-'+r.id);let ok=true;
-    if(filtroTipo!=='Todas'&&r.tipo!==filtroTipo)ok=false;
-    if(especial==='fav'&&!fav.has(r.id))ok=false;
-    if(especial==='atencao'&&!r.alertas.some(a=>perfil.has(a)))ok=false;
-    if(ok&&nq&&!r._h.includes(nq))ok=false;
-    el.hidden=!ok;if(ok)total++;
-  });
-  if(nq&&total<=3)$$('.rec:not([hidden])').forEach(e=>e.open=true);
-  P.forEach(p=>{
-    const s=document.getElementById('parte-'+p.n);
-    const vis=$$('.rec:not([hidden])',s).length;
-    s.classList.toggle('vazia',!vis);
-    $('.contagem',s).textContent=vis+(p.b?(vis===1?' item':' itens'):(vis===1?' preparo':' preparos'));
-  });
-  const filtrando=nq||filtroTipo!=='Todas'||especial;
-  $('#resultado').textContent=filtrando?`${total} ${total===1?'encontrado':'encontrados'}`:`${nPrinc} preparos + ${nPres} nos presentes`;
-}
-function limparFiltros(){
-  busca="";filtroTipo="Todas";especial="";
-  const b=$('#busca');if(b)b.value="";
-  $$('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.tipo==='Todas'));
-  $$('.fchip[data-esp]').forEach(c=>c.classList.remove('on'));
-  aplicar();
-}
-function abrir(id){
-  const el=document.getElementById('r-'+id);if(!el)return;
-  if(el.hidden)limparFiltros();
-  el.open=true;
-  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+/* sombra na busca quando rola */
+addEventListener('scroll',()=>{const b=$('#buscaFixa');if(b)b.classList.toggle('rolou',scrollY>8);},{passive:true});
+
+/* links antigos da versão 1 (#r-id, #parte-n...) */
+function converterLinkAntigo(){
+  const h=location.hash;
+  if(!h||h.startsWith('#/'))return;
+  let n='#/';
+  if(h.startsWith('#r-'))n='#/r/'+h.slice(3);
+  else if(h.startsWith('#parte-'))n='#/parte/'+h.slice(7);
+  else if(h==='#rotulos')n='#/mais/rotulos';
+  else if(h==='#vidrinhos')n='#/vidrinhos';
+  else if(h==='#perfilCard')n='#/mais/perfil';
+  else if(h==='#avisos')n='#/mais/avisos';
+  else if(h==='#receitas'||h==='#sintomas')n='#/livro';
+  history.replaceState(null,'',n);pilha[0]=n;
 }
 
-/* ---------- eventos ---------- */
-function ligarEventos(){
-  $('#busca').addEventListener('input',e=>{busca=e.target.value;aplicar();});
-  $$('.fchip[data-tipo]').forEach(c=>c.addEventListener('click',()=>{
-    filtroTipo=c.dataset.tipo;
-    $$('.fchip[data-tipo]').forEach(x=>x.classList.toggle('on',x===c));
-    aplicar();
-  }));
-  $$('.fchip[data-esp]').forEach(c=>c.addEventListener('click',()=>{
-    especial=(especial===c.dataset.esp)?'':c.dataset.esp;
-    $$('.fchip[data-esp]').forEach(x=>x.classList.toggle('on',x.dataset.esp===especial));
-    aplicar();
-  }));
-  $('#limpar').addEventListener('click',limparFiltros);
-  $('#abrirTodas').addEventListener('click',()=>$$('.rec:not([hidden])').forEach(e=>e.open=true));
-  $('#fecharTodas').addEventListener('click',()=>$$('.rec').forEach(e=>e.open=false));
-  $$('.pchip').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.perfil;perfil.has(k)?perfil.delete(k):perfil.add(k);
-    store.set('perfil',[...perfil]);atualizarPerfil();aplicar();
-  }));
-  $$('.fav').forEach(b=>b.addEventListener('click',e=>{
-    e.preventDefault();e.stopPropagation();
-    const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);
-    store.set('fav',[...fav]);atualizarFavoritos();if(especial==='fav')aplicar();
-  }));
-  $$('[data-abrir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrir(a.dataset.abrir);}));
-  $('#vidAdd').addEventListener('click',()=>{
-    const id=$('#vidSel').value, d=$('#vidData').value;
-    if(!id||!d)return;
-    vidros.push({id,d});vidros.sort((a,b)=>a.d<b.d?-1:1);store.set('vidros',vidros);desenharVidros();
-  });
-  $('#btnRotulos').addEventListener('click',()=>{
-    const s=$('#rotulos');s.classList.add('alvo-print');document.body.classList.add('imprime-so');
-    window.print();
-    setTimeout(()=>{document.body.classList.remove('imprime-so');s.classList.remove('alvo-print');},500);
-  });
+/* ---------- modo impressão (?print): o livro inteiro em sequência, para gerar o PDF ---------- */
+function modoImpressao(){
+  $('#barra').hidden=true;$('#abas').hidden=true;
+  const corpo=r=>{const L=Object.assign({},LAB_PADRAO,parteN[r.p].lab||{});return `<article class="rec-print"><h3 style="font-family:var(--disp);font-size:1.4em;color:var(--verde)">${r.ico} ${esc(r.nome)}</h3><p class="sub" style="margin:2px 0 8px">${esc(r.sub)}</p>
+    <p><b>${esc(L.uso)}:</b> ${esc(r.uso)}</p><p><b>${esc(L.ing)}:</b></p><ul>${r.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>${esc(L.passos)}:</b></p><ol>${r.passos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+    ${r.dose?`<p><b>${esc(L.dose)}:</b> ${esc(r.dose)}</p>`:''}${r.dica?`<p><b>Dica de ${esc(NARRADOR)}:</b> ${esc(r.dica)}</p>`:''}${r.cuidado?`<p><b>${esc(L.cuidado)}:</b> ${esc(r.cuidado)}</p>`:''}${r.medico?`<p><b>${esc(L.medico)}:</b> ${esc(r.medico)}</p>`:''}</article>`;};
+  $('#tela').innerHTML=`<div class="impressao miolo"><img src="assets/capa.jpg" alt="" style="max-width:420px;margin:20px auto;border-radius:12px">
+    ${P.map(p=>`<section class="parte-print"><header class="lousa${p.b?' presente':''}" style="margin-top:16px"><p class="rot">${rotParte(p)}</p><h2>${esc(p.t)}</h2><p class="lsub">${esc(p.intro)}</p></header>${recsDa(p.n).map(corpo).join('')}</section>`).join('')}</div>`;
 }
 
-/* ---------- barra superior ---------- */
-$('#fMais').addEventListener('click',()=>{fs=Math.min(26,fs+2);store.set('fs',fs);aplicarEstilo();});
-$('#fMenos').addEventListener('click',()=>{fs=Math.max(14,fs-2);store.set('fs',fs);aplicarEstilo();});
-$('#btnTema').addEventListener('click',()=>{tema=tema==='noite'?'dia':'noite';store.set('tema',tema);aplicarEstilo();});
-$('#btnBusca').addEventListener('click',()=>{const s=document.getElementById('receitas');if(s){s.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#busca').focus(),500);}});
-$('#btnPdf').addEventListener('click',()=>window.print());
-$('#topoBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-window.addEventListener('scroll',()=>{
-  const h=document.documentElement;
-  const pct=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))*100;
-  $('#barra').style.width=pct+'%';
-  $('#topoBtn').classList.toggle('on',h.scrollTop>900);
-},{passive:true});
-
-/* ---------- impressão: abre tudo e limpa filtros ---------- */
-window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('imprime-so')){limparFiltros();$$('.rec').forEach(e=>{e._aberta=e.open;e.open=true;});}});
-window.addEventListener('afterprint',()=>{$$('.rec').forEach(e=>{if(e._aberta!==undefined)e.open=!!e._aberta;});});
+/* ---------- instalar como app ---------- */
+let pedidoInstalar=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedidoInstalar=e;});
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- início ---------- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 aplicarEstilo();
-montar();
-if(location.hash.startsWith('#r-')){abrir(location.hash.slice(3));}
-else if(location.hash.length>1){const alvo=document.getElementById(location.hash.slice(1));if(alvo)alvo.scrollIntoView();}
-if(/[?&]print/.test(location.search)){limparFiltros();$$('.rec').forEach(e=>e.open=true);}
+if(/[?&]print/.test(location.search)){modoImpressao();}
+else{
+  converterLinkAntigo();
+  addEventListener('hashchange',aoMudarRota);
+  render();
+}
 </script>
 </body>
 </html>
