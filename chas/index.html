@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2D21">
+<meta name="robots" content="noindex, nofollow">
+<title>Chás da Vó</title>
+<link rel="icon" type="image/png" href="../assets/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F5EFE1; --cartao:#FFFCF4; --tinta:#2A2218; --suave:#6F604B; --linha:#E2D5BB;
+  --lousa:#1E2D21; --lousa2:#2C4230; --ouro:#E4B957; --ouro2:#F4DA94;
+  --verde:#2F5D3A; --verde-s:#E4EDDC; --ambar:#94570F; --ambar-s:#F7E8CC; --verm:#A8392B; --verm-s:#FBE8E3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--papel); color:var(--tinta); font:18px/1.55 "Source Sans 3",system-ui,sans-serif; -webkit-text-size-adjust:100%}
+h1,h2,h3,.cha-nome,.num{font-family:"Cormorant Garamond",Georgia,serif; font-variant-numeric:lining-nums}
+.app{max-width:620px; margin:0 auto; padding:0 16px 48px}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--ouro); outline-offset:2px}
+
+/* capa em lousa */
+.capa{margin:0 -16px; padding:44px 24px 40px; text-align:center; color:var(--ouro2);
+  background:radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.07),transparent 60%),
+             radial-gradient(90% 70% at 85% 90%,rgba(0,0,0,.25),transparent 60%),var(--lousa);
+  border-bottom:6px solid #3a2a17; border-radius:0 0 28px 22px / 0 0 18px 26px}
+.capa .orn{color:var(--ouro); font-size:22px; letter-spacing:.4em; opacity:.8}
+.capa h1{margin:6px 0 4px; font-size:58px; line-height:1; color:var(--ouro); font-weight:700}
+.capa .sub{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:24px; line-height:1.2; color:var(--ouro2); margin:0 0 14px}
+.capa .meta{font-size:15px; color:#cfd8c9; margin:0}
+
+/* fala do Seu Antônio */
+.fala{background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:18px 20px; margin:22px 0 8px; position:relative}
+.fala p{margin:0 0 10px}
+.fala p:last-child{margin:0}
+.fala .ass{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:20px; color:var(--suave)}
+
+/* atalhos fixos */
+.atalhos{position:sticky; top:0; z-index:5; margin:14px -16px 0; padding:10px 16px; background:rgba(245,239,225,.96);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--linha); display:flex; gap:8px; overflow-x:auto; scrollbar-width:none}
+.atalhos::-webkit-scrollbar{display:none}
+.atalhos a{flex:none; text-decoration:none; color:var(--tinta); background:var(--cartao); border:1px solid var(--linha);
+  border-radius:999px; padding:7px 14px; font-size:15px; font-weight:600; white-space:nowrap}
+.atalhos a:active{background:var(--verde-s)}
+
+/* faixa de cada momento */
+.momento{margin:34px 0 12px; padding:16px 18px; border-radius:14px 18px 14px 20px; background:var(--lousa); color:var(--ouro2)}
+.momento h2{margin:0; font-size:30px; line-height:1.1; color:var(--ouro); font-weight:700}
+.momento p{margin:4px 0 0; font-size:15.5px; color:#d7dfd2}
+
+/* antes de tudo */
+.base{background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:6px 20px; margin-bottom:10px}
+.base h3{font-size:23px; margin:16px 0 4px; color:var(--verde)}
+.base p,.base ul{margin:0 0 12px}
+.base ul{padding-left:20px}
+.base li{margin-bottom:4px}
+.base.alerta{background:var(--verm-s); border-color:#efc9bf}
+.base.alerta h3{color:var(--verm)}
+
+/* cartão de chá */
+.cha{background:var(--cartao); border:1px solid var(--linha); border-radius:16px; margin-bottom:10px; overflow:hidden}
+.cha summary,.cha .cab{list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px 16px; min-height:64px}
+.cha summary::-webkit-details-marker{display:none}
+.ico{flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:24px; background:var(--ambar-s)}
+.cha-txt{flex:1; min-width:0}
+.cha-nome{display:block; font-size:23px; font-weight:700; line-height:1.1}
+.cha-sub{display:block; font-size:15px; color:var(--suave); line-height:1.3; margin-top:2px}
+.seta{flex:none; width:22px; height:22px; color:var(--suave); transition:transform .2s}
+.cha[open] .seta{transform:rotate(180deg)}
+.cha[open] summary{border-bottom:1px dashed var(--linha)}
+.corpo{padding:6px 18px 16px}
+.corpo h4{margin:14px 0 6px; font-size:14px; font-weight:700; color:var(--verde); letter-spacing:.02em}
+.corpo ul{margin:0; padding-left:20px}
+.corpo ol{margin:0; padding:0; list-style:none; counter-reset:p}
+.corpo ol li{counter-increment:p; position:relative; padding-left:36px; margin-bottom:8px}
+.corpo ol li::before{content:counter(p); position:absolute; left:0; top:1px; width:25px; height:25px; border-radius:50%;
+  background:var(--verde); color:#fff; font-size:14px; font-weight:700; display:grid; place-items:center}
+.caixa{border-radius:12px; padding:10px 14px; margin-top:12px; font-size:16.5px}
+.caixa b{display:block; font-size:14px; margin-bottom:2px}
+.caixa.dose{background:var(--verde-s)} .caixa.dose b{color:var(--verde)}
+.caixa.dica{background:var(--ambar-s)} .caixa.dica b{color:var(--ambar)}
+.caixa.cuid{background:var(--verm-s)} .caixa.cuid b{color:var(--verm)}
+
+.botoes{display:flex; gap:10px; flex-wrap:wrap; margin:28px 0 0}
+.btn{flex:1 1 200px; text-align:center; text-decoration:none; font-weight:700; border-radius:12px; padding:14px 16px; font-size:17px}
+.btn.ouro{background:var(--ouro); color:var(--lousa)}
+.btn.linha{border:2px solid var(--verde); color:var(--verde)}
+.rodape{margin-top:30px; font-size:14px; color:var(--suave); text-align:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .seta{transition:none}}
+
+/* impressão / PDF */
+@page{size:A4; margin:16mm 16mm 18mm}
+@media print{
+  body{background:#fff; font-size:11.5pt}
+  .app{max-width:none; padding:0}
+  .atalhos,.botoes,.seta{display:none}
+  .capa{margin:0 0 10mm; border-radius:14px; padding:22mm 10mm 18mm; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .momento,.ico,.caixa,.base.alerta,.corpo ol li::before{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .momento{break-before:page; break-after:avoid; break-inside:avoid; margin-top:0}
+  .capa{margin-top:40mm}
+  .cha .cab{border-bottom:1px dashed var(--linha); padding:10px 14px; min-height:0}
+  .corpo{padding:4px 16px 12px}
+  .cha{border-color:#ddd; margin-bottom:8px}
+  .cha .cab{break-after:avoid}
+  .corpo h4{break-after:avoid; margin-top:10px}
+  .caixa,.corpo ul,.corpo ol li{break-inside:avoid}
+  .caixa{margin-top:8px; padding:7px 12px}
+  .base{break-inside:avoid}
+  .cha summary{min-height:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="capa">
+  <div class="orn">❦</div>
+  <h1>Chás da Vó</h1>
+  <p class="sub">o que tomar enquanto o vidrinho descansa</p>
+  <p class="meta">25 chás do dia a dia, com a medida e o cuidado de cada um<br>um complemento d'A Botica dos Antigos</p>
+</header>
+
+<section class="fala">
+  <p>A tintura pede paciência: duas semanas quietinha no escuro antes de ficar pronta. Mas ninguém precisa ficar esperando de mãos vazias.</p>
+  <p>Com as mesmas ervas que você já tem no armário, dá pra fazer um chá hoje à noite. Juntei aqui os que a gente fazia em casa, separados pela hora do dia, cada um com a medida certa e o cuidado que ele pede.</p>
+  <p class="ass">— Seu Antônio</p>
+</section>
+
+<nav class="atalhos" aria-label="Ir para">
+  <a href="#antes">Antes de tudo</a>
+  <a href="#manha">Manhã</a>
+  <a href="#almoco">Depois do almoço</a>
+  <a href="#noite">Noite</a>
+  <a href="#frio">Frio e tosse</a>
+  <a href="#calor">Calor</a>
+</nav>
+
+<main id="conteudo"></main>
+
+<div class="botoes">
+  <a class="btn ouro" href="chas-da-vo.pdf" download>Baixar em PDF</a>
+  <a class="btn linha" href="../">Abrir A Botica dos Antigos</a>
+</div>
+
+<p class="rodape">Este material reúne usos tradicionais de ervas na cozinha de casa. Não substitui consulta, diagnóstico nem tratamento médico. Na dúvida, e sempre que tomar remédio, converse com o seu médico ou farmacêutico.<br>© A Botica dos Antigos</p>
+</div>
+
+<script>
+const ANTES = `
+<div class="base">
+  <h3>Abafar ou ferver?</h3>
+  <p><b>Folha e flor, abafa.</b> Ferva a água, desligue o fogo, coloque a erva, tampe e espere de 5 a 10 minutos. A tampa é o segredo: o cheirinho que sobe com o vapor é a parte boa da erva indo embora.</p>
+  <p><b>Raiz, casca e semente dura, ferve.</b> Coloque na água fria, deixe ferver de 5 a 10 minutos, desligue e tampe por mais 5.</p>
+  <h3>A medida da casa</h3>
+  <ul>
+    <li>1 colher de sopa rasa da erva seca, ou 2 da fresca, para 1 xícara de água (200 ml).</li>
+    <li>Sementes: 1 colher de chá.</li>
+    <li>De 1 a 3 xícaras por dia está bom. Mais forte não quer dizer melhor.</li>
+    <li>Chá bom é o feito no dia. Sobrou? Geladeira, e no dia seguinte vai embora.</li>
+    <li>Tomando o mesmo chá todo dia, depois de 2 semanas faça uma semana de pausa.</li>
+  </ul>
+  <h3>Sobre o mel</h3>
+  <p>Mel nunca para criança menor de 1 ano. Quem tem diabetes toma o chá puro, sem mel e sem açúcar.</p>
+</div>
+<div class="base alerta">
+  <h3>Pergunte ao médico antes se você</h3>
+  <ul>
+    <li>está grávida ou amamentando;</li>
+    <li>vai dar chá para criança (aí quem responde é o pediatra);</li>
+    <li>toma remédio para afinar o sangue, pressão, diabetes, tireoide, dormir ou ansiedade;</li>
+    <li>tem problema no fígado, na vesícula ou nos rins, ou tem cirurgia marcada.</li>
+  </ul>
+  <h3>Quando o chá não é o caminho</h3>
+  <p>Febre alta ou que não passa em 2 dias, falta de ar, dor no peito, sangue, dor forte na barriga, ou qualquer incômodo que passe de 3 dias: procure atendimento. Chá é cuidado de casa e não substitui tratamento.</p>
+</div>`;
+
+const MOM = [
+  {id:'manha', t:'Pra começar o dia', d:'Os que esquentam e acordam o corpo devagar.'},
+  {id:'almoco', t:'Depois do almoço', d:'Os amargos e os cheirosos, pra quando o prato pesou.'},
+  {id:'noite', t:'Pra noite', d:'Os que ajudam a desacelerar antes de deitar.'},
+  {id:'frio', t:'Frio, garganta e tosse', d:'Os quentinhos dos dias de inverno.'},
+  {id:'calor', t:'Pros dias quentes', d:'Feitos na véspera e tomados geladinhos.'}
+];
+
+const C = [
+/* ---------- manhã ---------- */
+{m:'manha', ico:'🫚', nome:'Gengibre com limão', sub:'o que esquenta e desperta de manhã',
+ ing:['3 rodelas finas de gengibre (ou 1 colher de chá ralado)','suco de meio limão','1 xícara de água'],
+ passos:['Ferva o gengibre na água por 5 minutos.','Desligue e espere amornar.','Só então esprema o limão. Limão em água fervendo fica amargo.'],
+ dose:'1 xícara pela manhã.',
+ dica:'Aquele gengibre que ficou murcho na fruteira serve direitinho pro chá.',
+ cuid:'Quem toma remédio para afinar o sangue, tem pedra na vesícula ou azia forte: pergunte ao médico antes. Grávida, só com orientação.'},
+{m:'manha', ico:'🌿', nome:'Alecrim', sub:'o chá da vó pra disposição',
+ ing:['1 raminho de alecrim fresco (ou 1 colher de chá seco)','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque o alecrim, tampe e espere 5 minutos.','Coe e tome morno.'],
+ dose:'1 xícara de manhã ou no começo da tarde. Até 2 por dia.',
+ dica:'Alecrim é forte: aqui a medida é menor que a dos outros chás. À noite, prefira outro.',
+ cuid:'Grávida não toma. Quem tem pressão alta, epilepsia ou toma remédio contínuo, pergunte ao médico antes.'},
+{m:'manha', ico:'🌱', nome:'Hortelã', sub:'fresquinho, pra boca e o estômago acordarem',
+ ing:['10 folhas de hortelã fresca (ou 1 colher de sopa seca)','1 xícara de água'],
+ passos:['Amasse as folhas de leve com a mão, pra soltar o cheiro.','Ferva a água, desligue e coloque a hortelã.','Tampe por 5 minutos e coe.'],
+ dose:'1 xícara, até 3 por dia.',
+ dica:'Hortelã do quintal rende o ano todo. Colha sempre as pontinhas, que ela volta mais cheia.',
+ cuid:'Quem tem refluxo ou azia: a hortelã pode piorar. Não dê para bebês.'},
+{m:'manha', ico:'🍊', nome:'Casca de laranja com canela', sub:'cheiro de casa de vó, aproveitando a casca',
+ ing:['a casca de meia laranja, só a parte laranja (sem o branco)','1 pau de canela pequeno','1 xícara e meia de água'],
+ passos:['Lave bem a laranja com escovinha antes de descascar.','Ferva a casca e a canela na água por 5 minutos.','Desligue, tampe mais 5 minutos e coe.'],
+ dose:'1 xícara de manhã ou à tarde.',
+ dica:'Seque cascas de laranja ao sol num pano limpo e guarde num pote. O chá fica pronto o ano inteiro.',
+ cuid:'Grávida, só canela de tempero, não em chá todo dia. Quem toma remédio de diabetes pergunte ao médico antes de tomar canela todo dia.'},
+{m:'manha', ico:'🧉', nome:'Erva-mate com limão', sub:'o chimarrão de quem acorda cedo',
+ ing:['1 colher de sopa de erva-mate','1 xícara de água bem quente, sem ferver','1 rodela de limão'],
+ passos:['Esquente a água até soltar as primeiras bolinhas e desligue.','Coloque a erva-mate, tampe e espere 5 minutos.','Coe e junte a rodela de limão.'],
+ dose:'1 a 2 xícaras pela manhã.',
+ dica:'Água fervendo deixa o mate amargo. Desligue antes de chegar à fervura.',
+ cuid:'A erva-mate tem cafeína. Não tome à tarde se tem dificuldade pra dormir. Quem tem pressão alta, arritmia ou ansiedade, pergunte ao médico.'},
+
+/* ---------- depois do almoço ---------- */
+{m:'almoco', ico:'🌿', nome:'Boldo', sub:'o amargo de depois do almoço pesado',
+ ing:['2 folhas frescas de boldo-de-jardim (ou 1 colher de chá seco)','1 xícara de água'],
+ passos:['Pique as folhas.','Ferva a água, desligue e coloque o boldo.','Tampe por 10 minutos e coe.'],
+ dose:'1 xícara depois da refeição pesada. No máximo 2 por dia e só por poucos dias seguidos.',
+ dica:'É amargo mesmo. Tome devagar, sem açúcar, que o amargo é justamente o que a tradição procura nele.',
+ cuid:'Grávida, quem amamenta e criança não tomam. Quem tem problema no fígado ou pedra na vesícula, pergunte ao médico. Não é chá para tomar todo dia.'},
+{m:'almoco', ico:'🌼', nome:'Erva-doce', sub:'a sementinha da barriga estufada',
+ ing:['1 colher de chá de sementes de erva-doce','1 xícara de água'],
+ passos:['Amasse as sementes de leve com as costas de uma colher.','Ferva a água, desligue e coloque as sementes.','Tampe por 10 minutos e coe.'],
+ dose:'1 xícara depois das refeições, até 3 por dia.',
+ dica:'Amassar a semente é o que faz o chá ter gosto. Semente inteira quase não solta nada.',
+ cuid:'Quem tem alergia a erva-doce, funcho ou aipo não toma. Para bebês, só com o pediatra.'},
+{m:'almoco', ico:'🍃', nome:'Espinheira-santa', sub:'o que a tradição usa pro estômago que arde',
+ ing:['1 colher de sopa de folhas secas de espinheira-santa','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as folhas, tampe por 10 minutos e coe.'],
+ dose:'1 xícara antes das refeições, até 3 por dia.',
+ dica:'Compre a folha em loja de ervas de confiança. É uma planta muito falsificada.',
+ cuid:'Grávida, quem amamenta e criança não tomam. Se a queimação é frequente, procure o médico: pode ser gastrite ou úlcera, que precisam de exame e tratamento.'},
+{m:'almoco', ico:'🌾', nome:'Carqueja', sub:'o mais amargo da botica, pra comilança',
+ ing:['1 colher de sopa rasa de carqueja seca','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque a carqueja, tampe por 10 minutos e coe.'],
+ dose:'1 xícara depois do almoço. Até 2 por dia.',
+ dica:'Se o amargo for demais, junte 3 folhas de hortelã na hora de abafar.',
+ cuid:'Grávida não toma. Quem toma remédio de diabetes, pergunte ao médico: a carqueja pode baixar o açúcar. Quem tem pressão baixa, vá com calma.'},
+{m:'almoco', ico:'🍂', nome:'Folha de louro', sub:'o chazinho de depois da feijoada',
+ ing:['2 folhas secas de louro de tempero','1 xícara de água'],
+ passos:['Ferva as folhas na água por 3 minutos.','Desligue, tampe por 5 minutos e coe.'],
+ dose:'1 xícara depois da refeição.',
+ dica:'Use o louro de tempero, desse vendido no mercado. Existem outras plantas chamadas "louro" que não são para chá.',
+ cuid:'Grávida, só no tempero da comida, não em chá.'},
+{m:'almoco', ico:'🌼', nome:'Macela', sub:'a florzinha amarela colhida na Sexta-feira Santa',
+ ing:['1 colher de sopa de flores secas de macela','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as flores, tampe por 10 minutos e coe.'],
+ dose:'1 xícara depois das refeições, até 2 por dia.',
+ dica:'No Sul, muita vó ainda enche travesseiro com macela. O chá tem o mesmo cheirinho.',
+ cuid:'Grávida e quem amamenta não tomam. Quem tem alergia a camomila ou margarida pode ter alergia a macela também.'},
+
+/* ---------- noite ---------- */
+{m:'noite', ico:'🌼', nome:'Camomila', sub:'o clássico pra desacelerar',
+ ing:['1 colher de sopa de flores secas de camomila','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as flores e tampe bem por 10 minutos.','Coe apertando as flores com a colher.'],
+ dose:'1 xícara meia hora antes de deitar.',
+ dica:'Sachê de mercado serve, mas a flor a granel tem bem mais perfume. Procure flores amarelinhas, não pó.',
+ cuid:'Quem tem alergia a margarida, crisântemo ou arnica não toma. Quem toma remédio para afinar o sangue, pergunte ao médico.'},
+{m:'noite', ico:'🍋', nome:'Erva-cidreira de folha (melissa)', sub:'a folha com cheiro de limão, pra cabeça a mil',
+ ing:['1 punhado de folhas frescas (ou 1 colher de sopa seca)','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as folhas, tampe por 10 minutos e coe.'],
+ dose:'1 xícara à noite. Até 2 por dia.',
+ dica:'Na hora de comprar ou plantar, confira o nome: "erva-cidreira" é como chamam três plantas diferentes. Esta é a de folha arredondada e serrilhada.',
+ cuid:'Dá sono: não junte com calmante ou remédio de dormir sem falar com o médico. Quem tem problema de tireoide, pergunte antes.'},
+{m:'noite', ico:'🌾', nome:'Capim-santo', sub:'o capim cheiroso do quintal',
+ ing:['3 folhas frescas de capim-santo cortadas em pedaços (ou 1 colher de sopa seca)','1 xícara de água'],
+ passos:['Corte as folhas com tesoura em pedaços de 2 dedos.','Ferva a água, desligue e coloque o capim.','Tampe por 10 minutos e coe.'],
+ dose:'1 xícara à noite, até 2 por dia.',
+ dica:'A folha do capim corta a mão. Colha e pique sempre com tesoura.',
+ cuid:'Grávida não toma. Quem tem pressão baixa pode sentir moleza.'},
+{m:'noite', ico:'🍃', nome:'Folha de maracujá', sub:'o calmante que cresce no muro',
+ ing:['1 colher de sopa de folha seca picada (ou 3 folhas frescas)','1 xícara de água'],
+ passos:['Pique as folhas.','Ferva a água, desligue e coloque as folhas.','Tampe por 10 minutos e coe.'],
+ dose:'1 xícara meia hora antes de deitar.',
+ dica:'Use a folha, não a casca da fruta. É na folha que a tradição busca o efeito.',
+ cuid:'Dá sono: não dirija depois e não misture com calmante, remédio de dormir ou bebida alcoólica. Grávida não toma.'},
+{m:'noite', ico:'🌙', nome:'Chá da noite da vó', sub:'camomila, cidreira e erva-doce na mesma xícara',
+ ing:['1 colher de chá de camomila seca','1 colher de chá de erva-cidreira seca','meia colher de chá de sementes de erva-doce amassadas','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as três ervas juntas, tampe por 10 minutos e coe.'],
+ dose:'1 xícara meia hora antes de deitar.',
+ dica:'Misture uma porção maior das três num pote bem fechado. Aí é só pegar 1 colher de sopa cheia por xícara.',
+ cuid:'Valem os cuidados das três ervas: veja camomila, erva-cidreira e erva-doce.'},
+
+/* ---------- frio ---------- */
+{m:'frio', ico:'🍯', nome:'Gengibre com mel e limão', sub:'o clássico da garganta arranhando',
+ ing:['4 rodelas de gengibre','1 xícara de água','suco de meio limão','1 colher de chá de mel'],
+ passos:['Ferva o gengibre na água por 5 minutos.','Desligue e espere ficar morno.','Junte o limão e o mel e mexa bem.'],
+ dose:'1 xícara, até 3 vezes ao dia, enquanto durar o incômodo.',
+ dica:'Mel em água fervendo perde o melhor dele. Espere o chá amornar antes de adoçar.',
+ cuid:'Mel nunca para menor de 1 ano. Quem tem diabetes, sem mel. Para o gengibre, valem os cuidados do chá de gengibre com limão.'},
+{m:'frio', ico:'🍃', nome:'Guaco', sub:'a folha das vovós pra tosse',
+ ing:['1 colher de sopa de folhas secas de guaco (ou 3 folhas frescas picadas)','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque as folhas, tampe por 10 minutos e coe.'],
+ dose:'1 xícara até 3 vezes ao dia, por poucos dias.',
+ dica:'Folha fresca de guaco tem cheiro de baunilha quando amassada. É assim que se reconhece.',
+ cuid:'Quem toma remédio para afinar o sangue não toma guaco. Grávida, quem amamenta e criança, só com orientação médica. Tosse com febre, falta de ar ou que passa de uma semana: médico.'},
+{m:'frio', ico:'🌿', nome:'Tomilho', sub:'o tempero que também é chá de peito',
+ ing:['1 colher de chá de tomilho seco (ou 3 raminhos frescos)','1 xícara de água'],
+ passos:['Ferva a água e desligue.','Coloque o tomilho, tampe por 10 minutos e coe.','Adoce com 1 colher de chá de mel, se quiser.'],
+ dose:'1 xícara até 3 vezes ao dia.',
+ dica:'O vapor do chá também ajuda: respire o cheirinho da xícara antes de tomar.',
+ cuid:'Grávida, só tomilho no tempero, não em chá. Quem tem alergia a orégano ou hortelã pode ter ao tomilho. Mel nunca para menor de 1 ano.'},
+{m:'frio', ico:'🔥', nome:'Canela com cravo', sub:'o chá que esquenta a casa inteira',
+ ing:['1 pau de canela','4 cravos-da-índia','1 xícara e meia de água'],
+ passos:['Ferva a canela e o cravo na água por 5 minutos.','Desligue, tampe mais 5 minutos e coe.'],
+ dose:'1 xícara nos dias frios, até 2 por dia.',
+ dica:'Fazendo uma panela maior, a casa toda fica com cheiro de festa junina.',
+ cuid:'Grávida não toma. Quem toma remédio para afinar o sangue ou de diabetes, pergunte ao médico. Estômago sensível: o cravo é forte, faça mais fraco.'},
+{m:'frio', ico:'🧄', nome:'Alho com limão e mel', sub:'o remédio de vó mais famoso do Brasil',
+ ing:['1 dente de alho amassado','1 xícara de água fervendo','suco de meio limão','1 colher de chá de mel'],
+ passos:['Coloque o alho amassado na xícara e cubra com a água fervendo.','Tampe por 5 minutos e coe.','Quando amornar, junte o limão e o mel.'],
+ dose:'1 xícara por dia enquanto durar o resfriado.',
+ dica:'Amasse o alho e espere uns minutinhos antes de jogar a água. É o jeito que a vó fazia, e dizem que o alho fica mais forte assim.',
+ cuid:'O alho afina o sangue: quem toma anticoagulante ou vai operar não toma. Estômago sensível pode arder. Mel nunca para menor de 1 ano.'},
+{m:'frio', ico:'💧', nome:'Gargarejo de malva', sub:'esse não é pra beber: é pra garganta e pra boca',
+ ing:['2 colheres de sopa de folhas secas de malva','1 xícara de água'],
+ passos:['Ferva as folhas na água por 5 minutos.','Desligue, tampe e espere ficar morno.','Coe e faça gargarejo, cuspindo depois.'],
+ dose:'Gargarejo 3 vezes ao dia.',
+ dica:'Morno faz mais bem à garganta que quente. Teste no pulso antes, como mamadeira.',
+ cuid:'Garganta com placas brancas, febre alta ou dor que não passa em 3 dias: procure o médico.'},
+
+/* ---------- calor ---------- */
+{m:'calor', ico:'🧊', nome:'Hortelã com limão gelado', sub:'o refresco da tarde quente',
+ ing:['1 punhado grande de hortelã fresca','1 litro de água','1 limão em rodelas','gelo'],
+ passos:['Ferva a água, desligue, coloque a hortelã e tampe por 10 minutos.','Coe e espere esfriar.','Leve à geladeira com as rodelas de limão. Sirva com gelo.'],
+ dose:'Pode tomar ao longo do dia, até 1 litro.',
+ dica:'Faça à noite e deixe na geladeira. De manhã está no ponto.',
+ cuid:'Quem tem refluxo ou azia: a hortelã pode piorar.'},
+{m:'calor', ico:'🌾', nome:'Capim-santo com gengibre gelado', sub:'cheiroso e com uma picadinha no fim',
+ ing:['5 folhas de capim-santo em pedaços','4 rodelas de gengibre','1 litro de água','gelo'],
+ passos:['Ferva o gengibre na água por 5 minutos.','Desligue, coloque o capim-santo e tampe por 10 minutos.','Coe, espere esfriar e leve à geladeira.'],
+ dose:'Até 1 litro ao longo do dia.',
+ dica:'Uma casquinha de abacaxi junto deixa mais docinho sem precisar de açúcar.',
+ cuid:'Grávida não toma. Valem os cuidados do gengibre e do capim-santo.'},
+{m:'calor', ico:'🍊', nome:'Erva-doce gelada com laranja', sub:'doce de natureza, sem açúcar',
+ ing:['2 colheres de sopa de sementes de erva-doce amassadas','1 litro de água','suco de 2 laranjas','gelo'],
+ passos:['Ferva a água, desligue, coloque a erva-doce e tampe por 10 minutos.','Coe e espere esfriar.','Junte o suco de laranja e leve à geladeira.'],
+ dose:'Até 1 litro ao longo do dia.',
+ dica:'A erva-doce já adoça. Prove antes de pensar em açúcar.',
+ cuid:'Quem tem alergia a erva-doce, funcho ou aipo não toma. Quem tem diabetes, cuidado com a quantidade de suco.'}
+];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const seta = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const IMPRIMIR = location.search.includes('print');
+function cartao(c){
+  const [A,B,S1,S2] = IMPRIMIR ? ['div','div','div class="cab"','div'] : ['details','details','summary','summary'];
+  return `<${A} class="cha"><${S1}><span class="ico" aria-hidden="true">${c.ico}</span>
+<span class="cha-txt"><span class="cha-nome">${esc(c.nome)}</span><span class="cha-sub">${esc(c.sub)}</span></span>${seta}</${S2}>
+<div class="corpo">
+<h4>Você vai precisar</h4><ul>${c.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+<h4>Como fazer</h4><ol>${c.passos.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>
+<div class="caixa dose"><b>Quanto e quando</b>${esc(c.dose)}</div>
+<div class="caixa dica"><b>Dica da vó</b>${esc(c.dica)}</div>
+<div class="caixa cuid"><b>Cuidado</b>${esc(c.cuid)}</div>
+</div></${B}>`;
+}
+let h = `<div class="momento primeiro" id="antes"><h2>Antes de tudo</h2><p>Leia uma vez. Vale para todos os chás.</p></div>` + ANTES;
+for (const m of MOM) {
+  const lista = C.filter(c => c.m === m.id);
+  h += `<div class="momento" id="${m.id}"><h2>${m.t}</h2><p>${m.d} ${lista.length} chás.</p></div>` + lista.map(cartao).join('');
+}
+document.getElementById('conteudo').innerHTML = h;
+const abrirTudo = () => document.querySelectorAll('details').forEach(d => d.open = true);
+if (IMPRIMIR) document.body.classList.add('imp');
+window.addEventListener('beforeprint', abrirTudo);
+</script>
+</body>
+</html>
