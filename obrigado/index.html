@@ -1,182 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E2D21">
 <meta name="robots" content="noindex, nofollow">
-<title>Compra confirmada | A Botica dos Antigos</title>
+<meta name="theme-color" content="#0f2918">
+<title>Compra confirmada | O Manual dos Antigos</title>
 <link rel="icon" type="image/png" href="../assets/icone-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="vsl-capa.jpg">
 <style>
+/* Mesma identidade da página do Manual: mata fechada, pergaminho, mel e ouro velho */
 :root{
-  --papel:#F5EFE1; --cartao:#FFFCF4; --tinta:#2A2218; --suave:#6F604B; --linha:#E2D5BB;
-  --lousa:#1E2D21; --ouro:#E4B957; --ouro2:#F4DA94;
-  --verde:#2F5D3A; --verde2:#3B7449; --verde-s:#E4EDDC; --ambar-s:#F7E8CC;
+  --mata:#173a22; --mata-2:#0f2918; --folha:#2f5a34;
+  --perg:#f3e7c9; --perg-2:#e9d9b0; --papel:#fbf5e6;
+  --mel:#e9a93b; --mel-h:#d69222; --mel-t:#1d2b12;
+  --ouro:#b8913f; --ouro-cl:#e2c784;
+  --tinta:#2b2418; --tinta-2:#5c4f3a;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style","URW Palladio L",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,Arial,sans-serif;
 }
-*{box-sizing:border-box}
-body{margin:0; background:var(--papel); color:var(--tinta); font:18px/1.55 "Source Sans 3",system-ui,sans-serif; -webkit-text-size-adjust:100%}
-h1,h2,.preco-novo{font-family:"Cormorant Garamond",Georgia,serif; font-variant-numeric:lining-nums}
-.app{max-width:620px; margin:0 auto; padding:0 16px 40px}
-a{color:var(--verde)}
-:focus-visible{outline:3px solid var(--ouro); outline-offset:2px}
-p{margin:0 0 12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:18px;line-height:1.55;color:var(--tinta);background:var(--perg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mel);outline-offset:3px;border-radius:6px}
+.ic{width:1em;height:1em;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.grao{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* confirmação da compra */
-.ok{margin:0 -16px; padding:14px 18px; background:var(--verde-s); border-bottom:1px solid #c9d9bd; font-size:16.5px; line-height:1.45}
-.ok b{color:var(--verde)}
-.ok span{display:block; color:var(--suave); font-size:15px; margin-top:2px}
+/* Confirmação da compra da Botica */
+.ok{background:#e3eedb;color:#1f3d26;font-size:.9rem;line-height:1.4;padding:10px 16px;text-align:center;border-bottom:1px solid #c8dbbb}
+.ok b{font-weight:700}
 
-/* lousa */
-.capa{margin:0 -16px; padding:30px 22px 32px; text-align:center; color:var(--ouro2);
-  background:radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.07),transparent 60%),
-             radial-gradient(90% 70% at 85% 90%,rgba(0,0,0,.25),transparent 60%),var(--lousa);
-  border-bottom:6px solid #3a2a17; border-radius:0 0 28px 22px / 0 0 18px 26px}
-.capa .pre{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; margin:0 0 6px; color:#d7dfd2}
-.capa h1{margin:0; font-size:40px; line-height:1.05; color:var(--ouro); font-weight:700}
+/* Barra de perfil */
+.perfil{display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:var(--mata-2);border-bottom:1px solid rgba(226,199,132,.3)}
+.perfil img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--mata-2),0 0 0 3.5px var(--ouro)}
+.perfil b{display:block;font-family:var(--serif);font-size:1.05rem;color:#fbf2da;line-height:1.15}
+.perfil small{display:block;font-size:.76rem;color:var(--ouro-cl);line-height:1.25}
 
-/* fala */
-.fala{display:flex; gap:14px; align-items:flex-start; background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:18px; margin:22px 0}
-.fala img{width:58px; height:58px; border-radius:50%; flex:none; border:2px solid var(--ouro)}
-.fala p:last-child{margin:0}
-.ass{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:20px; color:var(--suave)}
+/* Topo com o vídeo */
+.hero{padding:14px 0 20px;background:radial-gradient(120% 70% at 50% 30%,#245032 0%,var(--mata) 55%,var(--mata-2) 100%);color:#efe4c6;text-align:center}
+.hero-tit{font-family:var(--serif);font-weight:700;font-size:clamp(1.2rem,5.2vw,1.55rem);line-height:1.15;color:#fbf2da;margin:0 auto 4px;max-width:20em;text-wrap:balance}
+.hero-sub{font-size:.9rem;color:#e3d6ae;margin:0 auto 12px;text-wrap:balance}
 
-/* produto */
-.produto{display:grid; grid-template-columns:118px 1fr; gap:16px; align-items:center; margin:8px 0 18px}
-.produto img{width:118px; border-radius:8px; box-shadow:0 6px 18px rgba(42,34,24,.25)}
-.produto h2{margin:0 0 4px; font-size:31px; line-height:1.05; color:var(--verde)}
-.produto p{margin:0; color:var(--suave); font-size:16.5px}
+.vsl-moldura{position:relative;width:min(100%,320px,calc((100svh - 300px) * 9 / 16));min-width:190px;margin:0 auto 14px;padding:3px;border-radius:16px;background:linear-gradient(160deg,var(--ouro-cl),var(--ouro) 45%,#8a6a2a);box-shadow:0 24px 50px -20px rgba(0,0,0,.75)}
+.vsl{position:relative;aspect-ratio:9/16;overflow:hidden;background:#0b1a10;border-radius:13px}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1a10}
+.vsl .tempo{position:absolute;left:0;right:0;bottom:0;z-index:4;height:7px;background:rgba(0,0,0,.35);pointer-events:none}
+.vsl .tempo i{display:block;height:100%;width:0;background:var(--mel);transition:width .5s linear}
+.vsl .play{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(to top,rgba(10,25,14,.55),rgba(10,25,14,.05) 55%),url(vsl-capa.jpg) center/cover}
+.vsl .play .bola{width:70px;height:70px;border-radius:50%;background:var(--mel);color:var(--mel-t);display:grid;place-items:center;animation:onda 2s infinite}
+.vsl .play .bola svg{width:28px;height:28px;fill:currentColor;stroke:none;margin-left:4px}
+.vsl .play .bola .som{display:none;margin:0;fill:none;stroke:currentColor;stroke-width:2.2}
+.vsl .play b{font-size:.95rem;font-weight:700;background:rgba(15,41,24,.75);border:1px solid rgba(226,199,132,.45);border-radius:999px;padding:6px 14px}
+.vsl .play.mudo{background:transparent}
+.vsl .play.mudo .bola .tri{display:none}
+.vsl .play.mudo .bola .som{display:block}
+.vsl .play.oculto,.vsl .fim.oculto{display:none}
+.vsl .trava{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer}
+.vsl .trava.on{display:flex}
+.vsl .trava .bola{display:none;width:64px;height:64px;border-radius:50%;background:rgba(233,169,59,.95);color:var(--mel-t);place-items:center}
+.vsl .trava .bola svg{width:26px;height:26px;fill:currentColor;stroke:none;margin-left:4px}
+.vsl .trava.pausado{background:rgba(0,0,0,.35)}
+.vsl .trava.pausado .bola{display:grid}
+.vsl .fim{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(10,25,14,.82);color:#fbf2da;text-align:center}
+.vsl .fim p{font-family:var(--serif);font-size:1.2rem;line-height:1.25}
+.vsl .fim a{display:inline-flex;align-items:center;gap:6px;background:var(--mel);color:var(--mel-t);font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(233,169,59,.6)}70%{box-shadow:0 0 0 18px rgba(233,169,59,0)}100%{box-shadow:0 0 0 0 rgba(233,169,59,0)}}
+@media (prefers-reduced-motion:reduce){.vsl .play .bola,.btn::after{animation:none}}
 
-h2.sec{font-size:27px; margin:28px 0 10px; color:var(--verde); line-height:1.1}
-.quando{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 6px}
-.quando div{background:var(--cartao); border:1px solid var(--linha); border-radius:12px; padding:10px 12px; font-size:16px; line-height:1.3; font-weight:600}
-.quando div span{display:block; font-size:22px; margin-bottom:2px}
-.nota{font-size:15px; color:var(--suave); margin:6px 0 0}
+/* Botão */
+.btn{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;text-align:center;text-decoration:none;background:var(--mel);color:var(--mel-t);font-weight:800;font-size:1.08rem;line-height:1.2;padding:14px 18px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 5px 0 #b67812,0 14px 28px -8px rgba(233,169,59,.55)}
+.btn small{font-weight:600;font-size:.8rem;opacity:.85;margin-top:3px}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:brilho 4.5s 2s infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b67812}
+@keyframes brilho{0%,70%{left:-60%}100%{left:130%}}
+.hero .acao{max-width:400px;margin:0 auto}
+.nao{display:block;margin:14px auto 0;padding:6px;font-size:.9rem;text-align:center;color:var(--tinta-2)}
+.hero .nao{color:#cfc29a}
 
-ul.tem{list-style:none; padding:0; margin:0}
-ul.tem li{padding:9px 0 9px 30px; border-bottom:1px dashed var(--linha); position:relative}
-ul.tem li:last-child{border-bottom:0}
-ul.tem li::before{content:"✓"; position:absolute; left:4px; top:8px; color:var(--verde); font-weight:700}
+/* Oferta */
+.oferta{padding:30px 0 36px}
+.rotulo{position:relative;background:var(--papel);border-radius:22px;padding:28px 20px 22px;text-align:center;box-shadow:0 30px 60px -30px rgba(23,58,34,.6)}
+.rotulo::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--ouro);border-radius:16px;pointer-events:none}
+.rotulo::after{content:"";position:absolute;inset:13px;border:1px solid rgba(184,145,63,.4);border-radius:12px;pointer-events:none}
+.rotulo > *{position:relative;z-index:1}
+.leque{display:flex;justify-content:center;align-items:flex-end;height:130px;margin:4px 0 16px}
+.leque img{width:72px;border-radius:4px;box-shadow:-4px 10px 18px -6px rgba(0,0,0,.45);margin:0 -12px}
+.leque img:nth-child(1){transform:rotate(-12deg) translateY(10px)}
+.leque img:nth-child(2){width:92px;z-index:2;transform:translateY(-4px)}
+.leque img:nth-child(3){transform:rotate(6deg) translateY(4px)}
+.leque img:nth-child(4){transform:rotate(14deg) translateY(14px)}
+.rotulo h2{font-family:var(--serif);color:var(--mata);font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.15;margin-bottom:4px;text-wrap:balance}
+.rotulo .linha{color:var(--tinta-2);font-size:.95rem;margin-bottom:16px}
+.leva{list-style:none;text-align:left;max-width:360px;margin:0 auto 18px;display:grid;gap:9px}
+.leva li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;line-height:1.35}
+.leva .ic{color:#fff;background:var(--folha);border-radius:50%;padding:4px;width:22px;height:22px;stroke-width:3;margin-top:1px}
+.de{color:var(--tinta-2);font-size:.95rem}
+.preco{font-family:var(--serif);color:var(--mata);font-weight:700;font-size:3.6rem;line-height:1;margin:4px 0;letter-spacing:-.02em}
+.preco sup{font-size:1.2rem;vertical-align:top;position:relative;top:10px;margin-right:4px}
+.unico{font-size:.88rem;color:var(--tinta-2);margin-bottom:16px}
+.seguro{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.85rem;color:var(--tinta-2)}
+.seguro span{display:inline-flex;align-items:center;gap:6px}
+.seguro .ic{color:var(--folha)}
 
-.dupla{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0}
-.dupla div{border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.4}
-.dupla .a{background:var(--cartao); border:1px solid var(--linha)}
-.dupla .b{background:var(--lousa); color:#e6ebe2}
-.dupla b{display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:21px; margin-bottom:2px}
-.dupla .b b{color:var(--ouro)}
-
-/* oferta */
-.oferta{margin:30px 0 0; background:var(--cartao); border:2px solid var(--ouro); border-radius:18px; padding:22px 18px 18px; text-align:center}
-.preco-antes{margin:0; color:var(--suave); font-size:16px}
-.preco-antes s{white-space:nowrap}
-.preco-novo{font-size:54px; line-height:1; font-weight:700; color:var(--verde); margin:6px 0 4px}
-.preco-novo small{font-size:26px}
-.condicoes{font-size:15px; color:var(--suave); margin:0 0 16px}
-.btn-sim{display:block; width:100%; padding:17px 16px; border-radius:14px; background:var(--verde); color:#fff; text-decoration:none;
-  font-weight:700; font-size:19px; line-height:1.25; box-shadow:0 4px 0 #1f4128}
-.btn-sim:active{transform:translateY(2px); box-shadow:0 2px 0 #1f4128}
-.btn-sim small{display:block; font-weight:400; font-size:14.5px; opacity:.9; margin-top:2px}
-.nao{display:block; margin:16px auto 0; padding:8px; color:var(--suave); font-size:16px; text-align:center}
-.cta-meio{margin:22px 0 0}
-
-.aviso{margin:30px 0 0; padding:14px 16px; background:var(--ambar-s); border-radius:12px; font-size:15px; line-height:1.45}
-footer{margin-top:22px; font-size:14px; color:var(--suave); text-align:center}
-
-@media (max-width:380px){
-  .capa h1{font-size:34px}
-  .produto{grid-template-columns:92px 1fr}
-  .produto img{width:92px}
-  .dupla{grid-template-columns:1fr}
-}
+.aviso{margin-top:20px;font-size:.82rem;line-height:1.45;color:var(--tinta-2);text-align:center}
+footer{background:var(--mata-2);color:#a99d7c;text-align:center;font-size:.8rem;padding:22px 16px 28px}
+footer a{color:#d4c79f}
 </style>
 </head>
 <body>
-<main class="app">
 
-  <div class="ok" role="status">
-    ✅ <b>Pagamento confirmado.</b> O acesso à <b>Botica dos Antigos</b> já foi para o seu e-mail.
-    <span>Se não aparecer, olhe também no Spam e em Promoções. O botão para abrir o livro está no fim desta página.</span>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 
-  <header class="capa">
-    <p class="pre">Um recado antes de você abrir o livro</p>
-    <h1>A tintura fica pronta em 15 dias. E o que aparece hoje?</h1>
-  </header>
+<div class="ok" role="status">✅ <b>Compra da Botica confirmada.</b> O acesso já foi para o seu e-mail (olhe também Spam e Promoções).</div>
 
-  <div class="fala">
-    <img src="antonio.jpg" alt="Seu Antônio" width="58" height="58">
-    <div>
-      <p>Que bom ter você aqui. Os vidrinhos da Botica vão te acompanhar por muito tempo, mas cada um precisa descansar antes de ficar pronto.</p>
-      <p>Só que o joelho trava hoje, o sono não vem hoje, a barriga pesa depois do almoço de hoje. Pra isso eu juntei as receitas que a gente faz no mesmo dia: chá, xarope, suco, compressa.</p>
-      <p class="ass">Seu Antônio</p>
+<div class="perfil">
+  <img src="antonio.jpg" alt="" width="36" height="36">
+  <div><b>O Manual dos Antigos</b><small>com o Seu Antônio</small></div>
+</div>
+
+<header class="hero grao">
+  <div class="wrap">
+    <h1 class="hero-tit">A tintura fica pronta em 15 dias. Pro que aparece hoje, tem o Manual.</h1>
+    <p class="hero-sub">Um minutinho com o Seu Antônio antes de abrir o seu livro.</p>
+
+    <div class="vsl-moldura">
+      <div class="vsl">
+        <video id="vsl" src="vsl-manual.mp4" poster="vsl-capa.jpg" playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Vídeo: o Seu Antônio apresenta O Manual dos Antigos"></video>
+        <button class="trava" id="travaVsl" type="button" aria-label="Pausar ou continuar o vídeo">
+          <span class="bola"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <button class="play" id="playVsl" type="button" aria-label="Assistir ao vídeo com som">
+          <span class="bola"><svg class="tri" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="som" viewBox="0 0 24 24"><use href="#i-som"/></svg></span>
+          <b id="playTxt">Toque para assistir</b>
+        </button>
+        <div class="fim oculto" id="fimVsl">
+          <p>As 57 receitas, separadas pelo que você está sentindo.</p>
+          <a href="#oferta">Ver o Manual <svg class="ic"><use href="#i-seta"/></svg></a>
+        </div>
+        <div class="tempo" aria-hidden="true"><i id="tempoBarra"></i></div>
+      </div>
+    </div>
+
+    <div class="acao">
+      <a class="btn" data-sim href="#oferta">Sim, quero o Manual por R$&nbsp;19,90<small>preço só pra quem levou a Botica</small></a>
+      <a class="nao" href="https://botica-acesso-k7q2.vercel.app/">Não, obrigado. Quero abrir A Botica agora</a>
     </div>
   </div>
+</header>
 
-  <div class="produto">
-    <img src="capa-manual.jpg" alt="Capa do Manual dos Antigos" width="118" height="210">
-    <div>
-      <h2>O Manual dos Antigos</h2>
-      <p>57 receitas caseiras que passaram de geração em geração, organizadas pelo que você está sentindo.</p>
+<section class="oferta grao" id="oferta">
+  <div class="wrap">
+    <div class="rotulo">
+      <div class="leque" aria-hidden="true">
+        <img src="presente-1-remedio.jpg" alt="" loading="lazy">
+        <img src="capa-manual.jpg" alt="" loading="lazy">
+        <img src="presente-2-feira.jpg" alt="" loading="lazy">
+        <img src="presente-3-geladeira.jpg" alt="" loading="lazy">
+      </div>
+      <h2>Leve o Manual junto com a Botica</h2>
+      <p class="linha">Chás, xaropes, sucos e compressas pra fazer hoje</p>
+      <ul class="leva">
+        <li><svg class="ic"><use href="#i-check"/></svg><span><b>57 receitas</b> com ingredientes, medida e passo a passo</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>14 atalhos “quando bate…”: joelho, sono, barriga, azia, tosse</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Em cada receita, o cuidado pra quem toma remédio</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>3 presentes: a folha do remédio, a lista da feira e o cartão da geladeira</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>No celular, com busca e letra grande, e versão pra imprimir</span></li>
+      </ul>
+      <p class="de">No site, o Manual sai por <s>R$ 29,90</s></p>
+      <p class="preco"><sup>R$</sup>19,90</p>
+      <p class="unico">pagamento único, chega no mesmo e-mail</p>
+      <a class="btn" data-sim href="#">Sim, quero o Manual por R$&nbsp;19,90<small>Pix ou cartão</small></a>
+      <div class="seguro">
+        <span><svg class="ic"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+        <span><svg class="ic"><use href="#i-raio"/></svg>Acesso na hora</span>
+        <span><svg class="ic"><use href="#i-cadeado"/></svg>Pagamento pela PerfectPay</span>
+      </div>
+      <a class="nao" href="https://botica-acesso-k7q2.vercel.app/">Não, obrigado. Quero abrir A Botica agora</a>
     </div>
+    <p class="aviso">As receitas são cuidados caseiros e não substituem o médico. Quem toma remédio todo dia, está grávida ou amamentando deve conversar com o médico antes.</p>
   </div>
+</section>
 
-  <h2 class="sec">Quando bate, olhe no Manual</h2>
-  <div class="quando">
-    <div><span>🦴</span>Dor na junta, joelho ou coluna</div>
-    <div><span>🌙</span>Não consigo pegar no sono</div>
-    <div><span>🍽️</span>Comi demais, a barriga pesou</div>
-    <div><span>🔥</span>Azia, queimação no estômago</div>
-    <div><span>🤧</span>Gripe, tosse, garganta arranhando</div>
-    <div><span>🚽</span>Intestino preso ou solto</div>
-  </div>
-  <p class="nota">São 14 atalhos como esses. Você toca e aparece a receita, a medida e a hora de tomar.</p>
-
-  <div class="cta-meio">
-    <a class="btn-sim" data-sim href="#oferta">Sim, quero o Manual por R$ 19,90</a>
-  </div>
-
-  <h2 class="sec">Um completa o outro</h2>
-  <div class="dupla">
-    <div class="a"><b>A Botica</b>Tinturas e garrafadas que descansam e duram meses.</div>
-    <div class="b"><b>O Manual</b>Chás, xaropes, sucos e compressas pra fazer hoje.</div>
-  </div>
-
-  <h2 class="sec">O que vem no Manual</h2>
-  <ul class="tem">
-    <li>57 receitas em 11 partes, com ingredientes, medida e passo a passo</li>
-    <li>14 atalhos “quando bate…”, direto no celular</li>
-    <li>Em cada receita, o cuidado pra quem toma remédio e quando procurar o médico</li>
-    <li>Rotina pronta de manhã, tarde e noite</li>
-    <li>Funciona no celular, com busca e letra grande, e tem versão pra imprimir</li>
-    <li>3 presentes: a folha do remédio pra levar ao médico, a lista da feira dos antigos e o cartão da geladeira</li>
-  </ul>
-
-  <section class="oferta" id="oferta" aria-labelledby="tit-oferta">
-    <h2 id="tit-oferta" class="sec" style="margin-top:0">Só pra quem acabou de levar a Botica</h2>
-    <p class="preco-antes">No site, o Manual custa <s>R$ 29,90</s></p>
-    <p class="preco-novo"><small>R$</small> 19,90</p>
-    <p class="condicoes">Pagamento único. Acesso na hora, no mesmo e-mail. 7 dias de garantia.</p>
-    <a class="btn-sim" data-sim href="#">Sim, quero o Manual por R$ 19,90<small>Pix ou cartão</small></a>
-    <a class="nao" href="https://botica-acesso-k7q2.vercel.app/">Não, obrigado. Quero abrir A Botica agora</a>
-  </section>
-
-  <p class="aviso">As receitas são cuidados caseiros e não substituem o médico. Quem toma remédio todo dia, está grávida ou amamentando deve conversar com o médico antes de começar qualquer chá ou receita.</p>
-
-  <footer>Dúvidas: <a href="mailto:contato.boticadosantigos@gmail.com">contato.boticadosantigos@gmail.com</a></footer>
-</main>
+<footer>Dúvidas: <a href="mailto:contato.boticadosantigos@gmail.com">contato.boticadosantigos@gmail.com</a></footer>
 
 <script>
-/* Link do checkout do Manual a R$ 19,90 (oferta de upsell na PerfectPay). Trocar aqui quando estiver criado. */
+/* Link do checkout do Manual a R$ 19,90 (oferta de upsell na PerfectPay). Colar aqui quando estiver criado. */
 const LINK_MANUAL_1990 = '';
+if (LINK_MANUAL_1990) document.querySelectorAll('[data-sim]').forEach(b => { b.href = LINK_MANUAL_1990; });
 
-const botoes = document.querySelectorAll('[data-sim]');
-botoes.forEach((b, i) => {
-  if (i === 0) return;                       /* o primeiro botão só desce até a oferta */
-  if (LINK_MANUAL_1990) b.href = LINK_MANUAL_1990;
-});
-if (LINK_MANUAL_1990) botoes[0].href = LINK_MANUAL_1990;
+/* Vídeo: tenta começar com som; se o celular bloquear, começa mudo com "Toque para ativar o som".
+   Não deixa pular partes; no fim mostra o caminho para a oferta. */
+const $ = s => document.querySelector(s);
+const play = $('#playVsl'), trava = $('#travaVsl'), barra = $('#tempoBarra'), video = $('#vsl'), txt = $('#playTxt'), fim = $('#fimVsl');
+if (video && video.canPlayType) {
+  let ultimo = 0, nossoSalto = false, comSom = false;
+  const mostrarBotao = mudo => { play.classList.toggle('mudo', mudo); txt.textContent = mudo ? 'Toque para ativar o som' : 'Toque para assistir'; play.classList.remove('oculto'); };
+  const pular = t => { nossoSalto = true; try { video.currentTime = t; } catch (e) {} };
+
+  video.addEventListener('timeupdate', () => {
+    if (!video.seeking) ultimo = video.currentTime;
+    if (video.duration) barra.style.width = (100 * video.currentTime / video.duration).toFixed(2) + '%';
+  });
+  video.addEventListener('seeking', () => { if (!nossoSalto && Math.abs(video.currentTime - ultimo) > 2) pular(ultimo); });
+  video.addEventListener('seeked', () => { nossoSalto = false; });
+  video.addEventListener('play', () => { trava.classList.add('on'); trava.classList.remove('pausado'); fim.classList.add('oculto'); });
+  video.addEventListener('pause', () => { if (comSom && !video.ended) trava.classList.add('pausado'); });
+  video.addEventListener('ended', () => { trava.classList.remove('on', 'pausado'); barra.style.width = '100%'; fim.classList.remove('oculto'); });
+
+  const comecar = () => {
+    video.muted = false;
+    video.play().then(() => { comSom = true; play.classList.add('oculto'); }).catch(() => {
+      if (comSom) return;
+      video.muted = true;
+      video.play().then(() => { if (!comSom) mostrarBotao(true); }).catch(() => { if (!comSom) mostrarBotao(false); });
+    });
+  };
+  comecar();
+
+  const ligarSom = () => {
+    play.classList.add('oculto'); comSom = true;
+    video.muted = false; video.volume = 1; ultimo = 0; pular(0);
+    video.play().catch(() => { comSom = false; mostrarBotao(false); });
+  };
+  play.addEventListener('click', ligarSom);
+  trava.addEventListener('click', () => { video.paused ? video.play().catch(() => {}) : video.pause(); });
+} else {
+  play.addEventListener('click', () => play.classList.add('oculto'));
+}
 </script>
 </body>
 </html>
