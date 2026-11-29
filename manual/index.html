@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2F5D3A">
+<title>O Manual dos Antigos</title>
+<style>
+:root{
+  --bg:#FBF6EC; --card:#FFFDF8; --ink:#3A2E22; --muted:#7A6A57; --line:#E8DCC6;
+  --green:#2F5D3A; --green-d:#234A2E; --green-s:#EAF1E5;
+  --terra:#B4572A; --terra-s:#FBEBE3;
+  --amber:#B87A12; --amber-s:#FFF3D6;
+  --red:#A8392B; --red-s:#FCEAE7;
+  --blue-s:#EAF0F4;
+  --fs:18px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',serif;
+}
+body.noite{
+  --bg:#1C1A16; --card:#26231D; --ink:#F0E8D8; --muted:#B5A78F; --line:#3D372C;
+  --green:#8FC79B; --green-d:#6FB07E; --green-s:#25322A;
+  --terra:#E59A74; --terra-s:#3A2A22;
+  --amber:#E3B04F; --amber-s:#3A3020;
+  --red:#F0958A; --red-s:#3C2522;
+  --blue-s:#242B30;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.65;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--green)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section.bloco-pag{padding:34px 0 6px}
+.sec-tit{font-size:1.5em;color:var(--green);margin-bottom:6px}
+.sec-sub{color:var(--muted);margin:0 0 18px;font-size:.92em}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:50;background:var(--green-d);color:#FFF8EA;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btn{background:rgba(255,255,255,.14);color:#FFF8EA;border:0;border-radius:10px;min-width:42px;height:40px;padding:0 10px;font-weight:700}
+.tb-btn:hover{background:rgba(255,255,255,.26)}
+.progresso{height:3px;background:rgba(255,255,255,.2)}
+.progresso i{display:block;height:100%;width:0;background:#F3C969}
+
+/* capa */
+.capa{position:relative;overflow:hidden;color:#FFF8EA;text-align:center;padding:54px 18px 46px;
+  background:radial-gradient(circle at 15% 20%,rgba(243,201,105,.18) 0 90px,transparent 91px),
+             radial-gradient(circle at 88% 78%,rgba(255,255,255,.08) 0 130px,transparent 131px),
+             linear-gradient(165deg,#1F3F28 0%,#2F5D3A 55%,#3E7249 100%)}
+.capa .selo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#F3C969;color:#3A2E22;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 0 6px rgba(243,201,105,.35)}
+.capa .faixa{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#F3C969}
+.capa h1{font-size:2.5em;margin:10px 0 8px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.capa h1 em{display:block;font-size:.5em;font-style:normal;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#F3C969;margin-bottom:2px}
+.capa p.lead{max-width:520px;margin:0 auto 18px;font-size:1.02em;opacity:.95}
+.capa img.foto{display:block;max-width:300px;width:70%;margin:0 auto 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.capa .selos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.capa .selos span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:.78em;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 24px;font-weight:800;text-decoration:none;font-size:.95em}
+.btn-ouro{background:#F3C969;color:#3A2E22}
+.btn-ouro:hover{background:#FFD97E}
+.btn-vazado{background:transparent;color:#FFF8EA;border:2px solid rgba(255,255,255,.55);margin-left:6px}
+
+/* cartões gerais */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(70,50,20,.05)}
+.carta p{margin:0 0 12px}
+.carta .assina{font-family:var(--serif);font-weight:700;color:var(--green);margin:0}
+.passos3{display:grid;gap:12px}
+.passo3{display:flex;gap:14px;align-items:flex-start}
+.passo3 .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--serif)}
+.passo3 b{display:block}
+.destaque-aviso{background:var(--red-s);border-left:6px solid var(--red);border-radius:12px;padding:16px 18px;margin-top:16px}
+.destaque-aviso h3{color:var(--red);font-size:1.12em;margin-bottom:6px}
+.destaque-aviso p{margin:0 0 8px}
+
+/* sintomas e sumário */
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-size:.86em;line-height:1.35;text-decoration:none;font-weight:600;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12);border-color:var(--green)}
+.tile .e{font-size:1.55em;flex:none}
+.tile small{display:block;color:var(--muted);font-weight:500;font-size:.85em}
+.sumario{display:grid;gap:8px}
+.sum-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-decoration:none;color:var(--ink)}
+.sum-item:hover{border-color:var(--green);background:var(--green-s)}
+.sum-item .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em}
+.sum-item b{font-family:var(--serif);display:block;line-height:1.25}
+.sum-item small{color:var(--muted)}
+
+/* perfil */
+.perfil-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.84em;font-weight:600}
+.pchip[aria-pressed="true"]{background:var(--amber-s);border-color:var(--amber);color:var(--ink)}
+.pchip[aria-pressed="true"]::before{content:'✓ '}
+#perfilResumo{margin:6px 0 0;font-size:.9em;color:var(--muted)}
+
+/* rotina */
+.rotina{display:grid;gap:12px}
+.periodo{border-radius:16px;padding:16px;border:1px solid var(--line)}
+.periodo h3{font-size:1.1em;margin-bottom:8px}
+.periodo.manha{background:linear-gradient(180deg,#FFF3D6,var(--card))}
+.periodo.tarde{background:linear-gradient(180deg,#FBEBE3,var(--card))}
+.periodo.noite{background:linear-gradient(180deg,#E3EAF3,var(--card))}
+body.noite .periodo.manha,body.noite .periodo.tarde,body.noite .periodo.noite{background:var(--card)}
+.periodo ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.periodo a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:.9em;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.55)}
+body.noite .periodo a{background:rgba(255,255,255,.05)}
+.periodo a:hover{background:var(--green-s)}
+
+/* busca e filtros */
+.ferramentas{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:60px;z-index:30;box-shadow:0 4px 14px rgba(70,50,20,.08)}
+#busca{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+#busca:focus{outline:none;border-color:var(--green)}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fchip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.78em;font-weight:700}
+.fchip.on{background:var(--green);color:#fff;border-color:var(--green)}
+body.noite .fchip.on{color:#10210F}
+.ferr-linha{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.8em;color:var(--muted);flex-wrap:wrap}
+.link-btn{background:none;border:0;color:var(--green);font-weight:700;text-decoration:underline;padding:4px 2px}
+
+/* partes */
+.parte{margin-top:34px}
+.parte.vazia{display:none}
+.parte-cab{background:linear-gradient(135deg,var(--green-d),var(--green));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+body.noite .parte-cab{background:linear-gradient(135deg,#2A4733,#365A41)}
+.parte-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.16}
+.parte-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#F3C969;text-transform:uppercase}
+.parte-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
+.parte-cab p{margin:0;font-size:.92em;opacity:.95}
+.parte-cab .contagem{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-size:.74em;font-weight:700}
+.lista-rec{display:grid;gap:10px;margin-top:12px}
+
+/* receita */
+.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(70,50,20,.05)}
+.rec[hidden]{display:none!important}
+.rec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.rec>summary::-webkit-details-marker{display:none}
+.rec[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
+.rec.atencao{border-color:var(--amber)}
+.rec-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--green-s);display:flex;align-items:center;justify-content:center;font-size:26px}
+.rec[open] .rec-ico{background:var(--card)}
+.rec-tit{flex:1;min-width:0}
+.rec-tit b{font-family:var(--serif);font-size:1.02em;display:block;line-height:1.25}
+.rec-tit small{color:var(--muted);font-size:.78em;display:block;margin-top:2px}
+.rec-alertas{display:flex;gap:2px;font-size:.95em;flex-wrap:nowrap;justify-content:flex-end}
+@media (max-width:420px){.rec-alertas{display:none}}
+.badge-perfil{background:var(--amber-s);color:var(--amber);border:1px solid var(--amber);font-size:.68em;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.fav{flex:none;background:none;border:0;font-size:1.5em;line-height:1;color:var(--muted);padding:4px}
+.fav.on{color:#E0A100}
+.chevron{flex:none;color:var(--muted);transition:transform .2s;font-size:.9em}
+.rec[open] .chevron{transform:rotate(180deg)}
+.rec-corpo{padding:16px 16px 20px;display:grid;gap:14px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--green-s);color:var(--green);border-radius:999px;padding:2px 12px;font-size:.74em;font-weight:800}
+.tag.t2{background:var(--amber-s);color:var(--amber)}
+.perfil-aviso{background:var(--amber-s);border:2px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.92em}
+.perfil-aviso:empty{display:none}
+.bl h4{font-size:.98em;color:var(--terra);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--sans);font-weight:800}
+.bl p{margin:0}
+.uso{background:var(--green-s);border-left:5px solid var(--green);border-radius:12px;padding:12px 14px}
+.ing ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ing li label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg);cursor:pointer}
+.ing input{margin-top:6px;width:20px;height:20px;accent-color:var(--green);flex:none}
+.ing input:checked+span{text-decoration:line-through;opacity:.55}
+.passos ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}
+.passos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.passos li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85em;margin-top:2px}
+.dose{background:var(--blue-s);border-radius:12px;padding:12px 14px;margin:0;font-size:.95em}
+.dica{background:var(--amber-s);border-left:5px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:.95em}
+.cuidado{background:var(--red-s);border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
+.cuidado b.t,.medico b.t,.dica b.t{display:block;margin-bottom:4px}
+.cuidado b.t{color:var(--red)}
+.cuidado .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cuidado .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.78em;padding:2px 10px;font-weight:600}
+.cuidado .chips span.meu{background:var(--amber-s);border-color:var(--amber)}
+.medico{background:var(--card);border:2px dashed var(--red);border-radius:12px;padding:12px 14px;font-size:.93em}
+.medico b.t{color:var(--red)}
+
+/* avisos finais e despedida */
+.lista-avisos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-avisos li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:.95em}
+.lista-avisos .ic{flex:none;font-size:1.4em}
+.rodape{margin-top:36px;padding:26px 16px 60px;text-align:center;font-size:.8em;color:var(--muted);border-top:1px solid var(--line)}
+.rodape .legal{max-width:600px;margin:0 auto 12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
+.topo-btn{position:fixed;right:14px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:1.3em;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:40;display:none}
+.topo-btn.on{display:block}
+
+@media (min-width:640px){
+  .grade{grid-template-columns:repeat(3,1fr)}
+  .rotina{grid-template-columns:repeat(3,1fr)}
+  .capa h1{font-size:3em}
+}
+
+/* ===== os 3 presentes ===== */
+.presentes-grade{display:grid;gap:10px}
+.presente-atalho{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none;font-size:.9em;line-height:1.45;box-shadow:0 2px 8px rgba(70,50,20,.06);transition:transform .15s,box-shadow .15s}
+.presente-atalho:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(70,50,20,.12)}
+.presente-atalho .e{flex:none;width:52px;height:52px;border-radius:14px;background:var(--amber-s);display:flex;align-items:center;justify-content:center;font-size:28px}
+.presente-atalho small{display:block;color:var(--amber);font-weight:800;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
+.presente-atalho b{display:block;font-family:var(--serif);font-size:1.12em;color:var(--green);margin:1px 0 3px}
+.presente-cab{background:linear-gradient(135deg,#7A4A12,var(--amber));color:#FFF8EA;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+body.noite .presente-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
+.presente-cab .emo{position:absolute;right:10px;top:-6px;font-size:84px;opacity:.18}
+.presente-cab .rot{font-size:.72em;letter-spacing:.16em;font-weight:800;color:#FFE7A8;text-transform:uppercase}
+.presente-cab h2{font-size:1.45em;margin:4px 0 8px;color:#FFF8EA}
+.presente-cab p{margin:0;font-size:.92em;opacity:.95}
+.mini-tit{font-size:1.15em;color:var(--green);margin-bottom:10px}
+.btn-verde{background:var(--green);color:#fff}
+body.noite .btn-verde{color:#10210F}
+.btn-claro{background:var(--green-s);color:var(--green)}
+/* presente 1 */
+.conds{display:grid;gap:10px}
+.cond{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cond.meu{border:2px solid var(--amber)}
+.cond>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:700}
+.cond>summary::-webkit-details-marker{display:none}
+.cond[open]>summary{background:var(--green-s);border-bottom:1px solid var(--line)}
+.cond-tit{flex:1;line-height:1.3}
+.cond-n{flex:none;font-size:.72em;font-weight:800;background:var(--amber-s);color:var(--amber);border-radius:999px;padding:2px 10px}
+.cond[open] .chevron{transform:rotate(180deg)}
+.cond-corpo{padding:14px 16px 18px;display:grid;gap:12px;font-size:.95em}
+.cond-quem{margin:0;color:var(--muted);font-style:italic}
+.cond-links{display:flex;flex-wrap:wrap;gap:6px}
+.cond-links a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.84em;text-decoration:none;color:var(--ink);font-weight:600}
+.cond-links a:hover{border-color:var(--green)}
+.fm-papel{background:#fff;color:#2b2418;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.92em}
+.fm-cab{margin:0 0 10px;font-family:var(--serif);font-size:1.08em}
+.fm-perfil{margin:0 0 6px}
+.fm-vazio{color:#8a7a62;font-style:italic}
+.fm-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92em}
+.fm-tab th{text-align:left;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;color:#7A6A57;border-bottom:2px solid #E8DCC6;padding:6px 4px}
+.fm-tab td{border-bottom:1px solid #E8DCC6;padding:8px 4px;vertical-align:top}
+.fm-tab td small{display:block;color:#7A6A57;font-size:.85em;line-height:1.35;margin-top:2px}
+.fm-tab .ok-col{white-space:nowrap}
+.fm-linhas{height:84px;background:repeating-linear-gradient(transparent 0 27px,#E8DCC6 27px 28px)}
+/* presente 2 */
+.feira-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.feira-grupo+.feira-grupo{margin-top:18px}
+.feira{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.feira label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--bg);cursor:pointer}
+.feira input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.feira .fe{flex:none;font-size:1.3em}
+.feira .ft{flex:1;line-height:1.3}
+.feira .ft small{display:block;color:var(--muted);font-size:.8em}
+.feira .fn{flex:none;font-size:.7em;font-weight:800;color:var(--green);background:var(--green-s);border-radius:999px;padding:2px 9px}
+.feira input:checked~.ft{text-decoration:line-through;opacity:.5}
+/* presente 3 */
+.gel-cartao{background:#FFFDF6;color:#2b2418;border:2px solid #2F5D3A;border-radius:16px;padding:16px;margin-top:12px}
+.gel-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #2F5D3A;padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap}
+.gel-cab b{font-family:var(--serif);font-size:1.25em;color:#2F5D3A}
+.gel-cab span{font-size:.8em;color:#7A6A57;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.gel-grade{display:grid;gap:14px}
+.gel-bloco h3{font-size:1em;color:#B4572A;margin-bottom:6px}
+.gel-item{border:1px solid #E8DCC6;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.86em;line-height:1.4;background:#fff}
+.gel-item p{margin:2px 0}
+.gel-nome{display:flex;gap:8px;align-items:center;font-family:var(--serif);font-weight:700;font-size:1.08em;margin-bottom:4px}
+.gel-nome a{color:#2F5D3A;text-decoration:none}
+.gel-at{color:#A8392B}
+.gel-rodape{margin:10px 0 0;font-size:.75em;color:#7A6A57;text-align:center}
+@media (min-width:640px){
+  .gel-grade{grid-template-columns:1fr 1fr}
+}
+
+/* impressão / PDF */
+@media print{
+  body.imprime-so #app>*:not(.alvo-print){display:none!important}
+  body.imprime-so .presente{page-break-before:auto;margin-top:0}
+  .presente{page-break-before:always}
+  .presente-cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cond{page-break-inside:avoid}
+  .cond-corpo{display:grid!important}
+  .gel-cartao{border-width:1.5px;padding:8px;font-size:9pt}
+  .gel-grade{grid-template-columns:1fr 1fr!important;gap:6px}
+  .gel-item{padding:5px 7px;margin-bottom:4px;page-break-inside:avoid}
+  #presente-geladeira .presente-cab{display:none}
+  body.imprime-so #presente-remedio>*:not(#folhaMedico){display:none!important}
+  .fm-papel{border:0;padding:0}
+  @page{margin:12mm}
+  :root{--fs:12pt}
+  body,body.noite{background:#fff;color:#222;--bg:#fff;--card:#fff;--ink:#222}
+  .topbar,.ferramentas,.topo-btn,.capa .btn,.fav,.chevron,.perfil-chips,#perfilCard,.no-print{display:none!important}
+  .capa{padding:40px 10px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .parte{page-break-before:always}
+  .rec{page-break-inside:avoid;box-shadow:none}
+  .rec[hidden]{display:none!important}
+  .wrap{max-width:none;padding:0 6mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="wrap">
+    <div class="brand">📖 O Manual dos Antigos</div>
+    <button class="tb-btn" id="fMenos" aria-label="Diminuir letra">A−</button>
+    <button class="tb-btn" id="fMais" aria-label="Aumentar letra">A+</button>
+    <button class="tb-btn" id="btnTema" aria-label="Modo noturno">🌙</button>
+    <button class="tb-btn" id="btnBusca" aria-label="Buscar receita">🔍</button>
+    <button class="tb-btn" id="btnPdf" aria-label="Salvar em PDF">PDF</button>
+  </div>
+  <div class="progresso"><i id="barra"></i></div>
+</header>
+<main id="app"></main>
+<button class="topo-btn" id="topoBtn" aria-label="Voltar ao topo">↑</button>
+<script>
+const P=[],R=[];
+/* ===== PARTE 1 ===== */
+P.push({n:1,e:"🌿",t:"A farmácia do quintal — como preparar direito",
+intro:"Não adianta ter a erva boa e preparar errado: a graça vai embora no vapor. Aqui estão as quatro maneiras de preparar que os antigos usavam — escaldar, cozinhar, compressa e xarope. Aprenda esta parte primeiro e o resto do manual fica muito mais fácil. Tudo aqui é costume de casa, para usar junto com o que o médico mandou, nunca no lugar."});
+
+R.push({p:1,id:"cha-escaldado",nome:"Chá escaldado",sub:"para folhas e flores",tipo:"Chá",mom:["tarde","noite"],ico:"🍵",
+uso:"Os antigos usavam para acalmar o corpo agitado e ajudar quando o sono demorava (camomila, cidreira, alfazema), para assentar depois de uma refeição pesada (hortelã, erva-doce) e para aliviar resfriado leve (folha de laranjeira, malva). A regra é simples: folha e flor são delicadas; se ferverem, o cheirinho — onde mora a força — escapa no vapor. Por isso se escalda: a água quente vai por cima e a xícara fica tampada.",
+ing:["1 colher de sopa da erva fresca picada (ou 1 colher de chá da seca) para cada xícara","1 xícara de água limpa, filtrada","Um pires ou tampinha para abafar"],
+passos:["Coloque a erva na xícara ou no bule.","Leve a água ao fogo e, assim que levantar fervura, DESLIGUE.","Despeje a água sobre a erva, devagarinho.","Tampe com o pires e deixe abafado de 5 a 10 minutos — é o segredo do chá.","Coe e tome morno, sem queimar a boca. De preferência sem açúcar."],
+dose:"1 xícara depois do almoço ou à noite. De 1 a 2 xícaras por dia, com dias de folga — não substitui a água.",
+dica:"Abafar é tudo: chá de folha destampado perde metade da graça, porque o vapor que sobe é a força indo embora.",
+cuidado:"Gestantes devem evitar hortelã e camomila em quantidade (e alfazema, nem pensar); na dúvida, não tomar chá por conta própria. Quem tem alergia a plantas da família da margarida pode reagir à camomila. Crianças pequenas só com orientação. Camomila e cidreira somam efeito com calmantes e remédios para dormir (sono e tontura demais): avise o médico e deixe 1 a 2 horas entre o chá e o comprimido.",
+medico:"Se a agitação ou a insônia não melhorarem em poucos dias, ou vierem febre, dor forte ou falta de ar, pare o chá e procure o médico.",
+alertas:["gravida","sedativo","crianca","alergia"]});
+
+R.push({p:1,id:"cha-cozido",nome:"Chá cozido",sub:"para raiz, casca e semente dura",tipo:"Chá",mom:["tarde"],ico:"🥣",
+uso:"Aqui é o contrário do escaldado: para a parte dura da planta — raiz, casca, caule, semente grossa, gengibre e canela em pau — a força está presa lá dentro e só sai com fervura branda. Os antigos tinham um ditado: ‘raiz e casca a gente cozinha, folha a gente escalda’. Usavam para esquentar o corpo, confortar a garganta e o resfriado (gengibre, canela, casca de laranja) e, em alguns costumes, cavalinha e quebra-pedra.",
+ing:["1 colher de sopa da raiz, casca ou semente em pedaços por xícara (ou 2 a 3 rodelas de gengibre, ou 1 pau de canela)","1 a 2 xícaras de água filtrada","Uma panelinha com tampa"],
+passos:["Coloque a parte dura da planta na panela JUNTO com a água fria.","Leve ao fogo e deixe ferver bem brando, com tampa, de 5 a 10 minutos.","Desligue e deixe descansar tampado por mais 5 minutos.","Coe bem e tome morno."],
+dose:"1 xícara depois do almoço, morna. Gengibre e canela: no máximo 1 xícara por dia, e não todo dia — alguns dias seguidos, sem virar hábito eterno.",
+dica:"Gengibre e canela esquentam de verdade; um pouquinho já resolve. Exagerar só faz o estômago reclamar depois.",
+cuidado:"Grávidas evitam canela em pau em quantidade e gengibre em dose alta. Quem tem gastrite ou úlcera usa bem pouco gengibre. Os chás de raiz que dão vontade de urinar (cavalinha, quebra-pedra) não são para beber como água o dia todo. Gengibre em quantidade pode ‘afinar o sangue’: quem usa varfarina ou outro anticoagulante precisa falar com o médico antes. A canela mexe no açúcar do sangue: quem tem diabetes e toma remédio pode ter queda demais da glicose — quem ajusta a dose é sempre o médico. Os chás ‘de xixi’ somam com remédio de pressão e diurético e podem baixar demais a pressão.",
+medico:"Dor forte ao urinar, sangue na urina, dor de barriga forte, febre ou inchaço que não passa: isso é caso de médico, não de chá de raiz.",
+alertas:["gravida","gastrite","anticoag","diabetes","pressao"]});
+
+R.push({p:1,id:"compressas",nome:"Compressa quente e compressa fria",sub:"no pano, por fora",tipo:"Uso por fora",mom:["qualquer"],ico:"🧣",
+uso:"Alívio POR FORA, com pano — nada disso se bebe. A regra que ficou: o QUENTE relaxa, o FRIO desincha. A compressa quente era usada para dor de músculo, nuca travada, dor nas costas, cólica e para amolecer o catarro do peito. A fria, para inchaço, batida recente, torção nas primeiras horas, dor de cabeça na testa e para baixar o calor da febre com pano frio na testa.",
+ing:["1 pano limpo (fralda de pano ou guardanapo de tecido)","Para a quente: água morna a quente (pode ser um chá morno de camomila) — morna, nunca fervendo","Para a fria: água fria da torneira ou bolsa de gelo SEMPRE enrolada no pano (gelo nunca direto na pele)"],
+passos:["Quente: molhe o pano em água morna, torça bem, encoste nas costas da mão para testar e aplique no lugar da dor por 10 a 15 minutos. Quando esfriar, esquente de novo.","Fria: molhe o pano em água fria, ou enrole o gelo no pano, e deixe no lugar por uns 10 minutos. Retire, espere a pele voltar ao normal e repita se precisar.","Regra de ouro: batida, pancada ou torção NOVA (primeiro dia) = FRIA para desinchar. Dor antiga, músculo travado, tensão de sempre = QUENTE para soltar."],
+dose:"10 a 15 minutos por vez, poucas vezes ao dia. Não deixe horas no mesmo lugar. Gelo sempre no pano: 10 minutos e descansa.",
+dica:"O erro mais comum é trocar o quente pelo frio. Pancada nova NÃO se esquenta — esquentar incha mais. Nas primeiras 24 a 48 horas de uma torção ou batida, é frio; depois que passou o pior, o quente ajuda a soltar.",
+cuidado:"Não aplique compressa, quente ou fria, sobre ferida aberta, corte ou pele machucada. Arnica no pano é só POR FORA e só em pele fechada — arnica não se bebe. Quem tem varizes ruins ou trombose evita calor forte na perna. Idosos e diabéticos sentem menos a temperatura da pele: cuidado dobrado para não queimar com o pano quente nem congelar com o gelo. Teste sempre no dorso da mão e, se houver perda de sensibilidade nos pés ou pernas, peça para alguém conferir a temperatura.",
+medico:"Se a região ficar muito vermelha, muito inchada, com pus, com dor demais, dormente ou roxa, ou se vier febre junto, pare e procure o médico.",
+alertas:["diabetes"]});
+
+R.push({p:1,id:"xarope-mel",nome:"Xarope de mel",sub:"para garganta arranhada e tossezinha",tipo:"Xarope",mom:["noite"],ico:"🍯",
+uso:"Toda casa antiga tinha o seu xarope. A base é o mel, que já engrossa e acalma a garganta seca, com um ‘ativo’ do quintal misturado: gengibre, limão, própolis, agrião ou um pouquinho de hortelã. Era conforto para garganta arranhada e tossezinha de resfriado — não é remédio de bronquite nem de pneumonia.",
+ing:["3 a 4 colheres de sopa de mel puro","1 ativo à escolha: rodelinhas de gengibre OU suco de meio limão OU folhas de agrião amassadas OU uma pontinha de hortelã","1 potinho de vidro limpo com tampa","1 colher pequena"],
+passos:["Ponha o mel numa vasilha limpa.","Junte o ativo escolhido: gengibre ralado ou picado fininho; limão espremido; agrião ou hortelã bem amassados para soltar o sumo.","Misture devagar até virar uma calda grossa e bem misturada.","Deixe descansar algumas horas, tampado, para o mel puxar a força do ativo.","Guarde no vidro tampado, em lugar fresco, e tome às colheradinhas."],
+dose:"1 colher de chá ou de sobremesa, 2 a 3 vezes ao dia enquanto a garganta incomoda, deixando escorrer devagar. Não é para tomar o vidro todo — só por poucos dias.",
+dica:"Deixe a colherada descer devagar, sem empurrar com água em seguida: é o escorrer lento do mel que forra a garganta e dá o alívio.",
+cuidado:"Mel NÃO se dá a bebê com menos de 1 ano, de jeito nenhum. Quem tem diabetes: mel é açúcar — pergunte ao médico quanto pode. Se usar gengibre e tomar anticoagulante (varfarina), converse com o médico antes.",
+medico:"Se a tosse não passar em poucos dias, ou vier febre, catarro amarelo carregado, falta de ar ou dor no peito ao respirar, largue o xarope e procure o médico.",
+alertas:["bebe","diabetes","anticoag"]});
+
+/* ===== PARTE 2 ===== */
+P.push({n:2,e:"🌅",t:"Começar bem o dia — para acordar o corpo com disposição",
+intro:"Depois de uma noite inteira de sono, o corpo acorda meio seco e devagar. Os antigos davam um empurrãozinho antes do café: nada de mágica nem de remédio, só costume de quem trabalhava cedo e conhecia o próprio corpo. São receitas simples, feitas com o que você já tem em casa."});
+
+R.push({p:2,id:"agua-limao",nome:"Água morna com limão em jejum",sub:"o copo de despertar",tipo:"Suco e água",mom:["manha"],ico:"🍋",
+uso:"Muita gente antiga tomava assim que abria os olhos — o ‘copo de despertar’. Depois de uma noite sem beber nada, o corpo acorda seco: a água morna repõe o líquido e cai macia no estômago, e o limão dá um azedinho que desperta e um tiquinho de vitamina C. Ajuda a sentir-se hidratado e disposto. Com honestidade: isso NÃO é detox, não emagrece e não ‘limpa toxinas’. Isso é conversa de propaganda.",
+ing:["1 copo de água morna (de encostar o dedo e aguentar, nunca fervendo)","O suco de meio limão (galego, taiti ou siciliano — o que tiver em casa)"],
+passos:["Aqueça a água só até ficar morninha. Se ferver, queima a boca e perde a graça.","Esprema meio limão dentro do copo e tire as sementes.","Mexa e beba em goles calmos, sem pressa, antes do café da manhã.","Depois, bocheche com água pura para proteger o dente do ácido."],
+dose:"1 copo pela manhã, em jejum. Só meio limão — não o limão inteiro todo dia. Se sentir azia ou ardência, mais água e menos limão, ou pule o dia.",
+dica:"Beba com canudo ou bocheche logo depois: o ácido do limão, todo dia, vai gastando o esmalte — cuidado dobrado com dente sensível, ponte ou dentadura.",
+cuidado:"Quem tem azia, refluxo, gastrite ou úlcera deve pular ou diluir bem, porque o azedinho em jejum piora a queimação. Afta ou ferida na boca vai arder. Limão na PELE junto com sol mancha: isto é para BEBER, nunca para passar na pele antes de pegar sol.",
+medico:"Se a queimação no estômago não passar, ou se houver dor que insiste, pare de tomar e procure o médico.",
+alertas:["gastrite"]});
+
+R.push({p:2,id:"suco-pepino",nome:"Suco verde de pepino com limão",sub:"feito na hora",tipo:"Suco e água",mom:["manha"],ico:"🥒",
+uso:"Costume de quem quer começar o dia com algo leve. É pepino, meio limão, hortelã e água, batido na hora. O pepino é quase só água com um pouco de fibra: hidrata e cai leve; o limão desperta; a hortelã refresca a boca. O que NÃO é: detox, emagrecedor, desinchador milagroso ou ‘limpador de sangue’. É água com verde e sabor — simples e honesto.",
+ing:["Meio pepino com casca, bem lavado","Suco de meio limão","1 punhado de folhas de hortelã OU 1 folha de couve","1 copo de água, gelada ou natural","Gelo, se quiser (opcional)"],
+passos:["Lave muito bem o pepino e as folhas — verde cru tem de estar limpinho.","Bata no liquidificador o pepino com casca, o limão, a hortelã (ou couve) e a água.","Coe se quiser mais fino, ou tome com a fibra, que faz bem ao intestino.","Beba na hora: suco guardado perde frescor e vitamina."],
+dose:"1 copo pela manhã, sempre fresquinho, feito na hora. Não guarde para o dia seguinte. Um copo já cumpre o costume.",
+dica:"Se você toma varfarina (Marevan), use hortelã no lugar da couve: a couve é rica em vitamina K, que mexe com esse remédio.",
+cuidado:"Receita das mais tranquilas. Refluxo ou gastrite: pouco limão. Intestino sensível a folha crua: comece com pouca folha. Quem toma anticoagulante (varfarina, Marevan) precisa manter CONSTANTE a quantidade de folha verde e conversar com o médico, porque a vitamina K atrapalha o remédio — por isso a saída fácil é trocar couve por hortelã. O pepino faz urinar um pouco mais: quem toma remédio de pressão ou diurético não exagera na quantidade.",
+medico:"Dor de barriga que insiste, diarreia com a folha crua ou mal-estar: suspenda e, se não melhorar rápido, procure o médico.",
+alertas:["anticoag","pressao","gastrite"]});
+
+R.push({p:2,id:"cha-gengibre-manha",nome:"Chá de gengibre da manhã",sub:"ânimo e estômago assentado",tipo:"Chá",mom:["manha"],ico:"🌱",
+uso:"Os antigos usavam o gengibre para ‘esquentar o corpo’, dar ânimo, acalmar enjoo e ajudar quando a comida cai mal. Aqui a tradição bate com o que se observou: ele ajuda mesmo no enjoo e na digestão pesada. Mas, sendo honesto: ajuda na sensação de disposição, e NÃO cura gripe, não trata pressão e não substitui remédio nenhum.",
+ing:["2 a 3 rodelas finas de gengibre fresco (ou 1 colher de chá ralado)","1 xícara de água","Mel ou limão, se quiser (mel só para quem pode)"],
+passos:["Ferva a água e desligue o fogo.","Ponha o gengibre na água quente e abafe, tampado, por 5 a 10 minutos.","Coe e beba morno, de manhã. Se quiser, um fiozinho de mel ou gotas de limão."],
+dose:"1 xícara pela manhã. No máximo 2 a 3 xícaras no dia, e sem uso pesado todo santo dia.",
+dica:"Gengibre fresco ralado solta mais sabor que a rodela. Se der azia, use menos raiz. Mel não é para bebê, e quem cuida do açúcar deve contar o mel como açúcar.",
+cuidado:"É o chá que mais pede atenção. Pedra na vesícula: fuja, o gengibre pode piorar. Gastrite, úlcera ou pressão alta descontrolada: segure. Grávidas só se o médico deixar. Crianças pequenas, não. Anticoagulantes (varfarina, Marevan, AAS): em quantidade, o gengibre também afina o sangue e pode somar com o remédio — fale com o médico antes. Diabetes: o gengibre pode baixar o açúcar e, junto com o remédio, baixar demais; quem ajusta a dose é o médico. Antes de virar hábito, mostre ao seu médico.",
+medico:"Dor de estômago que insiste, qualquer sinal de sangramento (gengiva, sangue no nariz, mancha roxa que aparece do nada), febre ou dor forte: procure o médico na hora.",
+alertas:["vesicula","gastrite","gravida","crianca","anticoag","diabetes","pressao"]});
+
+R.push({p:2,id:"cha-alecrim",nome:"Chá de alecrim",sub:"para clarear a cabeça",tipo:"Chá",mom:["manha"],ico:"🌿",
+uso:"Erva de cheiro forte, que enchia a casa toda. Os antigos usavam para dar ânimo, ‘clarear a cabeça’ de manhã e ajudar a digestão depois da comida. O aroma desperta só de sentir. Mas é só isso: NÃO trata tristeza, não cura problema de memória e não é remédio para nervo.",
+ing:["1 colher de chá de folhas secas de alecrim (ou 1 raminho fresco pequeno)","1 xícara de água"],
+passos:["Aqueça a água até quase ferver e desligue.","Jogue sobre o alecrim e abafe, tampado, por uns 5 minutos — abafar é o que segura o aroma.","Coe e beba morno, de manhã."],
+dose:"1 xícara pela manhã; no máximo 1 a 2 xícaras por dia e sem uso direto, todo dia, sem parar. É a FOLHA em chá abafado — NUNCA beba óleo essencial de alecrim: é concentradíssimo, só para cheirar por fora.",
+dica:"Use sempre a folha, nunca o óleo por dentro. Sem folha seca, um raminho fresco do quintal serve: é só lavar bem antes.",
+cuidado:"Grávidas deixem esse de lado — só com o médico deixando. Crianças pequenas, não. Pressão alta: vá devagar e converse com o médico, porque erva de cheiro forte em excesso pode mexer. Quem toma remédio de ‘afinar o sangue’ (varfarina, Marevan) não deve fazer disso hábito diário sem avisar o médico. Nada aqui entra no lugar do remédio que o seu médico manda.",
+medico:"Dor de cabeça forte, febre, tontura ou sintomas que não passam em poucos dias: procure o médico.",
+alertas:["gravida","crianca","pressao","anticoag"]});
+
+R.push({p:2,id:"cafe-canela",nome:"Café com uma pitada de canela",sub:"o costume mais brasileiro",tipo:"Alimento e bebida",mom:["manha"],ico:"☕",
+uso:"Ninguém tira o cafezinho da manhã — e os antigos davam um charme com uma pitadinha de canela por cima. Nos dias de frio, o cheiro tomava a cozinha toda e dava gosto de levantar. Honestamente: quem desperta é o próprio café; a canela é o toque de sabor e aroma. NÃO é remédio para açúcar, não emagrece e não faz milagre — é o gosto bom de um café bem feito.",
+ing:["1 xícara do seu café coado do dia","1 pitada pequena de canela em pó (ou um pauzinho de canela para ferver junto)"],
+passos:["Passe o café do jeito de sempre, no coador de pano ou de papel.","Polvilhe uma pitada de canela em pó por cima, ou ferva um pauzinho na água antes de coar, para soltar o cheiro.","Mexa e beba morno, com calma."],
+dose:"1 a 2 xícaras pela manhã, do jeito que você já toma o seu café. A canela é só uma pitada. Vá com juízo no café se dorme mal ou se o médico já pediu para maneirar.",
+dica:"O pauzinho de canela fervido na água dá um cheiro mais macio que o pó e não deixa terrinha no fundo da xícara. Fica um capricho para receber visita.",
+cuidado:"Quem tem pressão alta, insônia, coração acelerado ou ansiedade: cuidado com a quantidade de café (a pitada de canela é tranquila; o ‘cafezão’ forte é que pede atenção). Diabéticos que tomam remédio: a canela pode mexer um tiquinho no açúcar — em pitada não é nada, mas não vire colherada diária sem falar com o médico. Quem toma anticoagulante também modera a canela em grande quantidade. Grávidas: café com parcimônia, converse com o médico.",
+medico:"Se o coração disparar, tiver tontura ou mal-estar, corte o café e, se não passar, procure o médico.",
+alertas:["pressao","diabetes","anticoag","gravida"]});
+/* ===== PARTE 3 ===== */
+P.push({n:3,e:"🍽️",t:"Digestão leve — quando a comida empaca",
+intro:"Feijoada de domingo, churrasco na casa do compadre... a barriga estufa, a boca fica amarga e parece que a comida não desce. Ninguém corria para a farmácia: colhia-se uma folha, jogava-se água quente por cima e esperava-se assentar. Aqui estão as que mais se usavam — o boldo para o almoço pesado, a hortelã para o gás, a erva-doce para desinchar e a espinheira-santa para a queimação."});
+
+R.push({p:3,id:"boldo",nome:"Chá de boldo",sub:"o santo remédio da vó",tipo:"Chá",mom:["tarde"],ico:"🍃",
+uso:"Dos mais antigos que existem: todo quintal tinha um pé de boldo para o dia da feijoada que caiu mal, do churrasco pesado, do estômago estufado que não quer trabalhar. Na tradição do povo, o boldo ‘acorda o fígado’ e ajuda a digerir gordura, dando uma mexida na bile. É dos chás de digestão mais conhecidos de norte a sul do Brasil — mas é planta forte, não é água com açúcar.",
+ing:["1 folha de boldo-da-terra (a grossa e aveludada) ou 1 colher de chá de folha seca de boldo-do-reino, da feira","1 xícara de água quente"],
+passos:["Ferva a água e desligue o fogo — não deixe a água fervendo sobre a folha.","Rasgue a folha (ou ponha a colher da seca) dentro da xícara.","Despeje a água quente, tampe e deixe abafado de 5 a 10 minutos.","Coe e tome morno, sem açúcar de preferência, depois da refeição pesada. É amargo mesmo — é justamente do amargo que vem o efeito de assentar."],
+dose:"1 xícara depois da refeição pesada, só na hora do aperto. Não é chá de todo dia: o costume sempre foi ‘só quando a comida cai mal’, poucos dias seguidos no máximo. Boldo demais, por muito tempo, cansa o fígado — o contrário do que se quer.",
+dica:"Começo de dor de estômago depois do almoço? Meia folha já dá conta. E se você precisa de boldo todo santo dia para conseguir comer, já não é caso de chazinho: é conversa com o médico.",
+cuidado:"Gestantes e quem amamenta NÃO tomam (há indício de que faz mal ao bebê, ainda mais nos primeiros meses). Quem tem pedra na vesícula ou entupimento das vias da bile deixa quieto: o boldo mexe com a bile e pode piorar a cólica. Quem já tem problema de fígado, ou criança pequena, também não. E atenção, que é sério para quem tem idade: quem toma varfarina, Marevan ou parecidos NÃO pode tomar boldo por conta própria — já houve caso de o boldo aumentar demais o efeito do remédio e bagunçar o exame. Só com o médico sabendo.",
+medico:"Dor forte, febre, pele ou olhos amarelados, vômito sem parar, ou mal-estar que não passa em poucos dias: pare o chá e procure o médico.",
+alertas:["gravida","vesicula","figado","crianca","anticoag"]});
+
+R.push({p:3,id:"hortela",nome:"Chá de hortelã",sub:"o cheiro-verde da digestão",tipo:"Chá",mom:["tarde"],ico:"🌿",
+uso:"A hortelã do quintal era o chá para quando a barriga estufava de gás, para aquele peso de comida parada e para o enjoo leve depois de comer. O povo diz que ela ‘solta o gás’ — e é isso mesmo: ajuda o vento a sair e afrouxa a musculatura do intestino, aliviando a barriga apertada. É das mais mansas e gostosas do manual, ótima para fechar o almoço.",
+ing:["1 punhado de folhas frescas de hortelã (uns 6 a 8 folhinhas) ou 1 colher de sopa da seca","1 xícara de água quente"],
+passos:["Ferva a água e desligue o fogo.","Amasse as folhinhas de leve, com a mão, só para soltar o cheiro, e ponha na xícara.","Cubra com a água quente e TAMPE por uns 5 minutos, para o óleo cheiroso não ir embora no vapor.","Coe e tome morno, depois da refeição."],
+dose:"1 a 2 xícaras por dia, depois das refeições. Pode ser do dia a dia, com tranquilidade — é das mais mansas que existem.",
+dica:"Barriga estufada de gás? Hortelã é a primeira que se pega. Um raminho dentro da água que você bebe no dia já ajuda a fechar o almoço leve.",
+cuidado:"Quem sofre de azia e refluxo (a queimação que sobe do estômago para a garganta) vai com calma: a hortelã afrouxa a ‘portinha’ do estômago e, às vezes, em vez de melhorar, PIORA a queimação. Para esses, a espinheira-santa cai bem melhor. Pedra na vesícula: devagar. Nunca pingue óleo de hortelã puro na garganta de bebê ou criança pequena. Com remédio ela é das mais tranquilas — mas se você toma remédio de azia (omeprazol e parecidos) e sente que a hortelã atiça a queimação, troque pela espinheira-santa e avise o médico.",
+medico:"Queimação ou dor constante, que aperta à noite, vem com emagrecimento ou fezes escuras: isso já passou do ponto de chazinho — procure o médico.",
+alertas:["gastrite","vesicula","crianca"]});
+
+R.push({p:3,id:"erva-doce",nome:"Chá de erva-doce (funcho)",sub:"a rainha do gás e da barriga inchada",tipo:"Chá",mom:["tarde"],ico:"🌾",
+uso:"A erva-doce, o funcho, aquela sementinha que a avó dava até para cólica de neném. Ao fim do almoço era o chá que a mãe fazia para desinchar e dar leveza. Ajuda o gás a sair sem forçar nada. E o melhor: já vem docinha de natureza, quase ninguém precisa de açúcar — uma mão na roda para quem cuida do diabetes e não pode adoçar.",
+ing:["1 colher de chá de sementes de erva-doce (funcho)","1 xícara de água quente"],
+passos:["Amasse de leve as sementinhas com as costas da colher, só para soltar o sabor.","Ponha na xícara e cubra com a água fervente.","Tampe e deixe abafado uns 10 minutos.","Coe e tome morno, depois de comer."],
+dose:"1 xícara depois das refeições, até 2 ou 3 vezes ao dia. É mansa o bastante para o dia a dia.",
+dica:"Ela já vem docinha, não precisa de açúcar nenhum — ótimo para quem controla o diabetes. E cai muito bem junto com a hortelã: as duas na mesma xícara.",
+cuidado:"Gestantes evitam a erva-doce em quantidade grande e concentrada (em dose alta ela tem efeito parecido com hormônio feminino). Uma xicarazinha ao fim do almoço é tranquila, o exagero não. Quem já teve câncer sensível a hormônio (de mama, por exemplo) conversa com o médico antes de virar hábito. Com os remédios do dia a dia ela é sossegada — mas quem usa muito remédio fica na xícara comum, sem ‘água de erva-doce’ concentrada o dia inteiro.",
+medico:"Barriga inchada com dor forte, prisão de ventre que não solta há dias, ou barriga dura e dolorida: não insista no chá, procure o médico.",
+alertas:["gravida"]});
+
+R.push({p:3,id:"espinheira",nome:"Chá de espinheira-santa",sub:"a folha para a queimação",tipo:"Chá",mom:["tarde"],ico:"🍃",
+uso:"A folha que os antigos guardavam para o estômago ardido, a azia que sobe depois de comer e a gastura de estômago vazio. Diferente da hortelã, essa cai BEM para quem tem azia: é a escolha certa quando o estômago está ardendo. O povo diz que ela ‘forra o estômago’ e é das mais respeitadas de casa para esse ardume, passada de geração em geração. Ela anda junto do remédio, não no lugar dele.",
+ing:["1 colher de sopa de folhas secas de espinheira-santa de verdade (Maytenus ilicifolia), comprada em lugar de confiança","1 xícara de água quente"],
+passos:["Ferva a água e desligue o fogo.","Ponha a colher de folhas na xícara e cubra com a água quente.","Tampe e deixe abafado uns 10 minutos.","Coe. Na tradição, toma-se morno, meia hora ANTES das refeições, para forrar o estômago antes de a comida chegar."],
+dose:"1 xícara antes das refeições, até 2 ou 3 vezes ao dia, por alguns dias, enquanto o estômago está ardido. Não precisa virar chá eterno.",
+dica:"Compre de fonte de confiança: existe ‘espinheira-santa falsa’ na feira. E se você já toma remédio de estômago receitado, o chá anda JUNTO com ele, nunca no lugar.",
+cuidado:"Gestantes evitam, e principalmente quem está amamentando — a espinheira-santa pode secar e diminuir o leite. Crianças pequenas também não. Como ela mexe com o remédio de estômago, quem já faz esse tratamento avisa o médico, para tomarem juntos sem trocar um pelo outro.",
+medico:"Dor de estômago forte, febre, vômito que não para, emagrecimento ou fezes escuras: pare o chá e procure o médico — isso já não é caso de folha de quintal.",
+alertas:["gravida","crianca"]});
+
+/* ===== PARTE 4 ===== */
+P.push({n:4,e:"🌙",t:"Acalmar os nervos e dormir bem — a raizinha que resolve",
+intro:"Quando a cabeça não parava de rodar e o sono não vinha, não se corria para nada: ia-se ao fogão, punha-se a água para esquentar e fazia-se um chazinho. Era assim que os antigos desaceleravam no fim do dia. Estão aqui os que mais se usavam, do mais manso ao mais forte: camomila, erva-cidreira, capim-santo, folha de maracujá, o leite morno da avó e, por último, o mulungu, que se usa com respeito. Não é remédio: é costume, para usar junto com o que o médico manda."});
+
+R.push({p:4,id:"camomila",nome:"Chá de camomila",sub:"a flor calmante de toda casa",tipo:"Chá",mom:["noite"],ico:"🌼",
+uso:"Essa florzinha amarela é das mais antigas que se conhece: a avó tomava no fim da tarde, sentada na cadeira do quintal, para ir baixando a fervura do dia. Cai bem quando a gente está agitado, sem sossego, e ainda assenta o estômago cheio. A flor tem substâncias suaves que a tradição sempre ligou ao relaxamento. Não cura nada — ajuda a relaxar e a pegar no sono.",
+ing:["1 colher de sopa de flores secas de camomila (ou 1 sachê, se for mais fácil)","1 xícara de água"],
+passos:["Ferva a água e desligue o fogo.","Jogue as florzinhas na água quente, com o fogo já desligado.","Tampe e deixe abafado de 5 a 10 minutos.","Coe e tome morno, aquele morno que dá para tomar sem queimar a boca, de preferência à noite."],
+dose:"1 xícara à noite, depois do jantar. Em fase de mais agitação, pode tomar de manhã e à noite — mas sem fazer disso obrigação de todo santo dia.",
+dica:"Sempre tampe enquanto descansa: é o vapor preso ali dentro que segura o óleo que acalma. E adoce pouco, ou nem adoce.",
+cuidado:"Quem é alérgico a camomila ou a plantas da mesma família (arnica, artemísia, tanaceto) pode ter reação — melhor evitar. Gestantes não devem tomar em quantidade grande. Atenção para o idoso que toma remédio: quem usa anticoagulante, o ‘afinador de sangue’ (varfarina), fale com o médico antes, porque a camomila pode somar esse efeito. Quem já toma calmante ou remédio para dormir avise o médico, porque ela aumenta a sonolência. Sempre junto com o que o médico manda, nunca no lugar.",
+medico:"Se a insônia ou o nervoso durarem semanas, ou se aparecer dor no peito, falta de ar ou febre, procure o médico.",
+alertas:["alergia","gravida","anticoag","sedativo"]});
+
+R.push({p:4,id:"erva-cidreira",nome:"Chá de erva-cidreira (melissa)",sub:"para o coração acelerado de nervoso",tipo:"Chá",mom:["noite"],ico:"🍋",
+uso:"A folhinha larga e cheirosa, a melissa de verdade. Quando o coração batia acelerado de nervoso, a gente já sabia: erva-cidreira em água quente. Era o chá para ‘acalmar o coração’ e ajudar no sono, e ainda ajuda na digestão depois da janta pesada. As folhas têm óleos cheirosos e substâncias que a tradição sempre ligou a um efeito calmante leve. Não cura — acalma e ajuda a relaxar.",
+ing:["1 colher de sopa de folhas frescas (ou 1 colher de chá da folha seca)","1 xícara de água quente"],
+passos:["Esquente a água até quase ferver e desligue.","Coloque as folhas na água quente.","Abafe, tampando direitinho, por uns 5 a 10 minutos.","Coe e tome morno, à noite."],
+dose:"1 xícara à noite. Não é para virar chá de todo dia por meses seguidos sem orientação — melhor guardar para as fases de mais agitação.",
+dica:"A folha fresca é bem mais cheirosa e rende um chá mais gostoso. E não deixe ferver muito, que o cheiro evapora e o efeito vai junto.",
+cuidado:"Quem tem problema de tireoide, principalmente a tireoide preguiçosa (hipotireoidismo), deve evitar: os estudos mostram que a melissa pode mexer na tireoide. Quem toma remédio de tireoide (levotiroxina, Puran) — a melissa pode atrapalhar o remédio; separe bem os horários e fale com o médico. Gestantes e quem amamenta: só com moderação e orientação. Ela também soma com calmante e remédio para dormir. Sempre junto com o do doutor, nunca no lugar.",
+medico:"Se o coração acelerado não passar, se der tontura forte ou um cansaço fora do normal, procure o médico.",
+alertas:["tireoide","gravida","sedativo"]});
+
+R.push({p:4,id:"capim-santo",nome:"Chá de capim-santo",sub:"capim-cidreira, capim-limão ou cidró",tipo:"Chá",mom:["noite"],ico:"🌾",
+uso:"O capim de folha comprida, que corta a mão de quem não toma cuidado. Era o chazinho de fim de tarde do interior: depois da janta, sentar e tomar para desacelerar o corpo e assentar a barriga cheia. Os antigos usavam para relaxar o corpo, desacelerar o pensamento e assentar a barriga depois da comida. É um calmante suave, dos mansos — acalma e ajuda a preparar para o sono, mas não cura.",
+ing:["3 a 4 folhas de capim-santo picadas (ou 1 colher de sopa)","1 xícara de água"],
+passos:["Pique as folhas em pedaços pequenos.","Ferva rapidinho na água, ou jogue a água quente por cima.","Abafe por uns 5 minutos.","Coe e tome morno."],
+dose:"1 xícara à noite, depois do jantar. Não precisa exagerar na quantidade de folha.",
+dica:"Corte a folha em pedacinhos antes de fazer: cortadinha, ela solta mais o aroma e o efeito.",
+cuidado:"Quem já tem pressão baixa deve ir com calma, porque o capim-santo pode abaixá-la um pouco. Atenção para o idoso: quem toma remédio de pressão ou diurético, o capim-santo pode somar e baixar a pressão demais — avise o médico e observe se der tontura. Ele também soma de leve com calmante. Junto com o do doutor, nunca no lugar.",
+medico:"Se der tontura ao levantar da cama, vista escura ou sensação de desmaio, pare e procure o médico.",
+alertas:["pressao","sedativo"]});
+
+R.push({p:4,id:"maracuja",nome:"Chá de folha de maracujá",sub:"para as noites teimosas",tipo:"Chá",mom:["noite"],ico:"🌿",
+uso:"Atenção: é a FOLHA do maracujazeiro, não a fruta nem o suco — muita gente confunde. Os antigos a guardavam para as noites teimosas, quando a ansiedade não deixava a gente fechar o olho. É um dos chás calmantes mais tradicionais do Brasil inteiro, para ansiedade e insônia, e dos mais fortes para dar sono. As folhas têm substâncias que a tradição sempre ligou ao relaxamento. Não cura — ajuda a acalmar e a pegar no sono.",
+ing:["1 colher de sopa de folhas de maracujá picadas","1 xícara de água quente"],
+passos:["Pique bem as folhas.","Despeje a água quente por cima, com o fogo já desligado.","Abafe por uns 10 minutos.","Coe e tome morno, pouco antes de deitar."],
+dose:"1 xícara à noite, um pouquinho antes de deitar. Não exagere na quantidade: a folha de maracujá dá bastante sono de verdade.",
+dica:"É a folha, usada por dentro, em chá. E como ela derruba mesmo, tome já pertinho da hora de dormir — e não vá dirigir depois.",
+cuidado:"Gestantes devem evitar (a tradição e os estudos dizem que pode aumentar a contração do útero); quem está amamentando e quem tem pressão baixa também. Muito importante para o idoso: a folha de maracujá soma FORTE com calmante, ansiolítico e remédio para dormir, e também com remédio de pressão — pode dar sonolência demais ou derrubar a pressão. Mostre ao seu médico se você já toma esses remédios. Junto com o do doutor, nunca no lugar.",
+medico:"Se der sonolência exagerada, confusão, moleza ou sensação de pressão caindo, pare e procure o médico.",
+alertas:["gravida","pressao","sedativo"]});
+
+R.push({p:4,id:"leite-mel",nome:"Leite morno com mel e noz-moscada",sub:"o costume de família da hora de dormir",tipo:"Alimento e bebida",mom:["noite"],ico:"🥛",
+uso:"É mais aconchego do que chá. Costume antigo de família: um copo de leite morno antes de deitar, uma colherzinha de mel e uma raspinha bem miudinha de noz-moscada por cima. Era o ritual da hora de dormir, mais do que remédio: o leite morno para relaxar e ‘embalar o sono’, o mel adoçando e a noz-moscada dando o toque. Não cura nada — aquece, aconchega e ajuda a desacelerar.",
+ing:["1 copo de leite","1 colher de chá de mel","1 raspinha bem pequena de noz-moscada (só uma pitada mesmo)"],
+passos:["Esquente o leite só até ficar morno — nem precisa ferver.","Misture o mel.","Rale de leve uma pitada mínima de noz-moscada por cima.","Tome morninho, antes de deitar."],
+dose:"1 copo à noite. E a noz-moscada é SÓ uma raspinha — nunca uma colher. Guarde bem isso.",
+dica:"O segredo é a raspinha minúscula de noz-moscada: nela, menos é mais. Se ficar sem, o leite com mel morno já cumpre o ritual sozinho.",
+cuidado:"Bebê menor de 1 ano NÃO pode mel de jeito nenhum, por causa do risco de botulismo — isso é sério. Quem é intolerante à lactose passa mal com o leite: use a versão sem lactose ou pule. Diabético ou quem cuida do açúcar: o mel é açúcar puro e conta na dose do dia — quem ajusta é o médico. E o alerta pesado: noz-moscada em quantidade grande é tóxica de verdade, dá mal-estar, coração acelerado, até confusão. Por isso é só uma pitada, nunca colher.",
+medico:"Se alguém exagerou na noz-moscada e sentiu mal-estar forte, coração disparado, boca seca ou confusão, procure ajuda médica.",
+alertas:["bebe","diabetes"]});
+
+R.push({p:4,id:"mulungu",nome:"Chá de mulungu",sub:"a casca calmante — usar com respeito",tipo:"Chá",mom:["noite"],ico:"🌳",
+uso:"Deixado por último de propósito: o mulungu é a casca de uma árvore e sempre foi o calmante mais forte do baú dos antigos, para o nervo pesado e a insônia mais teimosa, aquela que não passa com chá manso. Tem substâncias na casca que a tradição — e até os estudos de hoje — ligam a esse efeito de acalmar. Não cura: acalma e ajuda no sono. Por ser forte, entra por último e com juízo.",
+ing:["4 a 6 gramas de casca de mulungu (mais ou menos 1 colher de sopa rasa)","150 ml de água (uma xícara)"],
+passos:["Coloque a casca na água fria, numa panelinha.","Deixe ferver por uns 5 minutos (é a decocção: ferver junto).","Desligue e abafe por uns 10 minutos.","Coe bem e tome morno, à noite."],
+dose:"1 xícara à noite, só nas fases de nervo mais pesado. Não é para fazer disso hábito de todo dia — o mulungu é forte: use com parcimônia e por poucos dias.",
+dica:"Coe bem coadinho, que a casca solta pedacinho. E, como esse é o mais forte de todos, comece com pouco para sentir como o seu corpo responde.",
+cuidado:"Gestantes e quem está amamentando devem evitar. Quem tem pressão baixa, vá com muita calma: o mulungu pode baixar a pressão. Atenção redobrada para o idoso: por ser calmante forte, ele soma pesado com remédio para dormir, calmante, ansiolítico e remédio de pressão — pode dar sonolência demais ou derrubar a pressão. Mostre ao seu médico ou farmacêutico ANTES, sem falta. Junto com o do doutor, nunca no lugar.",
+medico:"Se der sonolência exagerada, tontura de desmaio, confusão ou a pressão caindo, pare na hora e procure o médico.",
+alertas:["gravida","pressao","sedativo"]});
+/* ===== PARTE 5 ===== */
+P.push({n:5,e:"🦴",t:"Dores do corpo — as juntas, o joelho, a coluna e a cabeça",
+intro:"Quando o corpo começava a doer, não se corria para a farmácia por qualquer coisa: pegava-se uma folha aqui, esquentava-se um pano ali. Estão aqui os costumes dos antigos para dor de junta, joelho ronceiro, coluna dura de manhã e aquela dor de cabeça de fim de dia. O manual acalma; quem trata a doença é o médico. Use sempre JUNTO com o que ele mandou, nunca no lugar."});
+
+R.push({p:5,id:"louro-pe",nome:"Folha de louro na sola do pé",sub:"com a meia, para dormir",tipo:"Uso por fora",mom:["noite"],ico:"🍂",
+uso:"Costume bem velho que voltou a aparecer: pôr uma folha de louro na sola do pé, calçar a meia e dormir. O povo usava como ritual para acalmar o corpo antes de deitar e aliviar perna e joelho cansados no fim do dia. Com honestidade: o que ajuda de verdade é o calorzinho, o pé em descanso e o hábito de deitar e relaxar — não a folha ‘entrando’ na pele, porque a sola do pé quase não absorve nada. O louro tem cheiro gostoso e se usa há séculos, mas o segredo é parar e descansar. Vale como costume calmante e barato, não como cura.",
+ing:["1 folha de louro para cada pé (seca ou fresca, bem limpa)","1 par de meias"],
+passos:["Pegue 1 folha de louro limpa para cada pé.","Amasse de leve a folha na mão, só para soltar o cheirinho.","Encoste a folha no meio da sola do pé.","Calce a meia por cima, para segurar a folha no lugar.","Deite e durma. De manhã, tire e jogue a folha fora."],
+dose:"1 folha em cada pé, só na hora de dormir. Pode repetir umas 3 a 4 noites seguidas, se faz bem; depois dê um descanso. Não precisa fazer todo santo dia o ano inteiro.",
+dica:"O segredo não é a folha, é o descanso. Aproveite e deite mais cedo, respire fundo. Para relaxar mais, faça um escalda-pés com água morna antes de calçar a meia (morna de poder pôr o pé sem queimar).",
+cuidado:"Quem tem alergia de pele à planta pode ficar com vermelhidão ou coceira — se aparecer, tire na hora. Quem tem ferida, micose ou pele machucada na sola do pé não põe nada em cima. Como é só a folha na pele, não mexe com remédio nenhum.",
+medico:"Se o joelho ou a perna estiverem muito inchados, quentes, vermelhos, com dor forte que não passa, ou com dormência e formigamento, isso não é caso de folha de louro: procure o médico.",
+alertas:["alergia"]});
+
+R.push({p:5,id:"leite-dourado",nome:"Leite dourado dos antigos",sub:"com açafrão-da-terra (cúrcuma)",tipo:"Alimento e bebida",mom:["noite"],ico:"🥛",
+uso:"Bebida bem gostosa para a noite: leite morno com açafrão-da-terra (a cúrcuma) e uma pitadinha de pimenta-do-reino. Veio da tradição da Índia e o povo daqui adotou. Cai bem para quem chega em casa com o corpo pesado e as juntas ‘doidas’ e quer uma bebida quente e reconfortante antes de dormir. O costume associa o açafrão ao desinchar e a acalmar juntas doloridas; a curcumina é a substância de que se fala, e a pimenta ajuda o corpo a aproveitá-la melhor. É conforto e aconchego — não é remédio de artrite.",
+ing:["1 xícara de leite (de vaca ou vegetal — o que tiver)","Meia colher de chá de açafrão-da-terra em pó (a cúrcuma)","1 pitada de pimenta-do-reino moída","Se quiser: uma pontinha de gengibre ralado e um fio de mel"],
+passos:["Aqueça o leite sem deixar ferver forte, só aquentar bem.","Junte meia colher de chá de açafrão-da-terra.","Ponha 1 pitadinha de pimenta-do-reino moída.","Se quiser, rale uma pontinha de gengibre e junte um fiozinho de mel.","Mexa bem, deixe amornar e beba devagar, sentado, sem pressa."],
+dose:"1 xícara morna à noite, no máximo 1 vez por dia, com meia colher de chá de açafrão só. Se for tomar seguido, alterne: uns dias sim, uns dias não — sem virar hábito diário sem conversar com o médico.",
+dica:"A pimenta parece coisa estranha na bebida, mas é ela que faz o açafrão render no corpo — não pule. E se você não curte leite de vaca, faça com leite vegetal, que fica leve e cai bem para dormir.",
+cuidado:"Quem tem pedra na vesícula ou problema nas vias da bile NÃO deve tomar: o açafrão faz a vesícula se apertar e pode dar cólica. Quem tem problema de fígado, evite. Grávidas evitam açafrão em quantidade. Mel nunca para bebê menor de 1 ano; quem é diabético deixa o mel de fora. Ponto importante para quem toma remédio: o açafrão pode afinar o sangue — quem toma anticoagulante (varfarina, Marevan, AAS, clopidogrel) tem de falar com o médico antes de tomar todo dia, porque somado ao remédio pode passar do ponto e dar sangramento. Quem cuida do açúcar com remédio também avisa o médico. Tome o leite dourado em horário separado do seu remédio.",
+medico:"Dor forte na barriga do lado direito depois de tomar: pare na hora e procure o médico. Dor forte numa junta só, com inchaço, calor e vermelhidão: isso é caso de doutor, não de bebida.",
+alertas:["vesicula","figado","gravida","bebe","diabetes","anticoag"]});
+
+R.push({p:5,id:"compressa-gengibre",nome:"Compressa quente de gengibre",sub:"para as juntas e a lombar dura",tipo:"Uso por fora",mom:["qualquer"],ico:"🧣",
+uso:"O gengibre era chamado de ‘esquenta-corpo’. Essa compressa é um pano molhado na água quente de gengibre, aplicado POR FORA sobre o lugar que dói — bom para joelho, ombro ou coluna que amanhecem travados. Junta duas coisas que o povo sempre soube que aliviam a dor: o calor, que relaxa o músculo e ativa a circulação no lugar, e o gengibre, com fama de anti-inflamatório dos antigos. É alívio local e passageiro — conforto, não tratamento de doença de articulação.",
+ing:["1 pedaço de gengibre do tamanho de um polegar","1 litro de água","1 pano ou toalha pequena"],
+passos:["Rale o pedaço de gengibre.","Ferva em 1 litro de água por uns 10 minutos e desligue.","Deixe amornar até ficar quente-suportável: teste no antebraço primeiro, não pode queimar.","Molhe o pano nessa água e torça bem.","Ponha o pano morno sobre a junta que dói por 15 a 20 minutos. Quando esfriar, molhe de novo."],
+dose:"15 a 20 minutos, 1 a 2 vezes ao dia, nos dias em que a junta está doendo. Não deixe mais que isso e nunca use a água fervendo na pele.",
+dica:"Teste sempre a temperatura no braço antes de encostar na junta: a pele da junta é mais fininha e queima mais fácil. Depois da compressa, cubra o lugar com um pano seco para segurar o calor mais um tempo.",
+cuidado:"Quem tem diabetes ou pouca sensibilidade na pele precisa de cuidado dobrado com o calor, porque pode se queimar sem sentir. Não aplique sobre pele ferida, machucada, variz inflamada ou pele com alergia. Como é por fora, o gengibre quase não entra no sangue: aqui não há aquela conversa de afinar o sangue — o cuidado é só a queimadura.",
+medico:"Se a junta estiver quente, muito inchada e vermelha, com febre, ou se a dor for forte e não passar em poucos dias, procure o médico: pode ser inflamação ou infecção que precisa ser vista.",
+alertas:["diabetes"]});
+
+R.push({p:5,id:"arnica",nome:"Compressa de arnica",sub:"pancada e mancha roxa — NUNCA se bebe",tipo:"Uso por fora",mom:["qualquer"],ico:"🌼",
+uso:"A arnica é a planta que o povo brasileiro mais conhece para pancada, batida, torção e mancha roxa. Faz-se a compressa com tintura bem diluída ou com chá bem fraquinho e aplica-se POR FORA, na pele fechada, para ajudar a baixar o roxo e a dor da pancada. Tem substâncias que acalmam a inflamação quando passadas sobre a pele. MAS guarde a regra de ouro: ARNICA É SÓ PARA USO POR FORA. Arnica NUNCA se bebe — engolida, ela é venenosa e faz mal ao coração e ao estômago. Na dúvida, só por fora e pronto.",
+ing:["Tintura de arnica bem diluída em água, OU um chá de arnica fraquinho já frio","1 pano limpo ou um chumaço de algodão","Uma vasilha com a água de arnica"],
+passos:["Prepare a água de arnica: algumas gotas da tintura numa vasilha com água, ou um chá bem fraco, já frio.","Molhe o pano ou o algodão nessa água e torça o excesso.","Encoste o pano com jeitinho sobre a pancada, na pele fechada, sem esfregar.","Deixe 15 a 20 minutos, renovando quando secar.","Terminou, retire o pano. E NUNCA, em hipótese nenhuma, leve essa água à boca."],
+dose:"Compressa por fora, umas 2 a 3 vezes ao dia, nos primeiros dias depois da batida, por poucos dias só. Assim que o roxo começar a ceder, pode parar.",
+dica:"A compressa levemente fresca ajuda mais a desinchar o roxo de pancada recente. E vá devagar: só encoste o pano, sem apertar nem esfregar o machucado.",
+cuidado:"Arnica NUNCA se bebe: engolida, é venenosa. Só por fora, e só na pele fechada — nunca sobre corte, ferida aberta ou pele arranhada, porque aí ela entra no corpo. Quem tem alergia de pele à planta pode ficar vermelho: suspenda. Grávidas evitam. Criança pequena, só com o médico.",
+medico:"Se a pancada foi forte, se o inchaço é grande e não baixa, se ficou muito roxo e dolorido, se você desconfia que quebrou algum osso ou se não melhora em poucos dias, procure o médico na hora.",
+alertas:["gravida","crianca","alergia"]});
+
+R.push({p:5,id:"sal-grosso",nome:"Saquinho de sal grosso quente",sub:"para coluna e lombar",tipo:"Uso por fora",mom:["qualquer"],ico:"🧂",
+uso:"Costume de casa de interior que nunca falha para dar conforto: o saquinho de sal grosso aquecido, encostado por fora nas costas quando a coluna e a lombar amanhecem duras e doloridas. O calor seco do sal grosso segura o quentinho por muito mais tempo que um pano molhado e vai afrouxando a musculatura travada. Serve para aquela dor de coluna de fim de dia ou de manhã cedo, quando o corpo custa a ‘desenferrujar’. É alívio local para músculo tenso — conforto e descanso, não cura de problema de coluna.",
+ing:["2 punhados de sal grosso (aquele de churrasco)","1 saquinho de pano ou uma meia de algodão limpa e grossa","Uma frigideira seca para esquentar"],
+passos:["Ponha o sal grosso na frigideira seca e esquente em fogo baixo, mexendo, por uns poucos minutos.","Coloque o sal quente dentro do saquinho (ou da meia) e amarre bem a ponta.","Teste a temperatura no antebraço: tem de ficar quente-gostoso, nunca a ponto de queimar.","Deite de bruços ou sente-se confortável e encoste o saquinho, por cima de roupa fina, no lugar da coluna que dói.","Deixe uns 15 a 20 minutos. Quando esfriar, retire."],
+dose:"15 a 20 minutos, 1 a 2 vezes ao dia, nos dias em que a coluna está doendo. Não deixe a noite toda nem durma com ele sobre o corpo.",
+dica:"Ponha um paninho fino entre o saquinho e a pele no começo, até sentir bem a temperatura certa. O mesmo sal pode ser guardado e reaproveitado várias vezes: é só esquentar de novo.",
+cuidado:"De novo o aviso do calor: quem tem diabetes ou pouca sensibilidade na pele precisa de cuidado dobrado, porque pode se queimar sem sentir. Não encoste em pele ferida, machucada ou com alergia. É só por fora, e nunca aqueça demais.",
+medico:"Se a dor da coluna descer para a perna, se der formigamento ou dormência, fraqueza na perna, ou se a dor for muito forte e não passar em poucos dias, isso não é caso de saquinho de sal: procure o médico.",
+alertas:["diabetes"]});
+
+R.push({p:5,id:"camomila-cabeca",nome:"Chá de camomila com compressa",sub:"para a dor de cabeça da tensão",tipo:"Chá",mom:["noite"],ico:"🌼",
+uso:"Aquela dor de cabeça que aperta no fim do dia, de tanta preocupação e canseira — a avó tinha o jeito dela: uma xícara de camomila morninha, as luzes baixas e um pano morno na nuca. A camomila acalma o nervoso e ajuda a soltar a tensão, que muitas vezes é o que aperta a cabeça; o pano morno afrouxa o músculo tenso do pescoço e do ombro, e a cabeça vai descansando. É costume de acalmar e descansar, não remédio de enxaqueca — se a dor for daquelas fortes que voltam sempre, quem cuida disso é o médico.",
+ing:["1 colher de chá de flores de camomila secas (ou 1 saquinho)","1 xícara de água quente para o chá","1 pano ou uma toalhinha pequena para a compressa da nuca","Um fio de mel para adoçar, se quiser"],
+passos:["Ponha a camomila na xícara e jogue a água bem quente por cima.","Tampe com um pratinho e deixe descansar uns 5 minutos, para soltar a força da flor.","Coe, deixe amornar até ficar morno-gostoso e beba devagar, sentado, sem pressa.","Molhe o pano em água morna, torça bem e encoste POR FORA na nuca e no pescoço por uns 10 a 15 minutos.","Apague as luzes fortes, respire fundo e deixe o corpo ir soltando."],
+dose:"1 xícara morna à noite ou no fim do dia, quando bate a canseira. Não precisa tomar todo santo dia — é para os dias de tensão. A compressa morna na nuca pode ser repetida quando a cabeça apertar, sempre por fora, só encostando.",
+dica:"O segredo é o sossego junto com o chá: luz baixa, telefone longe, um cantinho quieto. Se for tomar à noite, já aproveite e vá deitar.",
+cuidado:"Quem tem alergia a plantas da família da camomila (arnica, artemísia, losna) pode passar mal ou coçar: nesse caso, deixe quieto. Grávidas tomam com juízo e conversam com o médico antes. A camomila dá um pouco de sono: quem já toma remédio para dormir, calmante ou remédio de pressão vai devagar, porque somados podem dar sonolência e moleza — avise o médico. Em quantidade, ela pode ‘afinar’ um tiquinho o sangue: quem toma anticoagulante (varfarina, Marevan, AAS) não faz disso hábito diário sem falar com o doutor, e toma o chá em horário separado do remédio.",
+medico:"BANDEIRA VERMELHA: se a dor vier de repente e muito forte (a pior da vida); se vier com febre e pescoço duro, sem conseguir encostar o queixo no peito; se aparecer depois de pancada ou queda na cabeça; ou se vier com vista embaçada, fraqueza ou dormência de um lado do corpo, fala enrolada ou confusão — isso NÃO é caso de chá: corra para o médico ou pronto-socorro. Dor de cabeça que não passa de jeito nenhum e piora dia após dia também precisa do doutor.",
+alertas:["alergia","gravida","sedativo","pressao","anticoag"]});
+
+/* ===== PARTE 6 ===== */
+P.push({n:6,e:"💧",t:"Dar uma limpada por dentro — o fígado e a água dos antigos",
+intro:"Não existia a palavra ‘detox’: dizia-se ‘dar uma limpada’, e não passava de beber mais água, tomar um chá leve e comer verdura. Sem milagre e sem emagrecimento rápido: só o costume de ajudar o corpo a trabalhar sozinho. Atenção: quatro destas receitas são o que os antigos chamavam de ‘puxa-água’ — o chá faz urinar mais. Isso é bom para desinchar, mas quem toma remédio de pressão ou remédio para o rim pode baixar demais. Por isso a regra desta parte é uma só: qualquer chá que puxa água é sempre JUNTO com o que o médico manda, nunca no lugar, e nunca todo dia sem o médico saber."});
+
+R.push({p:6,id:"dente-de-leao",nome:"Chá de dente-de-leão",sub:"para depois da comida gordurosa",tipo:"Chá",mom:["tarde"],ico:"🌼",
+uso:"O amarelinho do quintal, aquela florzinha que nasce no meio do mato e o povo acha que é praga. Os antigos tomavam o chá depois da feijoada de domingo, da fritura, da comida gordurosa que a gente exagera. A avó dizia que ‘ajuda o fígado a trabalhar’. Na verdade, é um amargo que ajuda o corpo a soltar a bile e a digerir a gordura, e ainda faz soltar um pouco de líquido: ajuda na digestão e a desinchar um cadinho — não limpa fígado nenhum e não cura coisa alguma.",
+ing:["1 colher de chá de folha (ou raiz) seca de dente-de-leão — ou um punhado pequeno de folha fresca bem lavada","1 xícara de água (mais ou menos 200 ml)"],
+passos:["Ferva a água numa chaleira.","Desligue o fogo e jogue a folha (ou a raiz) dentro.","Tampe e deixe descansar abafado por 10 minutos.","Coe e beba morno, de preferência depois do almoço."],
+dose:"1 xícara depois do almoço, e só por uns poucos dias seguidos, quando você comeu pesado. Não é para virar hábito diário. Para usar mais, no máximo uma ou duas semanas, e com o médico sabendo.",
+dica:"O amargo é o sinal de que ‘está funcionando’ na cabeça dos antigos. Se ficar amargo demais, adoce com pouquíssimo mel (menos ainda se cuida do açúcar) ou junte uma folha de hortelã, que fica manso.",
+cuidado:"Quem tem pedra na vesícula ou entupimento das vias da bile NÃO toma — como ele mexe na bile, pode disparar uma cólica braba, e essa é a mais perigosa dele. Evitam também quem tem gastrite ou úlcera, pressão baixa, gestantes, quem amamenta e quem é alérgico a camomila e margarida. Ele puxa água: quem toma remédio de pressão ou diurético (furosemida, hidroclorotiazida) pode ter a pressão caindo demais — junto com o remédio do doutor, nunca no lugar, e avise o médico. Quem toma lítio precisa de acompanhamento. Idoso que toma vários remédios mostra a lista ao médico ou ao farmacêutico antes.",
+medico:"Dor forte na barriga do lado direito, febre, olho ou pele amarelados, ou dor que não passa em poucos dias: procure o médico na hora — pode ser a vesícula.",
+alertas:["vesicula","gastrite","pressao","gravida","alergia"]});
+
+R.push({p:6,id:"agua-berinjela",nome:"Água de berinjela com limão",sub:"a jarra da geladeira",tipo:"Suco e água",mom:["tarde"],ico:"🍆",
+uso:"Costume mais novo, mas que já virou hábito em muita casa: uma jarra que fica na geladeira, com rodelas de berinjela de molho na água com limão, de um dia para o outro, e a pessoa vai bebendo o dia todo. O povo usa para ‘ajudar o colesterol’ e ‘dar uma limpada’. O que a ciência mostra de verdade é pouca coisa: a berinjela tem fibra e compostos que podem ajudar um pouquinho no colesterol e na digestão, e o limão dá vitamina C e sabor. Falando honestamente: é uma água gostosa que faz você beber mais líquido no dia — não derrete gordura e não substitui o remédio de colesterol.",
+ing:["Meia berinjela média, com casca, bem lavada e cortada em rodelas","Suco de meio limão (ou umas rodelas de limão)","1 litro de água filtrada"],
+passos:["Lave bem a berinjela e corte em rodelas, com casca mesmo.","Ponha as rodelas numa jarra com o litro de água.","Esprema o limão, ou junte as rodelas de limão, dentro da jarra.","Deixe na geladeira de 8 a 12 horas — é a de um dia para o outro.","No dia seguinte, coe e vá bebendo ao longo do dia; a berinjela você joga fora depois."],
+dose:"Até 1 litro por dia, dividido entre as refeições, por alguns dias na semana. Não precisa ser todo dia, o ano inteiro. Troque a água todo dia — não deixe a berinjela mais de um dia de molho.",
+dica:"Fica mais gostosa gelada, com umas folhas de hortelã junto. É um jeito fácil de beber mais água no calor sem ser aquela ‘água pura sem graça’.",
+cuidado:"Quem tem gastrite ou refluxo pode sentir o limão pesar: vá com pouco. Quem tem pressão bem baixa e sente tontura com muito líquido, maneire. Quem toma remédio de pressão e já bebe muito líquido deve manter o total do dia dentro do que o médico orientou. Quem cuida do açúcar: o limão puro é ok, só cuidado se for adoçar. E não vale usar isso de desculpa para largar o remédio de colesterol — junto, nunca no lugar.",
+medico:"Azia forte que não passa, dor de estômago ou enjoo que insiste: corte a receita e converse com o médico.",
+alertas:["gastrite","pressao"]});
+
+R.push({p:6,id:"suco-couve",nome:"Suco de couve com limão",sub:"o suco verde da manhã",tipo:"Suco e água",mom:["manha"],ico:"🥬",
+uso:"O suco verde da manhã. A couve nunca faltava no quintal e é a verdura mais chegada do brasileiro. O povo bate esse suco para ‘dar uma limpada’ e ‘começar leve’. Aqui usamos só couve e limão (o suco verde com pepino é o da Parte 2). A couve traz fibra, clorofila, vitamina e mineral, e o limão dá vitamina C. É comida de verdade batida: alimenta e ajuda o intestino a funcionar. Com honestidade: nutre e refresca, ajuda o corpo no dia a dia — não é detox milagroso.",
+ing:["1 folha grande de couve-manteiga, bem lavada","Suco de 1 limão","1 copo de água (200 a 300 ml)","Se quiser adoçar sem açúcar: uma fatia fininha de maçã ou de gengibre"],
+passos:["Lave bem a folha de couve.","Bata no liquidificador com a água até ficar bem verdinho.","Coe se não gostar dos fiapos — ou beba com a fibra, que é mais nutritiva.","Esprema o limão por último e misture.","Beba na hora, ainda fresquinho, de manhã."],
+dose:"1 copo pela manhã. Como é comida, pode ser mais vezes que os chás — mas quem toma anticoagulante precisa manter a MESMA quantidade de couve sempre, sem ficar variando (veja o cuidado).",
+dica:"Bater e beber na hora guarda melhor a vitamina C do limão. Se achar amargo, aquela fatia de maçã resolve sem precisar de açúcar.",
+cuidado:"Quem tem problema de tireoide maneira na couve crua em grande quantidade (cozida não dá esse problema). Quem tem pedra no rim de oxalato vai com moderação nas folhas verdes cruas. E o ponto mais importante: a couve é rica em vitamina K, que trabalha contra o afinador de sangue. Quem toma varfarina (Marevan) NÃO deve mudar de repente quanta couve come — nem cortar, nem exagerar — porque isso bagunça o exame de coagulação (INR). A regra do médico é manter constante; qualquer mudança, avise o médico que acompanha o INR. Quem cuida do açúcar: sem adoçar, está ótimo.",
+medico:"Para quem usa afinador de sangue: se sangrar fácil da gengiva ou do nariz, ou aparecer mancha roxa sem ter batido depois de mudar a comida, fale com o médico. Para todos: enjoo ou desconforto que não passa pede orientação.",
+alertas:["anticoag","tireoide","diabetes"]});
+
+R.push({p:6,id:"cavalinha",nome:"Chá de cavalinha",sub:"o ‘puxa-água’ clássico",tipo:"Chá",mom:["manha"],ico:"🌱",
+uso:"É a cavalinha, o ‘puxa-água’ clássico do caderno da vó. Era o chá de quem estava inchado, retendo líquido, com a perna pesada no fim do dia — quem trabalhou em pé sabe do que se trata. O que ela faz de real é fazer o corpo produzir mais urina, e é isso que ajuda a soltar o líquido parado. Honestamente: ajuda o corpo a soltar água — não emagrece, não ‘limpa o rim’, e por ser diurético pede cuidado dobrado com quem já toma remédio.",
+ing:["1 colher de chá da planta seca de cavalinha (a rama, a parte de cima)","1 xícara de água (200 ml)"],
+passos:["Ferva a água.","Desligue o fogo e jogue a cavalinha dentro.","Tampe e deixe abafado por 10 minutos.","Coe e beba morno, ao longo do dia."],
+dose:"1 xícara por dia, e por poucos dias, quando você estiver inchado — não é chá de uso longo. Nada de tomar mês afora. Se precisar mais que uns dias, o médico tem de saber.",
+dica:"Como ele puxa água, tome de dia, não de noite, senão você levanta para fazer xixi a madrugada toda. E beba água pura também, para repor.",
+cuidado:"Aqui é sério: quem tem coração fraco ou rim fraco e o médico já mandou beber POUCO líquido NÃO toma cavalinha. Como ela puxa água, quem toma remédio de pressão ou diurético (furosemida, hidroclorotiazida) pode ter a pressão caindo demais e mexer no potássio — junto com o remédio do doutor, nunca no lugar, e avise o médico. Quem toma lítio, só com acompanhamento. Grávidas e quem amamenta evitam. E não é chá para tomar por muito tempo seguido.",
+medico:"Se em vez de desinchar você inchar mais, ficar com falta de ar, ou o xixi ficar muito escuro ou parar, largue o chá e procure o médico.",
+alertas:["pressao","gravida","rim"]});
+
+R.push({p:6,id:"chapeu-de-couro",nome:"Chá de chapéu-de-couro",sub:"outro ‘puxa-água’ do brejo",tipo:"Chá",mom:["manha"],ico:"🍃",
+uso:"O chapéu-de-couro é outro velho conhecido do brejo — aquela folha larga que nasce perto da água. Os antigos faziam o chá para ‘limpar o sangue’ e desinchar as pernas. É mais um diurético dos fortes, da mesma família de cuidado da cavalinha. No fundo, o que ele faz é o mesmo caminho: ajuda o corpo a fazer mais xixi e desinchar. Sendo honesto: ajuda a soltar água — não limpa sangue nenhum e não é remédio, é costume da tradição.",
+ing:["1 colher de chá da folha seca de chapéu-de-couro","1 xícara de água (200 ml)"],
+passos:["Ferva a água.","Desligue o fogo e jogue a folha dentro.","Tampe e deixe abafado por 10 minutos.","Coe e beba morno, de dia."],
+dose:"1 xícara por dia, por poucos dias, quando estiver inchado. Não é para tomar todo dia sem parar, e não é chá de uso longo.",
+dica:"Igual à cavalinha: tome de dia para não atrapalhar o sono, e beba água pura também. Não junte os dois chás que puxam água no mesmo dia — escolha um só.",
+cuidado:"Mesmo aviso do outro, e é importante: quem tem coração fraco ou rim fraco e o médico mandou beber POUCO líquido NÃO toma. Por puxar água, quem toma remédio de pressão ou diurético pode baixar demais a pressão e mexer no potássio — junto com o que o doutor manda, nunca no lugar, e com o médico sabendo. Grávidas e quem amamenta evitam. Idoso com muitos remédios mostra a lista ao médico ou ao farmacêutico antes.",
+medico:"Inchaço que aumenta, falta de ar, urina muito escura ou que parou: largue o chá e procure o médico na hora.",
+alertas:["pressao","gravida","rim"]});
+
+R.push({p:6,id:"agua-do-dia",nome:"A água do dia",sub:"a ‘limpada’ mais barata e mais segura",tipo:"Suco e água",mom:["qualquer"],ico:"💧",
+uso:"Para fechar esta parte, o mais simples e o mais certo de todos: água. No tempo antigo não havia moda de garrafinha, mas a avó vivia enchendo a caneca e mandando a gente beber. É a ‘limpada’ de verdade, a mais barata que existe e a que menos tem perigo. Beber água ao longo do dia é o que ajuda o rim e o fígado a trabalharem no ritmo deles — o próprio corpo se limpa quando tem água para isso. Não é milagre: é o ‘feijão com arroz’ do detox. Se você fizer só esta, já ajudou o corpo.",
+ing:["Água filtrada, o dia inteiro","Se quiser dar graça: uma rodela de limão ou uma folha de hortelã na jarra"],
+passos:["De manhã, encha uma jarra ou garrafa e deixe perto de você.","Vá bebendo aos golinhos ao longo do dia, sem esperar a sede apertar.","Se enjoar da água pura, jogue uma rodela de limão ou hortelã para mudar o gosto.","Um copo a mais nas horas de mais calor."],
+dose:"Ao longo do dia, sem exagero. A quantidade certa quem diz é o seu médico, principalmente se você tem coração ou rim fraco — aí siga o que ele mandou, sem inventar.",
+dica:"Deixe a garrafa à vista, em cima da mesa: o que a gente vê, a gente lembra de beber. É o macete mais simples e o que mais funciona para a pessoa mais velha não esquecer.",
+cuidado:"Água é leve e ‘puxa’ um pouquinho de líquido de forma natural, mas mesmo assim há um porém: quem tem coração fraco ou rim fraco e o médico mandou beber POUCO líquido NÃO sai bebendo à vontade — segue o que o doutor orientou, sempre. No geral, é a receita mais segura do manual.",
+medico:"BANDEIRA VERMELHA que vale para todos os chás desta parte: dor forte, febre, pele ou olho amarelado, inchaço, falta de ar, urina muito escura ou que parou de sair — largue qualquer chá e procure o médico.",
+alertas:["rim"]});
+/* ===== PARTE 7 ===== */
+P.push({n:7,e:"❤️",t:"Açúcar, pressão e colesterol — o cuidado de todo dia",
+intro:"A parte mais delicada do manual. Nada aqui é remédio, e nada substitui o comprimido que o seu médico passou: é apoio, o chazinho de acompanhar, o que se fazia junto com o que o médico mandava — nunca no lugar. Diabético, hipertenso, quem cuida do colesterol: não largue o seu remédio, não troque e não diminua nada por conta própria. Quem mexe na dose é sempre o médico. E continue medindo em casa — a pressão no aparelho, o açúcar na ponta do dedo — anotando num papelzinho para levar ao seu doutor. Alguns destes chás mexem de verdade com o corpo de quem toma remédio, e cada receita avisa. Dor forte, febre, falta de ar, vista embaçada, açúcar muito alto ou muito baixo que não normaliza: não fique em casa tomando chá — procure o médico ou a emergência."});
+
+R.push({p:7,id:"canela-cha",nome:"Chá de canela depois do almoço",sub:"apoio ao açúcar",tipo:"Chá",mom:["tarde"],ico:"🍂",
+uso:"Dos que se fazem no fim do almoço, com a canela em pau cheirando a casa toda. Na tradição do povo brasileiro, o chá de canela vira o chazinho de depois da refeição, para dar uma mãozinha no açúcar do dia a dia e ajudar a digestão. A canela tem substâncias que os estudos ligam a uma ajudinha leve no controle do açúcar — leve mesmo, de acompanhar a comida. Não faz o trabalho da insulina nem do comprimido: é apoio, não cura de diabetes.",
+ing:["1 pau de canela (a canela em rama)","1 xícara de água","Se quiser dar um gosto: uma casca de limão ou uma rodela de gengibre"],
+passos:["Ferva a xícara de água no fogo.","Desligue o fogo e ponha o pau de canela dentro da água quente.","Tampe e deixe descansando uns 5 a 10 minutinhos.","Coe e tome quentinho. Sem açúcar — a graça é justamente não adoçar."],
+dose:"1 xícara depois do almoço, e não todo dia: os antigos tomavam de vez em quando, no máximo umas 3 vezes na semana. Use a canela em pau, que é mais mansa — não fique pondo colherada de canela em pó todo santo dia.",
+dica:"Um pau de canela rende bem, dá até para reaproveitar no mesmo dia. Se puder, pegue a canela clarinha (a de Ceilão), mais suave para o fígado. E uma rodela de gengibre junto esquenta bonito.",
+cuidado:"Grávidas não devem tomar canela em quantidade. Quem tem problema de fígado também deixa quieto, e quem já teve alergia a canela nem pensa. Nada de colherada grande de canela em pó todo dia: em excesso ela carrega o fígado. O mais importante: quem cuida do açúcar e toma remédio de diabetes — a canela pode baixar um pouquinho o açúcar somando com o remédio, e os dois juntos podem dar hipoglicemia (tontura, suor frio, tremor, fraqueza). Avise o seu médico, meça o açúcar em casa, e é ELE quem ajusta o comprimido, nunca você. Quem toma remédio para afinar o sangue (varfarina, Marevan) também fala com o médico antes, que canela demais mexe nisso.",
+medico:"Se der tontura forte, suor frio ou confusão (sinais de açúcar baixo), coma ou beba algo doce na hora e meça. Se não estabilizar, ou se aparecer febre, dor forte ou mal-estar que não passa em poucos dias, procure o médico.",
+alertas:["gravida","figado","diabetes","anticoag"]});
+
+R.push({p:7,id:"folha-amora",nome:"Chá de folha de amora",sub:"chá de quintal — apoio ao açúcar",tipo:"Chá",mom:["tarde"],ico:"🍃",
+uso:"A folha da amoreira é chá de quintal dos mais conhecidos: aquela árvore que dá a amora silvestre, com o pé no fundo do terreiro. Os antigos usavam a folha para quem cuida do açúcar e também na época dos calores da mulher. A folha tem compostos que atrapalham um pouco a absorção do açúcar da comida, dando uma mãozinha no controle da glicemia — mas sempre de apoio, junto com a alimentação que o médico indicou. Não é remédio de diabetes: é o chá de acompanhar.",
+ing:["1 colher de sopa de folha de amora seca (ou 2 a 3 folhas frescas bem lavadas)","1 xícara de água"],
+passos:["Ferva a água e desligue o fogo.","Ponha as folhas de amora na água quente — não ferva a folha junto, só abafe.","Tampe e deixe em infusão de 5 a 10 minutos.","Coe e tome. Melhor sem açúcar."],
+dose:"1 xícara por dia, sem emendar uma temporada na outra: os antigos faziam por temporadas curtas, uns dias, e davam um descanso. No máximo 1 xícara ao dia.",
+dica:"Colha de árvore que você tenha certeza de que não levou veneno nem agrotóxico, e lave bem lavado. A folha seca guarda melhor o gosto num pote fechado, longe da umidade.",
+cuidado:"Grávidas e quem está amamentando deixam de lado, por precaução. Quem já tem o açúcar naturalmente baixo, ou passa mal de fraqueza, também segura. E o de sempre para o diabético: a amora pode baixar o açúcar somando com o seu remédio — risco de hipoglicemia. Avise o médico, meça na ponta do dedo em casa; quem mexe na dose do comprimido é ele. Nunca troque o remédio pelo chá.",
+medico:"Se der tremor, suor frio, tontura ou vista escura, tome algo doce e meça. Se repetir, ou se tiver febre, muita sede, muita vontade de urinar ou vista embaçada, procure o médico.",
+alertas:["gravida","diabetes"]});
+
+R.push({p:7,id:"agua-quiabo",nome:"Água de quiabo da noite",sub:"deixada de molho",tipo:"Suco e água",mom:["manha"],ico:"🌿",
+uso:"Costume espalhado pelo Brasil inteiro: cortar o quiabo, deixar de molho na água a noite toda e, de manhã, beber aquela água meio ‘babenta’ para ajudar no açúcar. Parece esquisito na primeira vez, mas o povo antigo fazia com fé. O quiabo é rico numa fibra grudenta, a baba, que na barriga segura parte do açúcar da comida e dá uma ajuda no controle da glicemia. Mas, sendo honesto: até os médicos do diabetes já avisaram que água de quiabo não cura nem troca a insulina. É costume de apoio, e mais nada.",
+ing:["2 a 3 quiabos frescos","1 copo de água filtrada"],
+passos:["Lave bem os quiabos e corte as pontas.","Corte cada um em pedaços ou risque ao meio, para soltar a baba.","Ponha no copo com a água e deixe de molho a noite inteira, coberto.","De manhã, tire os quiabos e beba só a água — fica meio pegajosa mesmo, é normal."],
+dose:"1 copo de manhã, em jejum, e não todo dia sem parar: faça por uns dias e descanse. No máximo 1 copo por dia.",
+dica:"Quanto mais o quiabo soltar baba, mais forte fica a água. Se enjoar do gosto ou da textura, pingue umas gotinhas de limão, que ajuda a descer. E use quiabo firme, fresquinho.",
+cuidado:"Quem tem alergia a quiabo não faz. Quem tem a barriga muito sensível vai devagar, porque a fibra pode dar gases ou soltar o intestino. E atenção: quem toma METFORMINA — o remédio de diabetes muito comum — o quiabo pode atrapalhar a absorção da metformina se tomado junto, e aí o remédio rende menos. Então não tome a água de quiabo na mesma hora do comprimido: dê um espaço de tempo entre um e outro e, principalmente, avise o seu médico, que diz como encaixar. Como os outros, pode baixar a glicemia somando com o remédio — meça em casa.",
+medico:"Se o açúcar despencar (tontura, suor frio) ou ficar alto demais e não ceder, se der reação de alergia (coceira, inchaço) ou dor de barriga forte que não passa, procure o médico.",
+alertas:["diabetes","alergia"]});
+
+R.push({p:7,id:"hibisco",nome:"Chá de hibisco",sub:"apoio à pressão — com alerta de remédio",tipo:"Chá",mom:["tarde"],ico:"🌺",
+uso:"O hibisco é a flor vermelha — o cálice seco dela — que virou chá conhecido no Brasil todo para ajudar na pressão e fazer ir mais ao banheiro. É azedinho e bonito de cor. Ele tem efeito leve de baixar a pressão e é diurético, e isso os estudos mostram de verdade. Só que, justamente por funcionar, ele pede o dobro de cuidado de quem já toma remédio de pressão, porque o efeito soma um com o outro. De apoio — nunca no lugar do remédio.",
+ing:["1 colher de sopa de flores de hibisco secas","1 xícara grande de água"],
+passos:["Ferva a água e desligue o fogo.","Ponha as flores secas na água quente.","Tampe e abafe por 5 a 10 minutos.","Coe e tome morno. Sem açúcar, de preferência."],
+dose:"1 xícara por dia, e de DIA — porque é diurético e, à noite, atrapalha o sono (você fica levantando para fazer xixi). Não faça disso hábito diário fixo, só por temporadas curtas. No máximo 1 xícara ao dia.",
+dica:"O gostinho é azedinho natural; uma casquinha de gengibre ou de canela combina bem. Tome de manhã ou no começo da tarde, para não ficar levantando durante a noite.",
+cuidado:"Esse é o mais sério do manual, então atenção. Grávidas e quem amamenta não tomam hibisco. Quem já tem a pressão naturalmente baixa também deixa quieto, que pode dar tontura, e quem desidrata fácil vai com juízo, porque ele é diurético. Agora o mais importante: quem toma remédio de PRESSÃO ou de xixi (losartana, captopril e afins) — o hibisco soma com o remédio e pode baixar a pressão demais, dando tontura, fraqueza, vista escura e risco de queda, que na idade é perigoso. Não tome por conta própria junto com o remédio de pressão: avise o médico, meça a pressão em casa no aparelho e anote. Quem mexe na dose é ele.",
+medico:"Se der tontura forte, vista escura ou fraqueza de repente: sente-se, não fique em pé, e meça a pressão. Se não melhorar, ou se der falta de ar, dor forte ou mal-estar que não passa, procure o médico ou a emergência.",
+alertas:["gravida","pressao"]});
+
+R.push({p:7,id:"alho-jejum",nome:"Aguinha de alho em jejum",sub:"apoio à pressão e ao colesterol",tipo:"Alimento e bebida",mom:["manha"],ico:"🧄",
+uso:"O alho é dos remédios de quintal mais velhos que existem. A avó dizia que dente de alho em jejum era para ‘limpar o sangue’. Os antigos tomavam para ajudar na pressão e no colesterol — costume de gente que trabalhava na roça e queria se cuidar com o que tinha em casa. O alho é conhecido de longa data como apoio para quem cuida da pressão e do colesterol: uma ajudinha leve, de acompanhar a alimentação. Não é remédio de pressão nem de colesterol — é o costume de temperar a vida com um pouco de alho.",
+ing:["1 dente de alho fresco","Meio copo de água morna (que dê para beber sem queimar)","Se quiser: umas gotas de limão para ajudar a descer"],
+passos:["Amasse o dente de alho e deixe descansar uns minutinhos no ar — os antigos diziam que é aí que ele ‘solta a força’.","Ponha no meio copo de água morna.","Pingue o limão, se quiser, e misture.","Tome em jejum, de manhã, num gole só. Depois pode tomar um golinho de água."],
+dose:"1 dente por dia, em jejum, sem exagero. Os antigos usavam com parcimônia: no máximo 1 dente ao dia, e por temporadas curtas, dando descanso.",
+dica:"Se o alho cru pesar no estômago, coma junto com o café da manhã em vez de puro. Dente amassadinho desce melhor que dente inteiro. Nada de comer um punhado achando que quanto mais, melhor — não é assim.",
+cuidado:"Quem tem a barriga sensível ou gastrite vai devagar com alho cru, que arde. Atenção: quem toma remédio para afinar o sangue — varfarina, Marevan ou a aspirininha (AAS) — o alho em excesso também afina o sangue e soma com o remédio, podendo aumentar o risco de sangramento. Se você toma um desses, fale com o seu médico antes de fazer costume de alho em jejum. E quem já toma remédio de pressão mede em casa e avisa o doutor, que quem ajusta a dose é sempre ele.",
+medico:"Se aparecer mancha roxa fácil, sangramento que não para, dor forte no estômago ou mal-estar que não passa em poucos dias, procure o médico.",
+alertas:["gastrite","anticoag","pressao"]});
+
+R.push({p:7,id:"cha-verde",nome:"Chá verde do dia",sub:"apoio ao colesterol",tipo:"Chá",mom:["tarde"],ico:"🍵",
+uso:"O chá verde é mais novo por essas bandas, mas caiu no gosto de muita gente que cuida do colesterol. É a mesma folha de onde vem o chá comum, só que preparada de outro jeito. Tem substâncias que os estudos ligam a uma ajudinha leve nesse cuidado. Mas, sem promessa nenhuma: é para acompanhar a alimentação certa, junto com o que o médico manda — não no lugar de remédio de colesterol.",
+ing:["1 colher de chá de folhas de chá verde (ou 1 sachê)","1 xícara de água"],
+passos:["Ferva a água e desligue o fogo; depois espere baixar um pouquinho a fervura, porque água muito fervendo deixa o chá verde amargo.","Ponha as folhas ou o sachê na água quente.","Tampe e abafe por uns 3 a 5 minutos, não mais que isso.","Coe e tome morno, sem açúcar de preferência."],
+dose:"1 xícara por dia, e de DIA — porque tem cafeína e, à noite, tira o sono. Não faça disso hábito de várias xícaras. No máximo 1 xícara ao dia, por temporadas curtas.",
+dica:"Não passe de 5 minutinhos de infusão, senão amarga feio. E tome longe da hora de dormir e longe das refeições: de manhã ou no meio da tarde cai melhor.",
+cuidado:"Esse tem cafeína, então tem de ter juízo. Grávidas e quem amamenta não tomam, e quem sofre de insônia ou sente o coração acelerar deixa quieto, que a cafeína agita. Quem tem anemia ou fraqueza de ferro toma sempre longe da comida — nunca junto da refeição — porque o chá verde atrapalha o corpo a aproveitar o ferro do alimento. Atenção: quem toma remédio para afinar o sangue (varfarina, Marevan) — o chá verde mexe com o efeito desse remédio, então não faça costume dele sem avisar o médico. Quem toma remédio de pressão mede em casa e conversa com o doutor, porque a cafeína pode mexer na pressão. Nada de trocar o remédio de colesterol pelo chá: o chá é de acompanhar, o remédio é do médico.",
+medico:"Se der coração disparado, tontura, dor de cabeça forte, mal-estar ou noites sem dormir que não passam, pare o chá e procure o médico se continuar.",
+alertas:["gravida","anticoag","pressao"]});
+
+/* ===== PARTE 8 ===== */
+P.push({n:8,e:"🤧",t:"Gripe, tosse e garganta — o santo remédio do inverno",
+intro:"Chegou o frio, e com ele a gripe rondando, a tosse que não deixa dormir, a garganta arranhando. A mãe resolvia muita coisa ali na cozinha mesmo: um xaropinho de cebola descansando no vidro, um chá de gengibre para esquentar, o vapor da bacia com a toalha na cabeça. Mas antes, três recados que valem para o manual inteiro. Primeiro: tudo isso é para usar JUNTO com o que o médico já mandou, nunca no lugar — não largue, não troque e não diminua remédio por causa de um chá. Segundo: mel é açúcar puro, então quem cuida do diabetes conversa com o médico, e para bebê com menos de 1 ano, nada de mel, nem uma gotinha. Terceiro: quem toma remédio de ‘afinar o sangue’ (varfarina, Marevan e parecidos) fala com o médico antes, porque gengibre, guaco, cebola e alho, no dizer do povo, também afinam o sangue. Febre alta, falta de ar, chiado no peito, catarro com sangue ou sem melhora em poucos dias: largue o chá e procure o médico ou a UPA na hora — idoso desidrata e piora rápido."});
+
+R.push({p:8,id:"xarope-limao-gengibre",nome:"Xarope de mel com limão e gengibre",sub:"o xarope de todo dia frio",tipo:"Xarope",mom:["noite"],ico:"🍯",
+uso:"O mais simples que a avó fazia no comecinho da gripe, quando a garganta começava a arranhar. O mel escorrega na garganta e acalma, o limão traz aquela vitamina C que todo mundo associa a resfriado, e o gengibre esquenta o corpo e dá uma ardidinha boa. Serve para aliviar a garganta irritada e dar aconchego no começo do resfriado — o gengibre é planta que até os doutores de hoje reconhecem no costume popular. Não é para curar gripe: é para passar o dia frio com mais conforto.",
+ing:["3 colheres de sopa de mel puro","Suco de meio limão, espremido na hora","1 pedacinho de gengibre fresco, do tamanho de meia colher, ralado ou em fatias finas","Meia xícara de água"],
+passos:["Ferva a meia xícara de água com o gengibre por uns 5 minutos, tampado, e desligue o fogo.","Espere amornar — nem quente demais nem fervendo (calor demais compromete o mel).","Coe o gengibre.","Misture o mel e o suco de limão nessa água morninha e mexa bem.","O que sobrar, guarde na geladeira num vidro tampado, por no máximo 2 a 3 dias, e requente só o tanto que for tomar."],
+dose:"1 a 2 colheres de sopa, até 3 vezes ao dia, só nos dias em que estiver gripado. Não é para tomar o ano todo — é coisa de vó para a fase de gripe: uns poucos dias e pronto.",
+dica:"Tomar morninho pouco antes de deitar cai bem e ajuda a passar a noite sem aquela tosse seca incomodando.",
+cuidado:"Bebê com menos de 1 ano NÃO pode, de jeito nenhum, por causa do mel. Quem tem diabetes vai devagar: mel é açúcar e mexe na glicose — combine a quantidade com o seu médico. Quem sofre de azia ou refluxo forte pode se incomodar com o limão e o gengibre. E atenção: quem toma remédio de ‘afinar o sangue’ (varfarina, Marevan e parecidos) fala com o médico antes de usar gengibre com frequência.",
+medico:"Se a garganta estiver com placas de pus, febre alta, dor forte para engolir ou falta de ar, ou se a gripe não passar em poucos dias, procure o médico — aí o chá não resolve.",
+alertas:["bebe","diabetes","gastrite","anticoag"]});
+
+R.push({p:8,id:"guaco",nome:"Xarope de guaco",sub:"o xarope da vó para a tosse",tipo:"Xarope",mom:["noite"],ico:"🌿",
+uso:"O clássico da tosse com catarro. A avó chamava o guaco de ‘a erva da tosse’, e não é lenda de roça: é uma das plantas que quem estuda plantas reconhece justamente por esse costume antigo de ajudar a soltar o catarro. Muita casa de interior tinha o pé no quintal — uma trepadeira de cheiro adocicado, quase de baunilha. Mas atenção: este é o mais ‘brabo’ em segurança do manual, então leia o cuidado com calma. A folha do guaco tem uma substância chamada cumarina, que dá o cheiro de baunilha e a ação sobre a tosse — e é também por causa dela que ele pede tanto cuidado. Não é para curar bronquite nem asma; é conforto do costume, para a tosse dos dias frios.",
+ing:["6 a 8 folhas de guaco fresco, bem lavadas","3 colheres de sopa de mel","1 xícara de água"],
+passos:["Lave bem as folhas de guaco.","Ferva a água, desligue o fogo e só então jogue as folhas picadas — é infusão, não ferva as folhas junto, senão perdem as propriedades.","Tampe e deixe descansar uns 10 minutos.","Coe bem.","Espere amornar e misture o mel, mexendo até virar aquele xaropinho.","Guarde na geladeira, num vidro tampado, por no máximo 2 a 3 dias."],
+dose:"1 colher de sopa, até 3 vezes ao dia, e por poucos dias: uns 3 a 5 dias no episódio de tosse. Guaco NÃO é para tomar todo dia nem por semanas seguidas — é uso pontual, com juízo.",
+dica:"Se não tiver guaco fresco em casa, não force nem saia correndo atrás: faça o de mel com limão e gengibre, que resolve o conforto do mesmo jeito.",
+cuidado:"ATENÇÃO MÁXIMA. Gestantes NÃO usam guaco. Criança com menos de 1 ano NÃO usa (nem pelo guaco, nem pelo mel). Quem tem problema de fígado, só com aval do médico. E o mais sério: quem toma remédio de ‘afinar o sangue’ (varfarina, Marevan, heparina) NÃO usa guaco sem falar com o médico — a cumarina do guaco soma com o efeito do remédio e aumenta o risco de sangramento. Isso é reconhecido e é sério. Muito idoso toma esse remédio depois de AVC, ponte de safena ou arritmia: nesses casos, guaco só com liberação médica. Em excesso, o próprio guaco dá enjoo e vômito.",
+medico:"Se a tosse durar mais de duas semanas, vier com sangue, chiado, falta de ar ou febre que não cede, pare o xarope e procure o médico: pode precisar de raio-X e remédio certo.",
+alertas:["gravida","bebe","figado","anticoag","diabetes"]});
+
+R.push({p:8,id:"cebola-mel",nome:"Xarope de cebola com mel",sub:"o clássico",tipo:"Xarope",mom:["noite"],ico:"🧅",
+uso:"Talvez o xarope caseiro mais famoso do Brasil para tosse e garganta fechada. A mãe cortava a cebola, cobria de mel e deixava descansando no vidro até soltar aquele caldinho — e é o caldo que é o xarope. Parece coisa de nada, mas quantos invernos essa cebola atravessou na cozinha da roça. Usava-se para soltar o nariz e o peito e acalmar a garganta nos dias de tosse. A cebola é prima do alho, do velho costume popular para as coisas do peito, e o mel amacia a garganta. Não é cura de gripe — é o conforto de sempre.",
+ing:["1 cebola média","3 a 4 colheres de sopa de mel (ou açúcar mascavo, para quem preferir)"],
+passos:["Descasque e corte a cebola em rodelas ou pedaços.","Num pote de vidro, vá fazendo camadas: cebola, mel, cebola, mel.","Tampe e deixe descansar de 4 a 8 horas (a mãe deixava de um dia para o outro) até a cebola soltar o caldo com o mel.","Coe e use só o caldinho.","Guarde na geladeira por no máximo 2 dias."],
+dose:"1 colher de sopa do caldo, até 3 vezes ao dia, nos dias de tosse. Uso pontual, não é para fazer o tempo todo.",
+dica:"O cheiro assusta, eu sei, mas com o mel o gosto fica bem mais suave do que parece. Quem não engole a cebola de jeito nenhum faz o de mel com limão e gengibre.",
+cuidado:"Bebê com menos de 1 ano NÃO, por causa do mel — nesse caso use açúcar mascavo, ou nem faça. Diabético: lembre que o mel e o açúcar mexem na glicose. Quem tem refluxo ou gastrite pode se incomodar com a cebola crua. A cebola, como o alho, no dito do povo ‘afina o sangue’ um pouquinho: em tempero normal não preocupa, mas quem toma anticoagulante e for usar o xarope com frequência comenta com o médico.",
+medico:"Se a tosse vier com falta de ar, chiado, febre alta ou não melhorar em poucos dias, procure o médico — idoso com tosse e falta de ar merece atenção rápida.",
+alertas:["bebe","diabetes","gastrite","anticoag"]});
+
+R.push({p:8,id:"cha-gengibre-mel",nome:"Chá de gengibre com mel e limão",sub:"o chá que esquenta por dentro",tipo:"Chá",mom:["tarde"],ico:"🍵",
+uso:"É o chá que esquenta por dentro. Quando bate o friozinho de gripe, o calafrio, a garganta arranhando, era uma xícara desse chá quentinho que os antigos punham na mão da gente. O gengibre esquenta o corpo (é reconhecido como planta medicinal até pelos doutores de hoje, e é dos mais conhecidos do costume popular para enjoo e mal-estar), o mel acalma a garganta e o limão entra com a vitamina C. É chá de conforto para a fase de gripe — não é tratamento de doença.",
+ing:["1 pedaço de gengibre fresco, do tamanho de meio dedo, em fatias","1 xícara de água","1 colher de chá de mel","Suco de meio limão"],
+passos:["Ferva a xícara de água com as fatias de gengibre por uns 5 minutos, tampado.","Desligue o fogo e deixe amornar um pouco, até ficar morno de poder tomar sem queimar.","Coe as fatias de gengibre.","Junte o mel e o suco de limão nessa água já morninha e mexa bem — o mel entra depois que amorna, para não perder as propriedades.","Tome na hora, ainda quentinho."],
+dose:"1 xícara, até 2 ou 3 vezes ao dia, só nos dias de gripe, por uns poucos dias. Não é para virar chá de todo dia, o ano inteiro.",
+dica:"No fim da tarde, com o corpo já cansado do frio, esse chá cai bem antes de recolher para a cama.",
+cuidado:"Bebê com menos de 1 ano NÃO, por causa do mel. Diabético vai com cuidado com o mel, que é açúcar, e ajusta com o médico. Quem tem azia ou refluxo forte pode se incomodar com o gengibre e o limão. E, de novo, o recado importante: quem toma remédio de ‘afinar o sangue’ fala com o médico antes de usar gengibre com frequência.",
+medico:"Se der febre alta, falta de ar ou a gripe não ceder em poucos dias, largue o chá e procure o médico.",
+alertas:["bebe","diabetes","gastrite","anticoag"]});
+
+R.push({p:8,id:"vapor",nome:"O vapor da bacia de água quente",sub:"só se respira — nunca se bebe",tipo:"Uso por fora",mom:["noite"],ico:"💨",
+uso:"Esse não se bebe: é por fora, só o vapor. É o costume mais antigo de todos para quando o nariz entope e o peito fecha no frio. A avó enchia a bacia de água fervida, punha uma toalha na cabeça, como um capuz, e mandava a gente respirar aquele vapor devagar. Parece pouca coisa, mas alivia o nariz e dá um respiro melhor: o vapor quente e úmido ajuda a afrouxar a secreção e a respirar com mais folga. É conforto de fora para dentro, não é remédio — e é justamente por ser vapor de água que qualquer um pode fazer.",
+ing:["1 bacia funda","Água bem quente, recém-fervida","1 toalha grande"],
+passos:["Ferva a água e despeje na bacia, apoiada firme numa mesa.","Espere um instantinho, até parar aquela fervura brava — vapor forte queima, então nada de rosto colado na água.","Sente-se e incline o rosto sobre a bacia, a uma boa distância, sem encostar.","Ponha a toalha sobre a cabeça, como uma barraquinha, segurando o vapor.","Respire fundo e devagar pelo nariz por uns 5 a 10 minutos, e pare se sentir qualquer incômodo."],
+dose:"1 a 2 vezes ao dia, uns 5 a 10 minutos de cada vez, nos dias de nariz entupido. Não precisa mais que isso.",
+dica:"Faça antes de deitar, que ajuda a dormir respirando melhor. E deixe o vapor trabalhar sozinho: não precisa pôr nada na água, a água quente já basta.",
+cuidado:"O principal é o cuidado com queimadura: água fervendo respinga e o vapor muito quente machuca, então mantenha uma distância boa e a bacia bem firme na mesa. Criança só com um adulto ao lado o tempo todo, e com a bacia longe do alcance dela. Quem tem tontura faz sentado e devagar.",
+medico:"Se vier falta de ar, chiado no peito, dor no peito ou febre alta, largue o vapor e procure o médico ou a UPA — falta de ar em idoso não é hora de esperar.",
+alertas:["crianca"]});
+/* ===== PARTE 9 ===== */
+P.push({n:9,e:"🍎",t:"O intestino em ordem — prender e soltar",
+intro:"Barriga em ordem, dia em ordem. Quando o intestino trava, a pessoa fica pesada e sem vontade de nada; quando solta demais, a gente perde água — e no idoso isso assusta rápido. Aqui estão as receitas dos antigos para os dois lados: as que soltam com jeitinho, do dia a dia, e a que prende quando a barriga desanda. Feitas com o que você já tem na cozinha, sempre JUNTO com o que o médico manda, nunca no lugar. Se travar de vez ou soltar de vez e não passar em poucos dias, se houver dor forte, febre, sangue, vômito ou moleza com tontura: não é receita de manual, é médico ou pronto-socorro, sem esperar."});
+
+R.push({p:9,id:"ameixa",nome:"Ameixa preta de molho",sub:"da noite para o dia",tipo:"Alimento e bebida",mom:["manha"],ico:"🍇",
+uso:"Das mais mansas que existem: a mãe deixava as ameixas de molho num copo antes de dormir e comia logo cedo, em jejum. Não é remédio nenhum — é fruta, comida de verdade, para aquela prisão de ventre leve, quando a barriga só precisa de um empurrãozinho. A ameixa preta seca sempre foi o soltador mais brando das cozinhas do Brasil: tem fibra, que dá volume e corpo, e um docinho natural (o sorbitol) que puxa água para o intestino e amolece o que está duro. Por isso é o primeiro recurso de quem vive preso — é alimento, e não empurra o intestino à força.",
+ing:["4 a 5 ameixas pretas secas, sem caroço","1 copo de água (uns 200 ml), da torneira mesmo, em temperatura ambiente"],
+passos:["De noite, antes de deitar, ponha as ameixas de molho no copo de água.","Tampe com um pratinho e deixe descansar a noite toda.","De manhã, em jejum, coma as ameixas devagar.","Beba a água do molho junto — é nela que fica boa parte do que solta.","Depois, tome um copo de água pura para ajudar."],
+dose:"4 a 5 ameixas de manhã. Como é fruta, pode ser do dia a dia. Mas, se você precisar da ameixa TODO santo dia para funcionar, aí já é conversa com o médico: o intestino não devia depender disso para trabalhar.",
+dica:"A água do molho é o segredo. Muita gente joga fora e come só a fruta, e aí perde metade da graça. Beba tudo junto.",
+cuidado:"Quem cuida do açúcar vai com calma na quantidade, porque a ameixa é docinha e concentra açúcar — o médico diz se entra na conta do dia. Quem já está com a barriga solta, com diarreia, pula essa, que só vai soltar mais. E quem tem intestino sensível, que empedra de gases, às vezes fica com cólica por causa do sorbitol.",
+medico:"Se der cólica forte, se a barriga inchar e endurecer, ou se ficar dias sem soltar mesmo com a ameixa, não force: procure o médico.",
+alertas:["diabetes"]});
+
+R.push({p:9,id:"mamao-laranja",nome:"Mamão com laranja de manhã",sub:"a dupla do café da manhã",tipo:"Alimento e bebida",mom:["manha"],ico:"🍊",
+uso:"Dupla velha e conhecida do café da manhã de casa de interior: quem vivia com a barriga presa comia mamão com laranja logo cedo e já saía mais leve para o dia. Não tem mistério — é comida que cai bem para soltar. Os antigos chamavam o mamão de fruta que ‘lubrifica’ o intestino: tem água, fibra e uma enzima (a papaína) que ajuda a digestão a andar. A laranja, comida com o bagaço, entra com mais fibra e mais água. Nada disso é remédio — é só fruta que ajuda a coisa a caminhar de manhã.",
+ing:["Meia papaia, ou 1 fatia grossa de mamão formosa","1 laranja — para comer em gomos, ou fazer o suco SEM coar"],
+passos:["De manhã, coma a fatia de mamão devagar.","Faça o suco da laranja e tome SEM coar, com o bagaço junto — é o bagaço que tem a fibra que solta.","Se preferir, coma a laranja em gomos, mastigando o bagaço mesmo.","Quem gosta amassa o mamão e a laranja numa tigela e come de colher: fica uma delícia."],
+dose:"1 vez de manhã. Como é fruta, pode ser um hábito bom do seu café da manhã.",
+dica:"Não coe a laranja! O povo coa achando que fica mais fino, mas aí joga fora justamente o bagaço, que é a fibra que faz o serviço.",
+cuidado:"Quem está com a barriga solta evita, porque o mamão solta mais ainda. Quem cuida do diabetes entra com moderação, que fruta também conta na dieta, e o médico é quem calibra a quantidade.",
+medico:"Prisão de ventre que não cede com fruta e água por vários dias, ou que vem com dor e inchaço na barriga, é caso de médico — não é para insistir só na receita.",
+alertas:["diabetes"]});
+
+R.push({p:9,id:"agua-fibra",nome:"Água morna em jejum com linhaça ou aveia",sub:"fibra com água — par inseparável",tipo:"Alimento e bebida",mom:["manha"],ico:"🥣",
+uso:"Se fosse para escolher uma só para prisão de ventre, seria esta: o costume mais antigo e mais sensato que existe. Um copo de água morna em jejum acorda o intestino, e uma colher de fibra dá corpo e amolece. É das mais seguras do manual inteiro. A fibra da linhaça e da aveia, misturada com água, forma uma espécie de gel macio que ajuda tudo a escorregar. Mas há um segredo que os antigos sabiam: fibra SEM água faz o contrário — prende mais em vez de soltar. Por isso a água vem sempre junto, e forte; sem ela, a fibra vira uma pelota seca lá dentro.",
+ing:["1 copo de água morna (uns 200 ml), daquela que dá para beber sem queimar a boca","1 colher de sopa de linhaça, de preferência moída na hora, OU 1 a 2 colheres de aveia em flocos","Mais 1 copo de água para beber depois"],
+passos:["Ao acordar, em jejum, beba o copo de água morna devagar.","Misture a colher de fibra num copo de água, ou num mingau ralinho, ou no iogurte.","Tome logo, antes que a linhaça engrosse demais no copo.","Depois, beba mais um copo de água pura — isso é importante, a fibra pede água para trabalhar.","Ao longo do dia, deixe a garrafinha de água por perto e vá bebendo."],
+dose:"1 colher de fibra por dia, de manhã, e só. Não adianta caprichar na fibra achando que solta mais: mais fibra sem mais água faz justamente o contrário e prende. A linhaça moída, use logo, porque moída perde a graça rápido.",
+dica:"Grave isto: água e fibra são um par inseparável. Fibra sozinha, seca, faz o oposto do que você quer. Sempre a água junto e mais água depois.",
+cuidado:"Quem tem o intestino estreito, quem já teve travamento (obstrução) ou quem tem dificuldade de engolir conversa com o médico antes — fibra em intestino estreito pode entupir em vez de ajudar. Quem quase não bebe água no dia, não carregue na fibra de jeito nenhum. Para quem toma muitos comprimidos: a fibra atrapalha o remédio a ser absorvido se tomada no mesmo horário — separe a fibra do remédio por uma ou duas horas. E a linhaça em muita quantidade tem uma gordura que afina um pouquinho o sangue: quem toma anticoagulante (varfarina) não vire montanha de linhaça sem falar com o médico — 1 colher está de bom tamanho.",
+medico:"Se a barriga inchar muito, doer forte ou parar de soltar até os gases, pare na hora e procure o médico: pode ser sinal de que travou.",
+alertas:["anticoag"]});
+
+R.push({p:9,id:"sene",nome:"Chá de folha de sene",sub:"só quando o intestino travou de vez",tipo:"Chá",mom:["noite"],ico:"⚠️",
+uso:"Preste muita atenção nesta, porque é a que mais pede respeito do manual inteiro. O sene é o soltador de planta mais forte que a tradição usa: ele não ajuda com jeitinho, ele empurra o intestino a se mexer. Serve só para um travamento pontual, quando a ameixa, o mamão e a fibra já tentaram e não deram conta. Não é chazinho de tarde para relaxar, de jeito nenhum. Usou dois, três dias e resolveu — parou. É o último recurso, nunca o primeiro. E justamente por ser forte, pede mão curta: a folha certa basta, sem exagero.",
+ing:["1 colher de chá de folhas secas de sene","1 xícara de água (uns 200 ml)"],
+passos:["Ferva a água e desligue o fogo.","Só então junte a folha de sene e tampe — não ferva a folha junto, que fervendo ela extrai forte demais.","Deixe abafado de 5 a 10 minutos.","Coe e tome à noite.","O efeito costuma vir de 8 a 12 horas depois, na manhã seguinte — por isso, à noite."],
+dose:"1 xícara à noite, e SÓ por poucos dias seguidos — no máximo uns 3 dias, e nunca passando de uma a duas semanas, de jeito nenhum. Nunca faça disso hábito de todo dia: o intestino vicia no sene e fica preguiçoso; aí você fica dependente e piora de vez. Se depois de 2 ou 3 dias não resolveu, é médico — não é aumentar a dose.",
+dica:"Esse é o único do manual que tem data para acabar: destravou, acabou o sene. Guarde a folha para outra emergência, mas não transforme em chazinho de rotina.",
+cuidado:"Alerta grande: NÃO use se estiver grávida (ainda mais nos primeiros meses, quando pode estimular contração), se estiver amamentando, se for criança pequena, se a dor de barriga for de causa que você não sabe qual é, se tiver doença inflamatória do intestino, se já teve travamento (obstrução), apendicite, ou se estiver muito desidratado. Prisão de ventre de sempre, crônica, não se resolve com sene — se resolve com médico. E a interação séria para quem toma remédio: o sene faz o corpo perder potássio. Isso é perigoso para quem toma remédio de pressão do tipo diurético (o comprimido de fazer xixi) e, principalmente, para quem toma remédio de coração como a digoxina — potássio baixo pode deixar o remédio de coração tóxico. Quem toma diurético, remédio de coração ou corticoide NÃO usa sene sem falar com o médico primeiro. E nunca junto de outro soltador.",
+medico:"Cólica forte, sangue nas fezes ou intestino que não responde de jeito nenhum: pare o sene e procure o médico. Se der tontura, moleza ou coração batendo esquisito depois de usar, procure atendimento na hora, que pode ser o potássio baixo.",
+alertas:["gravida","crianca","pressao"]});
+
+R.push({p:9,id:"banana-maca",nome:"Banana com maçã raspada",sub:"para segurar a barriga solta",tipo:"Alimento e bebida",mom:["qualquer"],ico:"🍌",
+uso:"Agora a mão trocada — para quando a barriga desanda em vez de travar. Toda avó mandava banana com maçã raspada para segurar a barriga solta leve: dupla velha de casa de interior, dada a criança e a gente grande. Serve para aquela diarreia branda, de um dia ruim — não para coisa forte, que coisa forte é médico. A maçã, ralada e deixada escurecer um pouquinho no ar, solta a pectina, uma fibra macia que dá liga ao que está muito solto. A banana, bem madura, entra com fibra também e com um docinho que dá força ao corpo cansado. Mas atenção, que isso vale mais que a receita: na barriga solta o mais importante não é prender — é repor o líquido que você está perdendo.",
+ing:["1 maçã, de preferência com casca lavada","1 banana bem madura","Um ralador, ou só um garfo para amassar","Soro caseiro (veja a dica)"],
+passos:["Rale a maçã num pratinho e deixe uns minutos no ar, até escurecer um pouquinho — é aí que a pectina aparece.","Amasse a banana madura com o garfo.","Misture as duas e coma devagar, de colher.","Ao longo do dia, vá tomando o soro caseiro em goles pequenos para repor o líquido — essa parte é a mais importante."],
+dose:"Pode comer umas 2 a 3 vezes ao dia enquanto a barriga estiver mole, sempre acompanhado de bastante líquido em goles. Passou a diarreia, volte a comer normal.",
+dica:"Deixe a maçã ralada descansar no ar antes de comer: ralar e comer na hora não rende o mesmo. SORO CASEIRO: 1 litro de água fervida e já morna, 1 colher de chá bem rasa de sal e 2 colheres de sopa de açúcar. Mexa bem e vá tomando aos golinhos. Isso segura mais o idoso do que qualquer receita de ‘prender’.",
+cuidado:"Quem cuida do diabetes vai com moderação, porque banana madura e maçã são docinhas, e o médico é quem ajusta. Mas o aviso maior não é da comida — é da diarreia mesmo: no idoso, a barriga solta desidrata rápido, e desidratação é coisa de assustar.",
+medico:"Se a diarreia não passar em poucos dias, se vier com febre, com dor forte, com sangue nas fezes, com vômito que não para, ou se der moleza, tontura, boca seca, xixi escuro e pouco: não fique esperando a receita fazer efeito — procure o médico ou o pronto-socorro. Repor o líquido é o mais importante de tudo, e às vezes só o médico consegue fazer isso direito.",
+alertas:["diabetes"]});
+
+/* ===== PARTE 10 ===== */
+P.push({n:10,e:"🩹",t:"Cuidados de fora — pele, ferida, queimadura e olhos",
+intro:"Aqui o cuidado é POR FORA, na pele mesmo: compressa, banho de assento, o gel da folha, um pouquinho de mel num arranhão. A casa de interior tinha a farmácia no quintal e o pé de babosa na janela. Nada desta parte se come nem se bebe, e nada toma o lugar do que o seu médico manda — é sempre junto, nunca no lugar. E a regra de ouro é a água MORNA, medida no cotovelo, que não queima: pele de idoso e de quem tem açúcar queima fácil, e às vezes nem sente."});
+
+R.push({p:10,id:"babosa",nome:"Babosa na pele",sub:"queimadura leve, pele ressecada e cabelo",tipo:"Uso por fora",mom:["qualquer"],ico:"🪴",
+uso:"Das mais antigas: o pé de babosa ao lado da porta, e a gente raspando o gel de dentro da folha. Passava-se na pele ressecada, na queimadura de sol de um dia de roça, num arranhãozinho — e ainda no cabelo, para dar brilho. É costume de pele, por fora: não é de tomar. A babosa (aloe vera) tem por dentro um gel transparente cheio de água que a pele ‘bebe’ — por isso dá aquela sensação de alívio. Sem promessa de cura nenhuma: é o refresco da tradição.",
+ing:["1 folha carnuda de babosa (aloe vera)","Uma faca limpa","Uma colher"],
+passos:["Lave bem a folha em água corrente.","Corte a folha e deixe escorrer uns minutinhos o sumo AMARELO da beirada — esse amarelo você joga fora, porque é ele que irrita a pele e que de jeito nenhum se põe na boca.","Abra a folha ao meio e raspe com a colher só o GEL TRANSPARENTE de dentro.","Passe uma camada fininha do gel na pele já lavada. No cabelo, espalhe no comprimento e depois enxágue bem."],
+dose:"Passe 1 ou 2 vezes ao dia na região, por poucos dias. Se não melhorar em uns 3 ou 4 dias, pare. Não é para usar semanas seguidas sem precisar.",
+dica:"Antes de passar de verdade, faça um teste no antebraço e espere umas horinhas: se coçar ou avermelhar, não use. E a folha que você cortou guarda na geladeira, que ela aguenta uns dias.",
+cuidado:"Fica de fora quem já teve alergia à babosa ou à planta, e pele com ferida grande, aberta ou já infeccionada. Diabético com ferida no pé NÃO improvisa em casa: esse vai direto ao médico. Por fora, a babosa quase não mexe com remédio, mas o alerta forte é este: babosa por DENTRO (aquele látex amarelo) é laxante forte, dá cólica, e quem toma remédio de pressão, de coração, diurético ou digoxina não pode tomar babosa por dentro, porque baixa demais o potássio. Na pele, tranquilo.",
+medico:"Se a queimadura for grande, com bolha grande, no rosto, na mão ou na junta, ou se a ferida inchar, esquentar, sair pus ou vier febre, procure o médico já.",
+alertas:["alergia","diabetes","pressao"]});
+
+R.push({p:10,id:"camomila-olhos",nome:"Compressa morna de camomila",sub:"para os olhos cansados",tipo:"Uso por fora",mom:["noite"],ico:"👁️",
+uso:"No tempo antigo, depois de um dia puxado, a gente se deitava com uma compressa morna de camomila sobre os olhos para descansar a vista — o olho meio inchado da manhã, o olho cansado da noite. É compressa por fora, no olho FECHADO — nunca, nunca pingar dentro do olho. A camomila sempre teve fama de acalmar, e o morno relaxa: é só descanso, um carinho na vista, não é remédio de olho.",
+ing:["1 xícara de água fervida","1 colher de flores de camomila (ou 1 sachê)","Gaze ou um pano bem limpo","Uma xícara limpa"],
+passos:["Ferva a água, desligue e ponha a camomila. Tampe e deixe abafado uns 5 a 10 minutos.","COE muito bem, tirando toda partícula — o olho é delicado e não pode receber nenhuma sujeirinha.","Deixe amornar até ficar morno para frio, nunca quente.","Molhe a gaze ou o pano limpo, torça, deite, feche os olhos e pouse a compressa por uns 10 minutos.","Use uma gaze separada para cada olho, para não passar sujeira de um para o outro."],
+dose:"1 vez ao dia, quando o olho está cansado, uns 10 minutinhos. Não é para repetir várias vezes ao dia nem por muitos dias seguidos.",
+dica:"Faça o líquido na hora e use gaze descartável — não guarde de um dia para o outro, que contamina. E um pano para cada olho, sem dividir.",
+cuidado:"Fica de fora quem tem alergia a camomila, arnica, calêndula ou margarida (é tudo da mesma família), e quem já está com conjuntivite alérgica, porque o pólen da camomila pode piorar. Por fora não mexe com remédio, mas quem usa colírio do médico — de glaucoma, de olho seco — NÃO troca o colírio pela camomila: a compressa é só o descanso, junto, nunca no lugar.",
+medico:"Se o olho ficar vermelho com dor, com pus ou remela amarela, a vista embaçada, incomodado com a luz, ou não melhorar em 1 ou 2 dias, vá ao oftalmologista já. Camomila não trata infecção de olho.",
+alertas:["alergia"]});
+
+R.push({p:10,id:"calendula",nome:"Calêndula",sub:"para pele irritada e vermelhidão",tipo:"Uso por fora",mom:["qualquer"],ico:"🌼",
+uso:"A calêndula é aquela florzinha alaranjada que a casa usava, há tempos, em compressa e em pomada caseira: pele irritada, aquela vermelhidão, a assadura que incomoda, a pele ressecada. É uso por fora, na pele mesmo. A flor tem substâncias que ajudam a acalmar a irritação da pele — por isso os antigos usavam em pele vermelha, assada, incomodada. Ela acalma o que está inflamadinho por fora. É o cuidado da tradição, sem promessa de cura.",
+ing:["1 colher de flores secas de calêndula","1 xícara de água fervida","Gaze ou pano limpo","(Ou uma pomada de calêndula pronta, dessas de farmácia)"],
+passos:["Ferva a água, desligue, jogue as flores e tampe por uns 10 minutos.","Coe bem e deixe amornar.","Molhe a gaze e aplique morna na pele irritada por uns minutinhos; depois deixe secar.","Se for a pomada pronta, passe uma camada fina na pele já limpa."],
+dose:"1 ou 2 vezes ao dia na região, por poucos dias, até a pele acalmar. Se não melhorar em alguns dias, pare.",
+dica:"Quem tem pele sensível faz um teste no braço antes de espalhar. E a pele deve estar sempre limpa e sequinha antes de aplicar.",
+cuidado:"Fica de fora quem é alérgico a camomila, arnica ou margarida (a mesma família), e grávida evita usar sem a orientação do médico. Pele com ferida aberta grande ou infeccionada também não é caso de compressa. Por fora quase não mexe com remédio de idoso, mas não use no lugar da pomada que o dermatologista passou — junto, se o médico deixar.",
+medico:"Se a pele inchar, esquentar, sair pus, criar bolha, se a irritação se espalhar ou vier febre, procure o médico. E mancha na pele que muda de cor ou cresce é caso de médico, não de compressa nenhuma.",
+alertas:["alergia","gravida"]});
+
+R.push({p:10,id:"banho-assento",nome:"Banho de assento morno",sub:"malva ou barbatimão, para higiene e incômodo",tipo:"Uso por fora",mom:["noite"],ico:"🛁",
+uso:"Banho de assento morno é costume bem antigo para dar alívio e higiene na região íntima — depois de um incômodo, aquela ardência ou coceira leve, a hemorroida judiando. A avó usava a malva, que amacia, e a casca de barbatimão, que os antigos usavam para ‘firmar’ a pele. O banho morno alivia o incômodo e limpa a região. É higiene e alívio da tradição, não é remédio de hemorroida.",
+ing:["1 a 2 colheres de folha de malva OU de casca de barbatimão","1 a 2 litros de água","Uma bacia bem limpa"],
+passos:["Ferva a água com a planta por uns 10 minutos.","Desligue, tampe e COE bem.","Despeje na bacia limpa e espere ficar MORNO, nunca quente — teste com o punho ou o cotovelo.","Sente na bacia por uns 10 a 15 minutos e seque bem a região depois."],
+dose:"1 vez ao dia, morno, uns 10 a 15 minutos, por poucos dias (uns 3 a 5 dias). Não é para virar hábito de todo dia sem precisar.",
+dica:"Sempre água MORNA, testada no punho ou no cotovelo: a pele de idoso e de quem tem variz não gosta de água quente. E o barbatimão é só de fora — não beba o chá, que o tanino em excesso pesa no estômago e no fígado.",
+cuidado:"O barbatimão por DENTRO é contraindicado para grávida, para quem amamenta, para quem tem problema de coração, fígado ou rim, e para menores de 18. Evite se tiver alergia a caju ou aroeira (a mesma família). Diabético com ferida na região não improvisa em casa. Por fora quase não mexe com remédio, mas o cuidado é a temperatura para quem tem diabetes ou perda de sensibilidade (não sente bem o calor e queima) e para quem tem variz — morno sempre. E não toma o lugar da pomada ou do remédio que o médico passou.",
+medico:"Se houver sangramento, dor forte, um caroço que cresce, corrimento com cheiro ruim, febre ou incômodo que não passa em poucos dias, procure o médico já.",
+alertas:["diabetes","gravida","alergia"]});
+
+R.push({p:10,id:"mel-ferida",nome:"Mel em ferida pequena e limpa",sub:"só em arranhão ou corte pequeno",tipo:"Uso por fora",mom:["qualquer"],ico:"🍯",
+uso:"Esta é de confiança: passar um pouquinho de mel puro numa feridinha pequena e limpa é costume bem antigo — os antigos diziam que o mel ajuda a pele a se refazer e segura a sujeira. É por fora, num arranhão ou corte pequeno e LIMPO, nunca numa ferida funda. O mel puro tem uma propriedade que dificulta a bactéria e ainda mantém a feridinha úmida, e por isso os antigos usavam para ajudar um arranhão ou cortinho pequeno a se recuperar. É o cuidado do costume numa ferida pequena — não é curativo de ferida grande nem de machucado fundo.",
+ing:["Mel puro, de boa procedência","Gaze limpa","Água limpa ou soro para lavar"],
+passos:["Lave bem as suas mãos primeiro.","Lave a ferida com água limpa ou soro e seque em volta.","Passe uma camada fininha de mel só na feridinha pequena.","Cubra com gaze limpa e troque 1 vez ao dia, lavando de novo antes de repor."],
+dose:"Troque 1 vez ao dia, por poucos dias. Se em 2 ou 3 dias não melhorar ou piorar, pare e procure o posto de saúde.",
+dica:"Mel de verdade, puro — não aquele misturado com açúcar. E só em ferida pequena e limpa: se for funda, grande, ou de mordida de bicho, isso é caso de posto, não de mel.",
+cuidado:"Não improvise em ferida funda, grande, de mordida de animal, ou que já está inchada e com pus. Diabético com ferida no pé NÃO trata em casa: vai direto ao médico, porque ferida de diabético é coisa séria. Por fora o mel quase não mexe com remédio, mas quem cuida do açúcar sabe que mel é doce — aqui ele é usado só na PELE, por fora; não é para chupar.",
+medico:"Se a ferida inchar, esquentar, sair pus, der febre, dor forte ou não melhorar em poucos dias, procure o médico.",
+alertas:["diabetes"]});
+
+/* ===== PARTE 11 ===== */
+P.push({n:11,e:"🏺",t:"A despensa forte dos antigos — o que nunca pode faltar",
+intro:"Na casa de interior havia um cantinho da despensa que nunca podia ficar vazio: um pedaço de gengibre, umas cabeças de alho, um vidrinho de mel, o pau de canela e aquela raiz amarela chamada açafrão-da-terra. Com poucas coisas, atravessava-se o inverno inteiro. Aqui está cada uma, do jeito que os antigos usavam — para assentar o estômago, para encarar o friozinho, para a garganta arranhando. É tradição de cozinha, não é remédio nem cura doença: use no dia a dia, junto com o que o médico manda, nunca no lugar. E um cuidado vale para esta parte inteira: quem toma remédio de afinar o sangue (Marevan, xarelto, aspirina) deve ficar esperto, porque gengibre, alho, açafrão e canela em muita quantidade também afinam o sangue. Fale com o seu médico antes de usar todo dia."});
+
+R.push({p:11,id:"despensa-gengibre",nome:"Gengibre — o mestre da despensa",sub:"o curinga dos antigos",tipo:"Chá",mom:["qualquer"],ico:"🌱",
+uso:"Se havia uma coisa que a mãe nunca deixava faltar, era um pedaço de gengibre guardado: estômago embrulhado, ânsia de vômito, garganta arranhando no tempo frio — era o primeiro que ela pegava. Os antigos raspavam um pedaço e faziam chá para enjoo, para estômago embrulhado e para esquentar quem tinha pegado friagem. Hoje se sabe que o gengibre tem o gingerol, substância que cai bem para náusea e ajuda a digestão a andar. Não cura nada: ele só assenta o estômago e acalma o mal-estar.",
+ing:["3 ou 4 rodelinhas finas de gengibre fresco (com casca, bem lavado)","1 xícara de água","Um fiozinho de mel, se quiser","Umas gotas de limão, se quiser"],
+passos:["Corte 3 ou 4 rodelinhas finas do gengibre fresco, com casca mesmo; só lave bem.","Ferva 1 xícara de água e desligue o fogo.","Jogue as rodelas na água quente, tampe e deixe descansar uns 10 minutos.","Coe. Se quiser, ponha um fiozinho de mel e umas gotas de limão."],
+dose:"1 xícara depois do almoço, quando o estômago estiver embrulhado. No costume não passa de 2 a 3 xícaras no dia, e não é para tomar todo dia sem motivo. Um pedaço do tamanho de um polegar por dia já é mais que suficiente.",
+dica:"Guarde o gengibre inteiro dentro do congelador: dura semanas, e você rala ainda congelado, que rende mais e nem precisa descascar. É esse mesmo gengibre que entra no chá da garganta e no xarope de mel do manual.",
+cuidado:"Quem tem pedra na vesícula vai com muita calma, que o gengibre mexe com ela. Quem sofre de azia ou refluxo forte, se arder, para. Gestante só pouquinho e falando com o médico. E o alerta de ouro: gengibre em quantidade grande afina o sangue — quem toma anticoagulante (o Marevan) ou aspirina precisa falar com o médico antes de usar todo dia. Quem toma remédio de pressão ou de diabetes avise o médico também, pois ele pode empurrar esses números um pouquinho para baixo.",
+medico:"Se o enjoo vier com dor forte na barriga, vômito que não para, febre ou falta de ar, aí não é caso de chazinho — procure o médico na hora.",
+alertas:["vesicula","gastrite","gravida","anticoag","pressao","diabetes"]});
+
+R.push({p:11,id:"despensa-alho",nome:"Alho — o guardião do sangue e do peito",sub:"o costume de cozinha mais antigo",tipo:"Alimento e bebida",mom:["qualquer"],ico:"🧄",
+uso:"O alho é o costume de cozinha mais antigo que existe na casa do brasileiro: não há casa de interior sem uma trança de alho pendurada. Os antigos usavam para ajudar a pressão, para ‘limpar o sangue’ e para encarar resfriado e catarro. Havia até o costume do dente de alho amassado no mel para tosse e garganta. A alicina, que se solta quando se amassa o alho cru, é o que dá o cheiro forte e a fama toda. Mas é costume e é alimento — não é cura de pressão alta.",
+ing:["1 dente de alho cru","1 colher de mel (para o costume da garganta)"],
+passos:["Amasse 1 dente de alho cru e deixe descansar uns 10 minutos — é o tempo de formar a alicina.","Para o costume da garganta: misture o alho amassado em 1 colher de mel e vá tomando aos pouquinhos.","No dia a dia, o mais simples de tudo é usar o alho cru ou levemente refogado na própria comida."],
+dose:"1 a 2 dentes de alho por dia, na comida, é a medida do costume. O mel com alho, quando a garganta pede, 1 colherzinha por vez e só por uns poucos dias.",
+dica:"Alho cru amassado é bem mais forte que o cozido; por isso o costume era amassar e esperar um tiquinho antes de usar. É esse mesmo alho que entra no mel-com-alho da garganta.",
+cuidado:"Quem tem estômago sensível ou gastrite pode sentir queimação com o alho cru: nesse caso é melhor usar na comida cozida. Quem vai fazer cirurgia deve avisar o médico e suspender antes. E o alerta de ouro: o alho também afina o sangue. Junto com anticoagulante (o Marevan) ou aspirina o risco aumenta — fale com o médico antes de usar todo dia em quantidade. Como ele pode ajudar a baixar a pressão, quem toma remédio de pressão avisa o médico para não baixar demais. Alho é tempero, não é remédio de pressão.",
+medico:"Se a sua pressão estiver descontrolada, com dor de cabeça forte, tontura ou vista embaçada, isso é médico, e é agora — não é caso de alho.",
+alertas:["gastrite","anticoag","pressao"]});
+
+R.push({p:11,id:"despensa-curcuma",nome:"Cúrcuma — a raiz dourada",sub:"o açafrão-da-terra",tipo:"Alimento e bebida",mom:["qualquer"],ico:"🟡",
+uso:"Muita gente do interior chama de açafrão-da-terra: é aquela raiz que pinta tudo de amarelo, até o dedo da gente. Na tradição, os antigos usavam para dor nas juntas, para ajudar a digestão de comida pesada e como ‘amiga do fígado’. Cai bem naquele fim de dia em que o corpo está cansado e o almoço não desceu direito. A substância dela chama curcumina. É um tempero de costume, cai bem no dia a dia — mas não é o que trata artrite nem doença de fígado: isso é conversa para o seu doutor.",
+ing:["1 colher de café rasa de cúrcuma (açafrão-da-terra) em pó","1 pitada de pimenta-do-reino","1 xícara de leite (de vaca ou vegetal)","Um fiozinho de mel, se quiser"],
+passos:["Esquente 1 xícara de leite até ficar morno, daquele que dá para beber sem queimar a boca.","Misture 1 colher de café rasa de cúrcuma em pó e uma pitada de pimenta-do-reino — a pimenta ajuda o corpo a aproveitar melhor.","Mexa bem, ponha um fiozinho de mel se quiser, e beba morno: é o famoso ‘leite dourado’.","No dia a dia, o mais fácil é usar a cúrcuma como tempero, no arroz, no feijão e nas carnes."],
+dose:"Como tempero, à vontade na comida. O leite dourado, 1 xícara no fim do dia, mas não todo dia sem parar — de vez em quando, quando o corpo pedir.",
+dica:"Aquela pitadinha de pimenta-do-reino junto faz o corpo aproveitar muito mais a cúrcuma: é um casamento antigo. E é ela o tempero-coringa que dá cor e sabor ao arroz e às carnes.",
+cuidado:"Atenção séria aqui: quem tem pedra na vesícula (cálculo) deve evitar a cúrcuma concentrada, porque ela faz a vesícula se apertar e pode dar cólica. Quem tem úlcera ou gastrite forte também vai com calma. E, como o gengibre e o alho, a cúrcuma em quantidade grande afina o sangue — quem toma anticoagulante fala com o médico. Ela pode baixar um pouco o açúcar do sangue também, então quem é diabético e toma remédio avisa o médico para ajustar. Mel nunca para bebê menor de 1 ano.",
+medico:"Se aparecer dor forte do lado direito da barriga, pele ou olhos amarelados, ou febre, pare tudo e procure o médico — isso pode ser vesícula ou fígado, e não é caso de tempero.",
+alertas:["vesicula","gastrite","anticoag","diabetes","bebe"]});
+
+R.push({p:11,id:"despensa-canela",nome:"Canela — o pau que aquece",sub:"o cheiro de casa de vó",tipo:"Chá",mom:["qualquer"],ico:"🍂",
+uso:"A canela é o cheiro de casa de vó: só de sentir, lembra fogão a lenha e chuva lá fora. Na tradição, ela entrava no chá e no leite para esquentar no frio, ajudar a digestão e acalmar a cólica. Há também um costume mais recente de ligar a canela ao açúcar do sangue, e alguns estudos leves apontam que ela pode mexer um pouquinho nisso. Mas guarde bem: é costume e tempero, não é remédio de diabetes.",
+ing:["1 pau de canela (de preferência a canela-do-ceilão)","1 xícara de água (ou de leite)","Um pouco de mel, se quiser adoçar"],
+passos:["Ponha 1 pau de canela em 1 xícara de água.","Ferva por uns 5 minutos e desligue o fogo.","Deixe descansar tampado uns minutinhos e beba morno. Pode adoçar com pouco mel.","Se preferir, também cai muito bem 1 pau de canela fervido no leite morno."],
+dose:"1 xícara por dia, de preferência com o pau de canela, que é mais suave. Do pó, no máximo meia colher de café por dia — o pó em excesso não é recomendado. Não é para tomar litros nem todo santo dia sem parar.",
+dica:"Prefira o pau de canela ou a canela-do-ceilão. A canela comum, mais barata (a cássia), tem uma substância chamada cumarina que, em muita quantidade, faz mal ao fígado — por isso a medida pequena.",
+cuidado:"Gestantes devem evitar canela em quantidade grande, porque a tradição usava justamente para ‘descer’ a menstruação: ela mexe com o útero. Quem tem problema de fígado vai com muita calma, por causa da cumarina da canela comum. E dois alertas para o idoso: quem cuida do açúcar e toma remédio — a canela pode baixar o açúcar, então quem ajusta a dose é o médico, você não mexe sozinho, para não dar aquela fraqueza de açúcar baixo. E a cumarina, em excesso, pode somar com o anticoagulante: se você toma remédio de afinar o sangue, não exagere e avise o médico.",
+medico:"Se der tontura, suor frio, tremedeira ou confusão, coma logo alguma coisa doce e procure orientação. Açúcar descontrolado é acompanhamento médico, não é canela.",
+alertas:["gravida","figado","diabetes","anticoag"]});
+
+R.push({p:11,id:"despensa-mel",nome:"Mel — o doce que nunca pode faltar",sub:"para fechar a despensa",tipo:"Alimento e bebida",mom:["qualquer"],ico:"🍯",
+uso:"Para fechar a despensa forte, não podia faltar o vidrinho de mel. Em casa, ele ficava guardado num canto escuro do armário e era chamado toda vez que a garganta começava a arranhar ou a tosse aparecia de noite. Serve para adoçar os chás do manual, para acalmar a garganta e para dar um agrado no fim do dia. Os antigos usavam uma colher pura, aos pouquinhos, para assentar a garganta: o mel forra e acalma aquela coceira. Mas não cura gripe nem tosse de doença — é o agrado de sempre.",
+ing:["1 colher de mel puro, de verdade","Umas gotas de limão, se quiser","Um dente de alho amassado, para o costume da garganta (opcional)"],
+passos:["Para a garganta arranhando: pegue 1 colher de mel puro e vá tomando devagarinho, deixando escorregar pela garganta.","Se quiser reforçar, pingue umas gotas de limão em cima da colher de mel.","Para o costume mais forte da garganta, misture o mel com um dente de alho amassado — o mel-com-alho.","Para adoçar, ponha um fiozinho de mel no chá já morno — nunca na água fervendo."],
+dose:"1 colher de sopa por vez, aos pouquinhos, quando a garganta pedir. Umas 2 ou 3 colheres no dia é o bastante. Lembre que mel é doce puro, então nada de exagerar.",
+dica:"Mel de verdade não estraga: dura o ano inteiro guardado num canto escuro. Se endurecer e cristalizar, é sinal de que é bom mesmo — é só pôr o vidro numa vasilha de água morna que ele volta a ficar líquido, sem precisar ferver.",
+cuidado:"Este é o mais importante de todos: mel nunca, jamais, para bebê com menos de 1 ano de idade, porque pode dar uma doença séria. Guarde isso. Quem cuida do açúcar, do diabetes, também vai com muita calma, porque mel é açúcar puro e mexe na glicemia — nesse caso, avise o seu médico e não use no lugar do adoçante sem falar com ele.",
+medico:"Se a tosse ou a dor de garganta vier com febre, falta de ar, ou não passar em poucos dias, aí não é caso de mel — procure o médico.",
+alertas:["bebe","diabetes"]});
+
+/* ============================================================
+   OS 3 PRESENTES (bônus que vêm dentro do app)
+   1. Meu remédio e as receitas   (#presente-remedio)
+   2. A lista da feira dos antigos (#presente-feira)
+   3. O cartão da geladeira        (#presente-geladeira)
+   ============================================================ */
+
+/* ---------- Presente 1: o que cada remédio/condição pede ---------- */
+const REMEDIO_REGRAS=[
+  ["💊","Nunca troque o remédio pelo chá.","O chá anda junto com o que o médico receitou. Não pare, não diminua e não pule remédio por conta própria."],
+  ["☝️","Um chá novo de cada vez.","Comece uma receita só, por alguns dias, e repare como o corpo responde. Se der certo, aí sim experimente outra."],
+  ["⏰","Separe o chá do comprimido.","Deixe de 1 a 2 horas entre a xícara e o remédio, para um não atrapalhar o outro."],
+  ["🩺","Leve a sua lista ao médico.","No fim deste presente tem uma folha pronta para imprimir e mostrar na consulta."]
+];
+const REMEDIO_TEXTO={
+  anticoag:{
+    o:"Varfarina (Marevan), AAS, clopidogrel e outros remédios que “afinam o sangue”.",
+    p:"Gengibre, alho, cúrcuma, canela e algumas outras receitas também afinam um pouco o sangue e podem somar com o remédio. E as folhas verdes, como a couve, têm vitamina K, que mexe no efeito da varfarina.",
+    f:"Mostre ao médico as receitas que quer usar antes de começar. Mantenha sempre a mesma quantidade de folha verde no dia a dia, sem exagerar numa semana e sumir na outra. Mancha roxa sem motivo ou sangramento na gengiva: pare e avise o médico."
+  },
+  diabetes:{
+    o:"Quem tem diabetes ou cuida do açúcar, com ou sem remédio.",
+    p:"Mel, ameixa e frutas docinhas são açúcar e entram na conta do dia. Canela, folha de amora e água de quiabo mexem um pouco no açúcar do sangue.",
+    f:"Continue medindo o açúcar em casa como o médico pediu. Prefira as receitas sem mel ou tire o mel delas. Se o açúcar baixar ou subir fora do normal, pare a receita nova e avise o médico. Compressa quente: teste a temperatura no braço, porque quem tem diabetes pode se queimar sem sentir."
+  },
+  pressao:{
+    o:"Remédio de pressão, diurético (remédio de urinar) ou remédio do coração.",
+    p:"Hibisco, capim-santo e os chás que fazem urinar (cavalinha, chapéu-de-couro) podem baixar a pressão além da conta junto com o remédio. Café forte e gengibre em quantidade podem fazer o contrário.",
+    f:"Se puder, meça a pressão nos primeiros dias de uma receita nova. Tontura ao levantar, fraqueza ou vista escurecendo: pare a receita e avise o médico."
+  },
+  sedativo:{
+    o:"Calmante, remédio para dormir ou remédio de tarja preta.",
+    p:"Camomila, erva-cidreira, maracujá, mulungu e capim-santo também acalmam. Junto com o remédio, o efeito soma: sono demais, tontura e risco de queda, principalmente à noite.",
+    f:"Converse com o médico antes. Deixe de 1 a 2 horas entre o chá e o comprimido. Levante da cama devagar e com luz acesa."
+  },
+  tireoide:{
+    o:"Hipotireoidismo, hipertireoidismo ou remédio de tireoide (levotiroxina, Puran e outros).",
+    p:"A erva-cidreira (melissa) pode mexer na tireoide e atrapalhar o remédio. Couve crua em grande quantidade também pede atenção.",
+    f:"Tome o remédio da tireoide sozinho, em jejum, com água, como o médico mandou. Deixe os chás para bem depois. Antes de fazer da cidreira um hábito, pergunte ao médico."
+  },
+  gravida:{
+    o:"Grávidas e mulheres que estão amamentando.",
+    p:"Muitas ervas não combinam com a gravidez ou passam para o leite. Algumas, como a espinheira-santa, podem até diminuir o leite.",
+    f:"Nesta fase, nenhuma receita por conta própria: pergunte ao médico ou à parteira antes, mesmo as que parecem mais mansas."
+  },
+  vesicula:{
+    o:"Quem tem pedra na vesícula ou problema nas vias da bile.",
+    p:"Boldo, gengibre, cúrcuma (açafrão-da-terra) e dente-de-leão mexem com a bile e podem provocar cólica.",
+    f:"Deixe essas de lado. Se aparecer dor forte do lado direito da barriga, embaixo das costelas, procure atendimento."
+  },
+  gastrite:{
+    o:"Gastrite, úlcera, azia ou refluxo.",
+    p:"Limão em jejum, gengibre, alho, cebola crua e até a hortelã podem piorar a queimação em quem já tem o estômago sensível.",
+    f:"Dilua mais, use menos ou pule essas. Para a queimação, a tradição usa a espinheira-santa, sempre junto com o tratamento que o médico passou."
+  },
+  figado:{
+    o:"Quem tem algum problema de fígado.",
+    p:"Boldo, guaco, cúrcuma e canela em quantidade passam pelo fígado e podem pesar.",
+    f:"Evite essas e mostre ao médico qualquer outra receita que queira tomar todo dia."
+  },
+  rim:{
+    o:"Quem tem coração ou rim com ordem de tomar pouco líquido.",
+    p:"Chá, suco e água das receitas também contam no líquido do dia. E os chás que fazem urinar mexem com o rim e com os sais do corpo.",
+    f:"Some as xícaras na conta de líquido que o médico liberou. Inchaço que aumenta ou falta de ar: procure atendimento."
+  }
+};
+
+/* ---------- Presente 2: a lista da feira ---------- */
+/* [emoji, nome, onde achar/observação, palavras para contar em quantas receitas aparece] */
+const FEIRA=[
+  {t:"Da feira e do hortifrúti",e:"🧺",itens:[
+    ["🍋","Limão","galego, taiti ou siciliano — o que tiver","limao"],
+    ["🫚","Gengibre fresco","firme e de casca lisinha","gengibre"],
+    ["🧅","Cebola","","cebola"],
+    ["🧄","Alho","","\\balho"],
+    ["🌿","Hortelã fresca","ou um vasinho na janela","hortela"],
+    ["🥬","Couve","","couve"],
+    ["🥒","Pepino","","pepino"],
+    ["🍆","Berinjela","","berinjela"],
+    ["🍊","Mamão e laranja","","mamao|laranja"],
+    ["🍌","Banana e maçã","","banana|\\bmaca\\b"]
+  ]},
+  {t:"Da casa de ervas ou do mercado",e:"🍂",itens:[
+    ["🌼","Camomila","flor seca a granel ou em sachê","camomila"],
+    ["🍃","Erva-cidreira (melissa)","","cidreira"],
+    ["🌾","Capim-santo","na feira, ou plante um pé","capim"],
+    ["🌱","Erva-doce (funcho)","as sementinhas","erva-doce|funcho"],
+    ["🌿","Boldo","folha fresca ou seca","boldo"],
+    ["🛡️","Espinheira-santa","só em lugar de confiança","espinheira"],
+    ["🍂","Folha de louro","","louro"],
+    ["🌺","Hibisco","flor seca","hibisco"]
+  ]},
+  {t:"Da despensa",e:"🏺",itens:[
+    ["🍯","Mel puro","de produtor ou marca de confiança","\\bmel\\b"],
+    ["🪵","Canela","em pau e em pó","canela"],
+    ["🟡","Cúrcuma (açafrão-da-terra)","em pó","curcuma|acafrao"],
+    ["🌰","Noz-moscada","inteira, para ralar só uma raspinha","noz-moscada"],
+    ["⚫","Pimenta-do-reino","moída","pimenta-do-reino"],
+    ["🫐","Ameixa preta seca","sem caroço","ameixa"],
+    ["🥣","Aveia ou linhaça","","aveia|linhaca"],
+    ["🥛","Leite","de vaca, sem lactose ou vegetal","\\bleite\\b"],
+    ["🧂","Sal grosso","","sal grosso"]
+  ]},
+  {t:"Para ter na cozinha",e:"🫖",itens:[
+    ["🫙","Pote de vidro com tampa","para xarope e erva seca",""],
+    ["🍽️","Pires ou tampinha","para abafar o chá",""],
+    ["🫖","Coador de pano ou peneirinha","",""],
+    ["🧻","Pano ou toalha pequena","para as compressas",""],
+    ["🧦","Um par de meias","para a folha de louro no pé",""]
+  ]}
+];
+const FEIRA_DICAS=[
+  ["🫚","Gengibre","Escolha o firme, pesado e de casca lisinha. Guarde na gaveta de verduras da geladeira: dura umas 3 semanas."],
+  ["🍂","Erva seca","Pote de vidro bem fechado, longe da luz e do calor do fogão. Erva sem cheiro é erva sem força: quando o cheiro sumir, troque."],
+  ["🌿","Folha fresca","Lave só na hora de usar. Para guardar, enrole num pano úmido e ponha na geladeira: aguenta 2 ou 3 dias."],
+  ["🍯","Mel","Desconfie de mel muito barato. Não vai à geladeira e não deve ferver: o calor forte estraga o mel."],
+  ["🛡️","Espinheira-santa","Tem folha parecida vendida como se fosse ela. Compre em casa de ervas ou farmácia de confiança."]
+];
+const VASO=[
+  ["🌿","Hortelã","Gosta de terra sempre úmida e de meia-sombra. Esparrama: melhor num vaso só dela."],
+  ["🌾","Capim-santo","Quer sol. Cresce em touceira e aguenta bem o calor."],
+  ["🍃","Erva-cidreira","Sol da manhã e rega quando a terra secar por cima."],
+  ["🌱","Boldo-da-terra","Muito resistente: sol e pouca água. Vai bem até em vaso pequeno."],
+  ["🪴","Babosa","Sol e pouquíssima água. Regue só quando a terra estiver bem seca."]
+];
+
+/* ---------- Presente 3: o cartão da geladeira ---------- */
+/* [id da receita, quando, como (curto), quanto, atenção principal] */
+const GELADEIRA=[
+  {t:"🌅 De manhã",itens:[
+    ["agua-limao","Em jejum","Meio limão espremido num copo de água morna. Depois, bocheche com água.","1 copo","Azia ou gastrite: dilua mais ou pule."],
+    ["cha-gengibre-manha","De manhã","2 ou 3 rodelas de gengibre na água que acabou de ferver. Tampe por 5 a 10 minutos.","1 xícara (máximo 2 a 3 no dia)","Vesícula, gastrite ou anticoagulante: pergunte ao médico."],
+    ["ameixa","Em jejum","4 ou 5 ameixas de molho num copo de água à noite. De manhã, coma e beba a água.","4 a 5 ameixas","Diabetes: conta no açúcar do dia. Diarreia: pule."]
+  ]},
+  {t:"☀️ Depois do almoço",itens:[
+    ["boldo","Depois da comida pesada","1 folha na água que acabou de ferver (fogo desligado). Tampe por 5 a 10 minutos.","1 xícara, só quando precisar","Grávida, vesícula ou fígado: não."],
+    ["hortela","Depois das refeições","6 a 8 folhinhas amassadas. Água quente por cima e tampe por 5 minutos.","1 a 2 xícaras no dia","Refluxo: pode piorar. Prefira a espinheira."],
+    ["erva-doce","Depois das refeições","1 colher de chá das sementes amassadas. Tampe por 10 minutos.","1 xícara, até 2 a 3 no dia","Grávida: não em quantidade."],
+    ["espinheira","Meia hora antes de comer","1 colher de sopa da folha seca. Tampe por 10 minutos.","1 xícara, por alguns dias","Grávida, amamentando ou criança: não."]
+  ]},
+  {t:"🌙 À noite",itens:[
+    ["camomila","Depois do jantar","1 colher de sopa das flores. Tampe por 5 a 10 minutos.","1 xícara","Alergia, anticoagulante ou calmante: fale com o médico."],
+    ["capim-santo","Depois do jantar","3 ou 4 folhas picadas. Água quente por cima e tampe por 5 minutos.","1 xícara","Remédio de pressão ou pressão baixa: pode baixar demais."],
+    ["leite-mel","Antes de deitar","Leite morno, 1 colher de chá de mel e uma raspinha de noz-moscada.","1 copo","Mel nunca para bebê. Diabetes: o mel conta."]
+  ]},
+  {t:"🩹 Quando precisar",itens:[
+    ["compressa-gengibre","Junta ou lombar doendo","Gengibre ralado fervido 10 minutos em 1 litro de água. Pano morno em cima da dor.","15 a 20 minutos, 1 a 2 vezes no dia","Teste no braço antes. Diabetes: cuidado para não queimar."],
+    ["xarope-limao-gengibre","Gripe e garganta","Gengibre fervido 5 minutos em meia xícara de água. Amornou: 3 colheres de mel e meio limão.","1 a 2 colheres, até 3 vezes no dia","Bebê não. Diabetes ou anticoagulante: fale com o médico."]
+  ]}
+];
+
+/* ---------- telas dos presentes ---------- */
+function htmlPresentesAtalho(){
+  return `<div class="wrap"><section class="bloco-pag" id="presentes">
+    <h2 class="sec-tit">🎁 Seus 3 presentes</h2>
+    <p class="sec-sub">Vieram junto com o manual. Toque para abrir.</p>
+    <div class="presentes-grade">
+      <a class="presente-atalho" href="#presente-remedio"><span class="e">💊</span><span><small>Presente 1</small><b>Meu remédio e as receitas</b>O que cada remédio pede de cuidado, e uma folha pronta para levar ao médico.</span></a>
+      <a class="presente-atalho" href="#presente-feira"><span class="e">🧺</span><span><small>Presente 2</small><b>A lista da feira dos antigos</b>Tudo o que comprar, onde achar, como guardar e o que plantar no vaso.</span></a>
+      <a class="presente-atalho" href="#presente-geladeira"><span class="e">🧲</span><span><small>Presente 3</small><b>O cartão da geladeira</b>As 12 receitas mais usadas numa folha só, para imprimir e deixar na cozinha.</span></a>
+    </div>
+  </section></div>`;
+}
+function presenteCab(n,e,t,p){
+  return `<div class="presente-cab"><span class="emo">${e}</span><div class="rot">🎁 Presente ${n}</div><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`;
+}
+function htmlPresenteRemedio(){
+  const regras=REMEDIO_REGRAS.map(r=>`<li><span class="ic">${r[0]}</span><span><b>${esc(r[1])}</b> ${esc(r[2])}</span></li>`).join('');
+  const conds=PERFIL_OPCOES.map(([k,rot])=>{
+    const tx=REMEDIO_TEXTO[k]; if(!tx) return '';
+    const recs=R.filter(r=>r.alertas.includes(k));
+    const links=recs.map(r=>`<a href="#r-${r.id}" data-abrir="${r.id}">${r.ico} ${esc(r.nome)}</a>`).join('');
+    return `<details class="cond" data-cond="${k}">
+      <summary><span class="cond-tit">${esc(rot)}</span><span class="cond-n">${recs.length} receitas</span><span class="chevron">▼</span></summary>
+      <div class="cond-corpo">
+        <p class="cond-quem">${esc(tx.o)}</p>
+        <div class="bl"><h4>Por que pede cuidado</h4><p>${esc(tx.p)}</p></div>
+        <div class="bl"><h4>O que fazer</h4><p>${esc(tx.f)}</p></div>
+        <div class="bl"><h4>Receitas do manual com aviso para isso</h4><div class="cond-links">${links||'<span>Nenhuma receita do manual tem aviso específico para isso.</span>'}</div></div>
+      </div>
+    </details>`;
+  }).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-remedio">
+    ${presenteCab(1,"💊","Meu remédio e as receitas","Quem toma remédio todo dia precisa saber quais receitas pedem conversa com o médico antes. Aqui está tudo separado por remédio e por condição, com a folha pronta para levar à consulta.")}
+    <div class="card" style="margin-top:12px"><h3 class="mini-tit">As 4 regras de ouro</h3><ul class="lista-avisos">${regras}</ul></div>
+    <h3 class="mini-tit" style="margin-top:22px">Ache o seu caso</h3>
+    <p class="sec-sub">Os que você marcou no seu perfil de cuidado já aparecem abertos.</p>
+    <div class="conds">${conds}</div>
+    <div class="card folha-medico" id="folhaMedico" style="margin-top:22px"></div>
+  </section></div>`;
+}
+function htmlFolhaMedico(){
+  const favs=R.filter(r=>fav.has(r.id));
+  const perf=PERFIL_OPCOES.filter(o=>perfil.has(o[0])).map(o=>esc(o[1])).join(' · ');
+  const linhas=favs.map(r=>{
+    const al=r.alertas.map(a=>ALERTAS[a]);
+    return `<tr><td><b>${r.ico} ${esc(r.nome)}</b><small>${esc(r.dose.match(/^[^.]*\.?/)[0])}</small></td><td>${al.map(a=>a.i).join(' ')||'—'}</td><td class="ok-col">☐ pode &nbsp; ☐ não</td></tr>`;
+  }).join('');
+  return `<h3 class="mini-tit">🩺 A folha para levar ao médico</h3>
+    <p class="sec-sub no-print">Ela é montada sozinha com as receitas que você marcou com ☆ e com o seu perfil de cuidado. Imprima ou mostre a tela na consulta.</p>
+    <div class="fm-papel">
+      <p class="fm-cab"><b>Doutor(a), estas são as receitas caseiras que quero usar. Posso?</b></p>
+      <p class="fm-perfil"><b>Meu cuidado:</b> ${perf||'<span class="fm-vazio">nada marcado no perfil</span>'}</p>
+      <p class="fm-perfil"><b>Meus remédios:</b></p>
+      <div class="fm-linhas" style="height:56px;margin-bottom:6px"></div>
+      ${favs.length?`<table class="fm-tab"><thead><tr><th>Receita e quanto tomar</th><th>Avisos</th><th>O médico diz</th></tr></thead><tbody>${linhas}</tbody></table>`
+        :`<p class="fm-vazio">Você ainda não marcou nenhuma receita. Toque na estrelinha ☆ das receitas que quer usar e elas aparecem aqui.</p>`}
+      <p class="fm-perfil" style="margin-top:12px"><b>Anotações do médico:</b></p>
+      <div class="fm-linhas"></div>
+    </div>
+    <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-verde" data-imprimir="presente-remedio">🖨️ Imprimir a folha</button>
+      <a class="btn btn-claro" href="#receitas">☆ Escolher receitas</a>
+    </div>`;
+}
+function feiraConta(chave){
+  if(!chave) return 0;
+  const rx=new RegExp(chave);
+  return R.filter(r=>rx.test(norm(r.nome+' '+r.ing.join(' ')))).length;
+}
+function htmlPresenteFeira(){
+  const grupos=FEIRA.map((g,gi)=>`<div class="feira-grupo"><h3 class="mini-tit">${g.e} ${esc(g.t)}</h3><ul class="feira">${
+    g.itens.map((it,ii)=>{const k=gi+'-'+ii,n=feiraConta(it[3]);
+      return `<li><label><input type="checkbox" data-feira="${k}"><span class="fe">${it[0]}</span><span class="ft"><b>${esc(it[1])}</b>${it[2]?`<small>${esc(it[2])}</small>`:''}</span>${n?`<span class="fn">em ${n} ${n===1?'receita':'receitas'}</span>`:''}</label></li>`;}).join('')
+  }</ul></div>`).join('');
+  const dicas=FEIRA_DICAS.map(d=>`<li><span class="ic">${d[0]}</span><span><b>${esc(d[1])}.</b> ${esc(d[2])}</span></li>`).join('');
+  const vaso=VASO.map(d=>`<li><span class="ic">${d[0]}</span><span><b>${esc(d[1])}.</b> ${esc(d[2])}</span></li>`).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-feira">
+    ${presenteCab(2,"🧺","A lista da feira dos antigos","Tudo o que as receitas do manual pedem, separado por onde comprar. Leve o celular na feira e vá marcando o que já pegou: a lista fica guardada.")}
+    <div class="card" style="margin-top:12px">
+      <div class="feira-topo no-print"><span id="feiraConta"></span><button class="link-btn" id="feiraLimpar">Desmarcar tudo</button></div>
+      ${grupos}
+      <div class="no-print" style="margin-top:14px"><button class="btn btn-verde" data-imprimir="presente-feira">🖨️ Imprimir a lista</button></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3 class="mini-tit">Como escolher e guardar</h3><ul class="lista-avisos">${dicas}</ul></div>
+    <div class="card" style="margin-top:16px"><h3 class="mini-tit">🪴 O quintal no vaso da janela</h3><p class="sec-sub">Não tem quintal? Estas cinco vão bem em vaso e deixam o chá sempre à mão.</p><ul class="lista-avisos">${vaso}</ul></div>
+  </section></div>`;
+}
+function htmlPresenteGeladeira(){
+  const blocos=GELADEIRA.map(g=>`<div class="gel-bloco"><h3>${esc(g.t)}</h3>${g.itens.map(([id,q,c,d,a])=>{
+    const r=porId[id];
+    return `<div class="gel-item"><div class="gel-nome"><span>${r.ico}</span><a href="#r-${id}" data-abrir="${id}">${esc(r.nome)}</a></div>
+      <p><b>Quando:</b> ${esc(q)}</p><p><b>Como:</b> ${esc(c)}</p><p><b>Quanto:</b> ${esc(d)}</p><p class="gel-at">⚠️ ${esc(a)}</p></div>`;
+  }).join('')}</div>`).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-geladeira">
+    ${presenteCab(3,"🧲","O cartão da geladeira","As 12 receitas que mais se usa no dia a dia, resumidas numa folha só. Imprima, prenda com um ímã na geladeira e pronto: nem precisa abrir o celular.")}
+    <div class="no-print" style="margin:12px 0"><button class="btn btn-verde" data-imprimir="presente-geladeira">🖨️ Imprimir o cartão</button></div>
+    <div class="gel-cartao">
+      <div class="gel-cab"><b>O Manual dos Antigos</b><span>As receitas de todo dia</span></div>
+      <div class="gel-grade">${blocos}</div>
+      <p class="gel-rodape">Tradição popular: anda junto com o remédio do médico, nunca no lugar. Os cuidados completos de cada receita estão no manual.</p>
+    </div>
+  </section></div>`;
+}
+
+/* ---------- comportamento dos presentes ---------- */
+let feiraMarcados=null; /* carregado em ligarPresentes(), depois que o "store" existe */
+function atualizarPresentes(){
+  $$('.cond').forEach(d=>{const meu=perfil.has(d.dataset.cond);d.classList.toggle('meu',meu);if(meu&&!d.dataset.mexeu)d.open=true;});
+  const fm=$('#folhaMedico'); if(fm) fm.innerHTML=htmlFolhaMedico();
+  $$('#folhaMedico [data-imprimir]').forEach(ligarImprimir);
+}
+function atualizarFeira(){
+  const caixas=$$('[data-feira]');
+  caixas.forEach(c=>c.checked=feiraMarcados.has(c.dataset.feira));
+  const el=$('#feiraConta'); if(el) el.textContent=`${feiraMarcados.size} de ${caixas.length} itens já na sacola`;
+}
+function imprimirSo(id){
+  const alvo=document.getElementById(id); if(!alvo) return;
+  const caixa=alvo.closest('.wrap')||alvo;
+  document.body.classList.add('imprime-so'); caixa.classList.add('alvo-print');
+  const fim=()=>{document.body.classList.remove('imprime-so');caixa.classList.remove('alvo-print');window.removeEventListener('afterprint',fim);};
+  window.addEventListener('afterprint',fim);
+  window.print();
+  setTimeout(fim,1500);
+}
+function ligarImprimir(b){ b.addEventListener('click',()=>imprimirSo(b.dataset.imprimir)); }
+function ligarPresentes(){
+  feiraMarcados=new Set(store.get('feira',[]));
+  $$('.cond').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{d.dataset.mexeu='1';}));
+  $$('[data-feira]').forEach(c=>c.addEventListener('change',()=>{
+    c.checked?feiraMarcados.add(c.dataset.feira):feiraMarcados.delete(c.dataset.feira);
+    store.set('feira',[...feiraMarcados]); atualizarFeira();
+  }));
+  const lp=$('#feiraLimpar'); if(lp) lp.addEventListener('click',()=>{feiraMarcados.clear();store.set('feira',[]);atualizarFeira();});
+  $$('.presente:not(#presente-remedio) [data-imprimir]').forEach(ligarImprimir);
+}
+
+/* ============================================================
+   MOTOR DO EBOOK  —  O Manual dos Antigos (edição 2.0)
+   Para trocar o nome do narrador, mude a constante abaixo.
+   ============================================================ */
+const NARRADOR="Seu Antônio";
+
+const ALERTAS={
+  gravida:{i:"🤰",t:"Grávidas e quem amamenta"},
+  bebe:{i:"👶",t:"Mel: nunca para bebê com menos de 1 ano"},
+  crianca:{i:"🧒",t:"Crianças pequenas"},
+  anticoag:{i:"🩸",t:"Quem usa anticoagulante ou AAS"},
+  diabetes:{i:"🍬",t:"Quem tem diabetes"},
+  pressao:{i:"❤️",t:"Remédio de pressão, diurético ou coração"},
+  sedativo:{i:"😴",t:"Calmante ou remédio para dormir"},
+  tireoide:{i:"🦋",t:"Problemas de tireoide"},
+  vesicula:{i:"🟡",t:"Pedra na vesícula"},
+  gastrite:{i:"🔥",t:"Gastrite, azia ou refluxo"},
+  figado:{i:"🟤",t:"Problema de fígado"},
+  rim:{i:"💦",t:"Coração ou rim com restrição de líquido"},
+  alergia:{i:"🤧",t:"Alergia à planta ou à família dela"}
+};
+const PERFIL_OPCOES=[
+  ["anticoag","🩸 Uso anticoagulante / AAS"],
+  ["diabetes","🍬 Tenho diabetes"],
+  ["pressao","❤️ Remédio de pressão, diurético ou coração"],
+  ["sedativo","😴 Calmante / remédio para dormir"],
+  ["tireoide","🦋 Tireoide"],
+  ["gravida","🤰 Grávida ou amamentando"],
+  ["vesicula","🟡 Pedra na vesícula"],
+  ["gastrite","🔥 Gastrite ou refluxo"],
+  ["figado","🟤 Problema de fígado"],
+  ["rim","💦 Coração/rim: pouco líquido"]
+];
+const SINTOMAS=[
+  ["🍽️","Comi demais, a barriga está pesada",3],["🔥","Azia, queimação no estômago",3],
+  ["😰","Nervoso, cabeça a mil",4],["🌙","Não consigo pegar no sono",4],
+  ["🦴","Dor na junta, joelho ou coluna",5],["🤕","Dor de cabeça",5],
+  ["🌅","Acordo sem disposição",2],["💧","Inchaço, quero ajudar o corpo",6],
+  ["🍬","Cuido do açúcar",7],["❤️","Cuido da pressão ou do colesterol",7],
+  ["🤧","Gripe, tosse, garganta arranhando",8],["🚽","Intestino preso ou solto",9],
+  ["🩹","Pele, queimadura, ferida, olhos",10],["🏺","O que não pode faltar na despensa",11]
+];
+const ROTINA={
+  manha:["agua-limao","suco-pepino","cha-gengibre-manha","cafe-canela"],
+  tarde:["boldo","hortela","erva-doce","espinheira"],
+  noite:["camomila","erva-cidreira","capim-santo","leite-mel"]
+};
+const TIPOS=["Todas","Chá","Xarope","Uso por fora","Suco e água","Alimento e bebida"];
+const MOMENTO={manha:"Manhã",tarde:"Tarde",noite:"Noite",qualquer:"Qualquer hora"};
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const store={
+  get(k,d){try{const v=localStorage.getItem('mda_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('mda_'+k,JSON.stringify(v))}catch(e){}}
+};
+
+let perfil=new Set(store.get('perfil',[]));
+let fav=new Set(store.get('fav',[]));
+let fs=store.get('fs',18);
+let tema=store.get('tema','dia');
+let filtroTipo="Todas", especial="", busca="";
+const porId={};
+R.forEach(r=>{porId[r.id]=r;r._h=norm([r.nome,r.sub,r.tipo,r.uso,r.ing.join(' '),r.passos.join(' ')].join(' '));});
+
+/* ---------- blocos de página ---------- */
+function htmlCapa(){
+  return `<section class="capa">
+    <div class="wrap">
+      <img class="foto" src="assets/capa.jpg" alt="" onerror="this.remove()">
+      <div class="selo">📖</div>
+      <div class="faixa">Edição 2.0 · Receitas da tradição</div>
+      <h1><em>O Manual</em>dos Antigos</h1>
+      <p class="lead">As receitas caseiras que os antigos usavam para se cuidar — reunidas, ilustradas e organizadas do jeito mais fácil de achar e de usar.</p>
+      <div class="selos"><span>🌿 ${R.length} receitas</span><span>📚 ${P.length} partes</span><span>⚠️ Avisos de segurança em cada uma</span><span>🎁 3 presentes</span></div>
+      <a class="btn btn-ouro" href="#como">Começar agora</a>
+      <a class="btn btn-vazado" href="#sintomas">Achar pelo que sinto</a>
+    </div></section>`;
+}
+function htmlCarta(){
+  return `<div class="wrap"><section class="bloco-pag" id="carta">
+    <h2 class="sec-tit">Uma palavra de ${esc(NARRADOR)}</h2>
+    <div class="card carta">
+      <p>Este manual nasceu de um caderno de anotações: receitas que as avós e as mães de antigamente guardavam de cabeça e passavam de boca em boca. Muitas se perderam quando a casa de interior deu lugar ao apartamento, e os mais novos nunca chegaram a aprender.</p>
+      <p>Reuni aqui o que consegui, com calma e do jeito simples de sempre — o que se faz na cozinha, com o que se tem no quintal. Agora está no seu celular, pertinho de você, sem amarelar nem rasgar. Quando precisar de um chá para dormir ou de uma folha para assentar o estômago, é só abrir.</p>
+      <p>Uma coisa eu peço de coração: leia os avisos de cada receita. Eles foram escritos com o mesmo carinho que as receitas.</p>
+      <p class="assina">— ${esc(NARRADOR)}</p>
+    </div>
+    <div class="destaque-aviso">
+      <h3>⚠️ O aviso mais importante do manual</h3>
+      <p>Tudo aqui é <b>tradição popular</b>, costume de casa. <b>Não é remédio de médico e não substitui o que o seu doutor receitou.</b> Se você toma remédio de pressão, de açúcar, de coração ou anticoagulante, continue tomando direitinho: este manual anda <b>junto</b>, nunca por cima.</p>
+      <p>Grávidas, crianças pequenas e quem toma remédio de tarja preta conversam com o médico antes de usar qualquer receita. Dor forte, febre, falta de ar ou algo que não melhora em poucos dias: <b>procure atendimento médico.</b></p>
+    </div>
+  </section></div>`;
+}
+function htmlComo(){
+  return `<div class="wrap"><section class="bloco-pag" id="como">
+    <h2 class="sec-tit">Como usar este manual</h2>
+    <p class="sec-sub">Três passos e você nunca se perde.</p>
+    <div class="card passos3">
+      <div class="passo3"><span class="n">1</span><div><b>Comece pela Parte 1</b>Ela ensina o jeito certo de preparar: o ponto da água, o tempo de abafar. Com isso, o resto fica fácil.</div></div>
+      <div class="passo3"><span class="n">2</span><div><b>Ache pelo que você sente</b>Use os atalhos logo abaixo ou a busca. Cada parte cuida de uma coisa da vida: digestão, sono, dor, gripe...</div></div>
+      <div class="passo3"><span class="n">3</span><div><b>Marque o seu perfil de cuidado</b>Diga quais remédios ou condições você tem e o manual destaca, em amarelo, as receitas que pedem atenção para você.</div></div>
+    </div>
+    <p class="sec-sub" style="margin-top:14px">💡 Toque no ☆ para guardar as suas favoritas. Toque em A+ lá em cima para aumentar a letra.</p>
+  </section></div>`;
+}
+function htmlSintomas(){
+  const tiles=SINTOMAS.map(s=>`<a class="tile" href="#parte-${s[2]}" data-parte="${s[2]}"><span class="e">${s[0]}</span><span>${esc(s[1])}<small>Parte ${s[2]}</small></span></a>`).join('');
+  const sum=P.map(p=>`<a class="sum-item" href="#parte-${p.n}"><span class="num">${p.n}</span><span><b>${esc(p.e)} ${esc(p.t.split(' — ')[0])}</b><small>${R.filter(r=>r.p===p.n).length} receitas</small></span></a>`).join('');
+  return `<div class="wrap"><section class="bloco-pag" id="sintomas">
+    <h2 class="sec-tit">Quando bate... olhe aqui</h2>
+    <p class="sec-sub">Toque no que você está sentindo e vá direto à parte certa.</p>
+    <div class="grade">${tiles}</div>
+    <h2 class="sec-tit" style="margin-top:34px">Sumário</h2>
+    <p class="sec-sub">As 11 partes do manual.</p>
+    <div class="sumario">${sum}</div>
+  </section></div>`;
+}
+function htmlPerfil(){
+  const chips=PERFIL_OPCOES.map(o=>`<button class="pchip" data-perfil="${o[0]}" aria-pressed="${perfil.has(o[0])}">${esc(o[1])}</button>`).join('');
+  return `<div class="wrap"><section class="bloco-pag" id="perfilCard">
+    <h2 class="sec-tit">Meu perfil de cuidado</h2>
+    <p class="sec-sub">Marque o que vale para você. Fica salvo só neste aparelho e serve para destacar avisos.</p>
+    <div class="card">
+      <div class="perfil-chips">${chips}</div>
+      <p id="perfilResumo"></p>
+      <p class="sec-sub" style="margin:10px 0 0">Isto não substitui a opinião do seu médico: é só um lembrete visual.</p>
+    </div>
+  </section></div>`;
+}
+function linkRec(id){const r=porId[id];return `<li><a href="#r-${id}" data-abrir="${id}"><span>${r.ico}</span><span>${esc(r.nome)}</span></a></li>`;}
+function htmlRotina(){
+  return `<div class="wrap"><section class="bloco-pag" id="rotina">
+    <h2 class="sec-tit">A rotina dos antigos</h2>
+    <p class="sec-sub">Manhã, tarde e noite: como era um dia de casa de interior.</p>
+    <div class="rotina">
+      <div class="periodo manha"><h3>🌅 De manhã cedo</h3><ul>${ROTINA.manha.map(linkRec).join('')}</ul></div>
+      <div class="periodo tarde"><h3>☀️ Depois do almoço</h3><ul>${ROTINA.tarde.map(linkRec).join('')}</ul></div>
+      <div class="periodo noite"><h3>🌙 À noite</h3><ul>${ROTINA.noite.map(linkRec).join('')}</ul></div>
+    </div>
+  </section></div>`;
+}
+function htmlFerramentas(){
+  const chips=TIPOS.map(t=>`<button class="fchip${t==='Todas'?' on':''}" data-tipo="${t}">${t}</button>`).join('')
+    +`<button class="fchip" data-esp="fav">⭐ Minhas favoritas</button><button class="fchip" data-esp="atencao" id="chipAtencao" hidden>⚠️ Pedem atenção para mim</button>`;
+  return `<div class="wrap"><section class="bloco-pag" id="receitas">
+    <h2 class="sec-tit">Todas as receitas</h2>
+    <p class="sec-sub">Busque por nome, ingrediente ou problema (ex.: “gás”, “tosse”, “gengibre”).</p>
+    <div class="ferramentas">
+      <input id="busca" type="search" placeholder="🔍 Buscar receita..." autocomplete="off">
+      <div class="filtros">${chips}</div>
+      <div class="ferr-linha"><span id="resultado"></span>
+        <span><button class="link-btn" id="abrirTodas">Abrir todas</button> · <button class="link-btn" id="fecharTodas">Fechar todas</button> · <button class="link-btn" id="limpar">Limpar filtros</button></span></div>
+    </div>
+  </section></div>`;
+}
+function htmlRec(r){
+  const al=r.alertas.map(a=>ALERTAS[a]);
+  const icones=al.slice(0,3).map(a=>`<span title="${esc(a.t)}">${a.i}</span>`).join('');
+  const chips=al.map(a=>`<span>${a.i} ${esc(a.t)}</span>`).join('');
+  return `<details class="rec" id="r-${r.id}" data-id="${r.id}">
+    <summary>
+      <span class="rec-ico">${r.ico}</span>
+      <span class="rec-tit"><b>${esc(r.nome)}</b><small>${esc(r.sub)}</small></span>
+      <span class="rec-alertas">${icones}</span>
+      <button class="fav no-print" data-fav="${r.id}" aria-label="Favoritar">☆</button>
+      <span class="chevron">▼</span>
+    </summary>
+    <div class="rec-corpo">
+      <div class="meta"><span class="tag">${esc(r.tipo)}</span><span class="tag t2">${MOMENTO[r.mom[0]]||''}${r.mom.length>1?' · '+MOMENTO[r.mom[1]]:''}</span></div>
+      <div class="perfil-aviso" data-perfil-box></div>
+      <div class="bl uso"><h4>Para que os antigos usavam</h4><p>${esc(r.uso)}</p></div>
+      <div class="bl ing"><h4>O que você vai precisar</h4><ul>${r.ing.map(i=>`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul></div>
+      <div class="bl passos"><h4>Como fazer</h4><ol>${r.passos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+      <p class="dose"><b>⏱️ Quanto e de quanto em quanto:</b> ${esc(r.dose)}</p>
+      <div class="dica"><b class="t">💡 A dica de ${esc(NARRADOR)}</b>${esc(r.dica)}</div>
+      <div class="cuidado"><b class="t">⚠️ Cuidados</b>${esc(r.cuidado)}<div class="chips">${chips}</div></div>
+      <div class="medico"><b class="t">🚑 Quando procurar o médico</b>${esc(r.medico)}</div>
+    </div>
+  </details>`;
+}
+function htmlParte(p){
+  const recs=R.filter(r=>r.p===p.n);
+  return `<div class="wrap"><section class="parte" id="parte-${p.n}">
+    <div class="parte-cab"><span class="emo">${p.e}</span>
+      <div class="rot">Parte ${p.n}</div>
+      <h2>${esc(p.t)}</h2>
+      <p>${esc(p.intro)}</p>
+      <span class="contagem"></span>
+    </div>
+    <div class="lista-rec">${recs.map(htmlRec).join('')}</div>
+  </section></div>`;
+}
+function htmlTabela(){
+  return `<div class="wrap"><section class="bloco-pag" id="avisos">
+    <h2 class="sec-tit">Os avisos que valem para o manual inteiro</h2>
+    <p class="sec-sub">Releia sempre que tiver dúvida.</p>
+    <ul class="lista-avisos">
+      <li><span class="ic">💊</span><span><b>Nunca largue o remédio que o seu médico mandou.</b> As coisas dos antigos vão junto, para ajudar — nunca no lugar do que o doutor receitou.</span></li>
+      <li><span class="ic">🩸</span><span>Quem toma remédio para <b>afinar o sangue</b> (anticoagulantes) vai com cuidado no gengibre, no alho, na cúrcuma e na canela. Pergunte ao médico antes.</span></li>
+      <li><span class="ic">❤️</span><span>Quem cuida da <b>pressão</b>: atenção com os chás que fazem urinar muito e com o hibisco — podem baixar demais. Combine com o doutor.</span></li>
+      <li><span class="ic">🍬</span><span>Quem cuida do <b>açúcar</b>: avise o médico e continue medindo em casa. Algumas receitas mexem no açúcar, e quem acerta a dose é o médico.</span></li>
+      <li><span class="ic">🚽</span><span>O <b>sene</b>, laxante forte: só uns dias, quando a barriga está muito presa. Não é para tomar todo dia nem virar hábito.</span></li>
+      <li><span class="ic">🌼</span><span><b>Arnica e babosa</b> são de passar por fora, na pele. Por dentro, não.</span></li>
+      <li><span class="ic">🤰</span><span><b>Grávidas e crianças pequenas</b>: perguntem ao médico antes de qualquer coisa. Com esses dois não se brinca.</span></li>
+      <li><span class="ic">🚑</span><span><b>Se piorar, se der febre, dor forte, ou se não passar em poucos dias — procure o médico.</b> Sem teimosia.</span></li>
+    </ul>
+  </section></div>`;
+}
+function htmlDespedida(){
+  return `<div class="wrap"><section class="bloco-pag" id="despedida">
+    <h2 class="sec-tit">Um abraço de ${esc(NARRADOR)}</h2>
+    <div class="card carta">
+      <p>Chegamos ao fim. Este saber que está agora nas suas mãos não é meu: era das avós, das mães, das mulheres e dos homens que sentavam ao redor do fogão de lenha e passavam de boca em boca o que sabiam. Eu apenas juntei tudo num manual para não se perder.</p>
+      <p>Agora é seu. E o que é bom a gente não guarda só para si: ensine a sua filha, o seu neto, a vizinha do lado. Cuide da sua família com essas coisinhas simples, do jeito que cuidaram da gente — sempre com juízo na frente de tudo.</p>
+      <p>Cuide da sua saúde e dos seus. E toda vez que abafar um chazinho destes, lembre de quem lhe contou. Um abraço apertado, com muito carinho.</p>
+      <p class="assina">— ${esc(NARRADOR)}</p>
+    </div>
+  </section></div>`;
+}
+function htmlRodape(){
+  return `<footer class="rodape"><div class="wrap">
+    <div class="legal">Conteúdo de tradição popular, do jeito que os antigos passavam de pai para filho, com fins de informação. Não é remédio de médico e não substitui a orientação do seu doutor. Grávidas, crianças e quem toma remédio de tarja preta devem conversar com o médico antes. Se aparecer dor forte, febre, falta de ar ou algo que não passa em poucos dias, procure atendimento médico.</div>
+    © O Manual dos Antigos · Edição 2.0 · Conteúdo de tradição popular, com fins informativos.
+  </div></footer>`;
+}
+
+/* ---------- montagem ---------- */
+function montar(){
+  $('#app').innerHTML=[htmlCapa(),htmlCarta(),htmlComo(),htmlPresentesAtalho(),htmlSintomas(),htmlPerfil(),htmlRotina(),htmlFerramentas(),
+    P.map(htmlParte).join(''),htmlPresenteRemedio(),htmlPresenteFeira(),htmlPresenteGeladeira(),
+    htmlTabela(),htmlDespedida(),htmlRodape()].join('');
+  ligarEventos();
+  ligarPresentes();
+  atualizarPerfil();
+  atualizarFavoritos();
+  atualizarPresentes();
+  atualizarFeira();
+  aplicar();
+}
+
+/* ---------- estado visual ---------- */
+function aplicarEstilo(){
+  document.documentElement.style.setProperty('--fs',fs+'px');
+  document.body.classList.toggle('noite',tema==='noite');
+  $('#btnTema').textContent=tema==='noite'?'☀️':'🌙';
+}
+function atualizarPerfil(){
+  $$('.pchip').forEach(b=>b.setAttribute('aria-pressed',perfil.has(b.dataset.perfil)));
+  let contagem=0;
+  $$('.rec').forEach(el=>{
+    const r=porId[el.dataset.id];
+    const m=r.alertas.filter(a=>perfil.has(a));
+    const box=$('[data-perfil-box]',el);
+    box.innerHTML=m.length?`⚠️ <b>Atenção para o seu perfil:</b> ${m.map(a=>ALERTAS[a].i+' '+esc(ALERTAS[a].t)).join('; ')}.<br>Converse com o seu médico antes de usar esta receita.`:'';
+    el.classList.toggle('atencao',m.length>0);
+    const prev=$('.badge-perfil',el); if(prev) prev.remove();
+    if(m.length){const b=document.createElement('span');b.className='badge-perfil';b.textContent='⚠ atenção';$('.rec-tit',el).appendChild(b);contagem++;}
+  });
+  const res=$('#perfilResumo');
+  if(res) res.textContent=perfil.size?`${contagem} receitas pedem atenção com o seu perfil — estão marcadas em amarelo.`:'Nenhum item marcado.';
+  const ch=$('#chipAtencao'); if(ch){ch.hidden=!perfil.size; if(!perfil.size&&especial==='atencao'){especial='';ch.classList.remove('on');}}
+}
+function atualizarFavoritos(){
+  $$('.fav').forEach(b=>{const on=fav.has(b.dataset.fav);b.classList.toggle('on',on);b.textContent=on?'★':'☆';});
+}
+function aplicar(){
+  const nq=norm(busca.trim());let total=0;
+  R.forEach(r=>{
+    const el=document.getElementById('r-'+r.id);let ok=true;
+    if(filtroTipo!=='Todas'&&r.tipo!==filtroTipo)ok=false;
+    if(especial==='fav'&&!fav.has(r.id))ok=false;
+    if(especial==='atencao'&&!r.alertas.some(a=>perfil.has(a)))ok=false;
+    if(ok&&nq&&!r._h.includes(nq))ok=false;
+    el.hidden=!ok;if(ok)total++;
+  });
+  if(nq&&total<=3)$$('.rec:not([hidden])').forEach(e=>e.open=true);
+  P.forEach(p=>{
+    const s=document.getElementById('parte-'+p.n);
+    const vis=$$('.rec:not([hidden])',s).length;
+    s.classList.toggle('vazia',!vis);
+    $('.contagem',s).textContent=vis+(vis===1?' receita':' receitas');
+  });
+  const filtrando=nq||filtroTipo!=='Todas'||especial;
+  $('#resultado').textContent=filtrando?`${total} ${total===1?'receita encontrada':'receitas encontradas'}`:`${R.length} receitas`;
+}
+function limparFiltros(){
+  busca="";filtroTipo="Todas";especial="";
+  const b=$('#busca');if(b)b.value="";
+  $$('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.tipo==='Todas'));
+  aplicar();
+}
+function abrir(id){
+  const el=document.getElementById('r-'+id);if(!el)return;
+  if(el.hidden)limparFiltros();
+  el.open=true;
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+
+/* ---------- eventos ---------- */
+function ligarEventos(){
+  $('#busca').addEventListener('input',e=>{busca=e.target.value;aplicar();});
+  $$('.fchip[data-tipo]').forEach(c=>c.addEventListener('click',()=>{
+    filtroTipo=c.dataset.tipo;
+    $$('.fchip[data-tipo]').forEach(x=>x.classList.toggle('on',x===c));
+    aplicar();
+  }));
+  $$('.fchip[data-esp]').forEach(c=>c.addEventListener('click',()=>{
+    especial=(especial===c.dataset.esp)?'':c.dataset.esp;
+    $$('.fchip[data-esp]').forEach(x=>x.classList.toggle('on',x.dataset.esp===especial));
+    aplicar();
+  }));
+  $('#limpar').addEventListener('click',limparFiltros);
+  $('#abrirTodas').addEventListener('click',()=>$$('.rec:not([hidden])').forEach(e=>e.open=true));
+  $('#fecharTodas').addEventListener('click',()=>$$('.rec').forEach(e=>e.open=false));
+  $$('.pchip').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.perfil;perfil.has(k)?perfil.delete(k):perfil.add(k);
+    store.set('perfil',[...perfil]);atualizarPerfil();atualizarPresentes();aplicar();
+  }));
+  $$('.fav').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault();e.stopPropagation();
+    const id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);
+    store.set('fav',[...fav]);atualizarFavoritos();atualizarPresentes();if(especial==='fav')aplicar();
+  }));
+  $$('[data-abrir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abrir(a.dataset.abrir);}));
+}
+
+/* ---------- barra superior ---------- */
+$('#fMais').addEventListener('click',()=>{fs=Math.min(26,fs+2);store.set('fs',fs);aplicarEstilo();});
+$('#fMenos').addEventListener('click',()=>{fs=Math.max(14,fs-2);store.set('fs',fs);aplicarEstilo();});
+$('#btnTema').addEventListener('click',()=>{tema=tema==='noite'?'dia':'noite';store.set('tema',tema);aplicarEstilo();});
+$('#btnBusca').addEventListener('click',()=>{const s=document.getElementById('receitas');if(s){s.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#busca').focus(),500);}});
+$('#btnPdf').addEventListener('click',()=>window.print());
+$('#topoBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))*100;
+  $('#barra').style.width=pct+'%';
+  $('#topoBtn').classList.toggle('on',h.scrollTop>900);
+},{passive:true});
+
+/* ---------- impressão: abre tudo e limpa filtros ---------- */
+window.addEventListener('beforeprint',()=>{limparFiltros();$$('.rec,.cond').forEach(e=>{e._aberta=e.open;e.open=true;});});
+window.addEventListener('afterprint',()=>{$$('.rec,.cond').forEach(e=>{e.open=!!e._aberta;});});
+
+/* ---------- início ---------- */
+aplicarEstilo();
+montar();
+if(location.hash.startsWith('#r-')){abrir(location.hash.slice(3));}
+else if(location.hash.length>1){const alvo=document.getElementById(location.hash.slice(1));if(alvo)alvo.scrollIntoView();}
+/* ?print abre tudo (usado para gerar o PDF direto pela linha de comando) */
+if(/[?&]print/.test(location.search)){limparFiltros();$$('.rec,.cond').forEach(e=>e.open=true);}
+</script>
+</body>
+</html>

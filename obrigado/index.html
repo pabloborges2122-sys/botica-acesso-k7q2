@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2D21">
+<meta name="robots" content="noindex, nofollow">
+<title>Compra confirmada | A Botica dos Antigos</title>
+<link rel="icon" type="image/png" href="../assets/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F5EFE1; --cartao:#FFFCF4; --tinta:#2A2218; --suave:#6F604B; --linha:#E2D5BB;
+  --lousa:#1E2D21; --ouro:#E4B957; --ouro2:#F4DA94;
+  --verde:#2F5D3A; --verde2:#3B7449; --verde-s:#E4EDDC; --ambar-s:#F7E8CC;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--papel); color:var(--tinta); font:18px/1.55 "Source Sans 3",system-ui,sans-serif; -webkit-text-size-adjust:100%}
+h1,h2,.preco-novo{font-family:"Cormorant Garamond",Georgia,serif; font-variant-numeric:lining-nums}
+.app{max-width:620px; margin:0 auto; padding:0 16px 40px}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--ouro); outline-offset:2px}
+p{margin:0 0 12px}
+
+/* confirmação da compra */
+.ok{margin:0 -16px; padding:14px 18px; background:var(--verde-s); border-bottom:1px solid #c9d9bd; font-size:16.5px; line-height:1.45}
+.ok b{color:var(--verde)}
+.ok span{display:block; color:var(--suave); font-size:15px; margin-top:2px}
+
+/* lousa */
+.capa{margin:0 -16px; padding:30px 22px 32px; text-align:center; color:var(--ouro2);
+  background:radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.07),transparent 60%),
+             radial-gradient(90% 70% at 85% 90%,rgba(0,0,0,.25),transparent 60%),var(--lousa);
+  border-bottom:6px solid #3a2a17; border-radius:0 0 28px 22px / 0 0 18px 26px}
+.capa .pre{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; margin:0 0 6px; color:#d7dfd2}
+.capa h1{margin:0; font-size:40px; line-height:1.05; color:var(--ouro); font-weight:700}
+
+/* fala */
+.fala{display:flex; gap:14px; align-items:flex-start; background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:18px; margin:22px 0}
+.fala img{width:58px; height:58px; border-radius:50%; flex:none; border:2px solid var(--ouro)}
+.fala p:last-child{margin:0}
+.ass{font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:20px; color:var(--suave)}
+
+/* produto */
+.produto{display:grid; grid-template-columns:118px 1fr; gap:16px; align-items:center; margin:8px 0 18px}
+.produto img{width:118px; border-radius:8px; box-shadow:0 6px 18px rgba(42,34,24,.25)}
+.produto h2{margin:0 0 4px; font-size:31px; line-height:1.05; color:var(--verde)}
+.produto p{margin:0; color:var(--suave); font-size:16.5px}
+
+h2.sec{font-size:27px; margin:28px 0 10px; color:var(--verde); line-height:1.1}
+.quando{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 6px}
+.quando div{background:var(--cartao); border:1px solid var(--linha); border-radius:12px; padding:10px 12px; font-size:16px; line-height:1.3; font-weight:600}
+.quando div span{display:block; font-size:22px; margin-bottom:2px}
+.nota{font-size:15px; color:var(--suave); margin:6px 0 0}
+
+ul.tem{list-style:none; padding:0; margin:0}
+ul.tem li{padding:9px 0 9px 30px; border-bottom:1px dashed var(--linha); position:relative}
+ul.tem li:last-child{border-bottom:0}
+ul.tem li::before{content:"✓"; position:absolute; left:4px; top:8px; color:var(--verde); font-weight:700}
+
+.dupla{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0}
+.dupla div{border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.4}
+.dupla .a{background:var(--cartao); border:1px solid var(--linha)}
+.dupla .b{background:var(--lousa); color:#e6ebe2}
+.dupla b{display:block; font-family:"Cormorant Garamond",Georgia,serif; font-size:21px; margin-bottom:2px}
+.dupla .b b{color:var(--ouro)}
+
+/* oferta */
+.oferta{margin:30px 0 0; background:var(--cartao); border:2px solid var(--ouro); border-radius:18px; padding:22px 18px 18px; text-align:center}
+.preco-antes{margin:0; color:var(--suave); font-size:16px}
+.preco-antes s{white-space:nowrap}
+.preco-novo{font-size:54px; line-height:1; font-weight:700; color:var(--verde); margin:6px 0 4px}
+.preco-novo small{font-size:26px}
+.condicoes{font-size:15px; color:var(--suave); margin:0 0 16px}
+.btn-sim{display:block; width:100%; padding:17px 16px; border-radius:14px; background:var(--verde); color:#fff; text-decoration:none;
+  font-weight:700; font-size:19px; line-height:1.25; box-shadow:0 4px 0 #1f4128}
+.btn-sim:active{transform:translateY(2px); box-shadow:0 2px 0 #1f4128}
+.btn-sim small{display:block; font-weight:400; font-size:14.5px; opacity:.9; margin-top:2px}
+.nao{display:block; margin:16px auto 0; padding:8px; color:var(--suave); font-size:16px; text-align:center}
+.cta-meio{margin:22px 0 0}
+
+.aviso{margin:30px 0 0; padding:14px 16px; background:var(--ambar-s); border-radius:12px; font-size:15px; line-height:1.45}
+footer{margin-top:22px; font-size:14px; color:var(--suave); text-align:center}
+
+@media (max-width:380px){
+  .capa h1{font-size:34px}
+  .produto{grid-template-columns:92px 1fr}
+  .produto img{width:92px}
+  .dupla{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <div class="ok" role="status">
+    ✅ <b>Pagamento confirmado.</b> O acesso à <b>Botica dos Antigos</b> já foi para o seu e-mail.
+    <span>Se não aparecer, olhe também no Spam e em Promoções. O botão para abrir o livro está no fim desta página.</span>
+  </div>
+
+  <header class="capa">
+    <p class="pre">Um recado antes de você abrir o livro</p>
+    <h1>A tintura fica pronta em 15 dias. E o que aparece hoje?</h1>
+  </header>
+
+  <div class="fala">
+    <img src="antonio.jpg" alt="Seu Antônio" width="58" height="58">
+    <div>
+      <p>Que bom ter você aqui. Os vidrinhos da Botica vão te acompanhar por muito tempo, mas cada um precisa descansar antes de ficar pronto.</p>
+      <p>Só que o joelho trava hoje, o sono não vem hoje, a barriga pesa depois do almoço de hoje. Pra isso eu juntei as receitas que a gente faz no mesmo dia: chá, xarope, suco, compressa.</p>
+      <p class="ass">Seu Antônio</p>
+    </div>
+  </div>
+
+  <div class="produto">
+    <img src="capa-manual.jpg" alt="Capa do Manual dos Antigos" width="118" height="210">
+    <div>
+      <h2>O Manual dos Antigos</h2>
+      <p>57 receitas caseiras que passaram de geração em geração, organizadas pelo que você está sentindo.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Quando bate, olhe no Manual</h2>
+  <div class="quando">
+    <div><span>🦴</span>Dor na junta, joelho ou coluna</div>
+    <div><span>🌙</span>Não consigo pegar no sono</div>
+    <div><span>🍽️</span>Comi demais, a barriga pesou</div>
+    <div><span>🔥</span>Azia, queimação no estômago</div>
+    <div><span>🤧</span>Gripe, tosse, garganta arranhando</div>
+    <div><span>🚽</span>Intestino preso ou solto</div>
+  </div>
+  <p class="nota">São 14 atalhos como esses. Você toca e aparece a receita, a medida e a hora de tomar.</p>
+
+  <div class="cta-meio">
+    <a class="btn-sim" data-sim href="#oferta">Sim, quero o Manual por R$ 19,90</a>
+  </div>
+
+  <h2 class="sec">Um completa o outro</h2>
+  <div class="dupla">
+    <div class="a"><b>A Botica</b>Tinturas e garrafadas que descansam e duram meses.</div>
+    <div class="b"><b>O Manual</b>Chás, xaropes, sucos e compressas pra fazer hoje.</div>
+  </div>
+
+  <h2 class="sec">O que vem no Manual</h2>
+  <ul class="tem">
+    <li>57 receitas em 11 partes, com ingredientes, medida e passo a passo</li>
+    <li>14 atalhos “quando bate…”, direto no celular</li>
+    <li>Em cada receita, o cuidado pra quem toma remédio e quando procurar o médico</li>
+    <li>Rotina pronta de manhã, tarde e noite</li>
+    <li>Funciona no celular, com busca e letra grande, e tem versão pra imprimir</li>
+    <li>3 presentes: a folha do remédio pra levar ao médico, a lista da feira dos antigos e o cartão da geladeira</li>
+  </ul>
+
+  <section class="oferta" id="oferta" aria-labelledby="tit-oferta">
+    <h2 id="tit-oferta" class="sec" style="margin-top:0">Só pra quem acabou de levar a Botica</h2>
+    <p class="preco-antes">No site, o Manual custa <s>R$ 29,90</s></p>
+    <p class="preco-novo"><small>R$</small> 19,90</p>
+    <p class="condicoes">Pagamento único. Acesso na hora, no mesmo e-mail. 7 dias de garantia.</p>
+    <a class="btn-sim" data-sim href="#">Sim, quero o Manual por R$ 19,90<small>Pix ou cartão</small></a>
+    <a class="nao" href="https://botica-acesso-k7q2.vercel.app/">Não, obrigado. Quero abrir A Botica agora</a>
+  </section>
+
+  <p class="aviso">As receitas são cuidados caseiros e não substituem o médico. Quem toma remédio todo dia, está grávida ou amamentando deve conversar com o médico antes de começar qualquer chá ou receita.</p>
+
+  <footer>Dúvidas: <a href="mailto:contato.boticadosantigos@gmail.com">contato.boticadosantigos@gmail.com</a></footer>
+</main>
+
+<script>
+/* Link do checkout do Manual a R$ 19,90 (oferta de upsell na PerfectPay). Trocar aqui quando estiver criado. */
+const LINK_MANUAL_1990 = '';
+
+const botoes = document.querySelectorAll('[data-sim]');
+botoes.forEach((b, i) => {
+  if (i === 0) return;                       /* o primeiro botão só desce até a oferta */
+  if (LINK_MANUAL_1990) b.href = LINK_MANUAL_1990;
+});
+if (LINK_MANUAL_1990) botoes[0].href = LINK_MANUAL_1990;
+</script>
+</body>
+</html>
