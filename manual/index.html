@@ -211,6 +211,13 @@ body.noite .presente-cab{background:linear-gradient(135deg,#4A3414,#6B4C1A)}
 .btn-verde{background:var(--green);color:#fff}
 body.noite .btn-verde{color:#10210F}
 .btn-claro{background:var(--green-s);color:var(--green)}
+/* presentes: listas, links e cartão da cabeceira */
+.pres-ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.destaque-aviso .pres-ul{margin-top:6px}
+.pres-links{margin-top:8px}
+.noite-cartao p{margin:0 0 6px;font-size:.92em;line-height:1.4}
+.noite-cartao .gel-rodape{margin-top:10px}
+.gel-item .gel-nome b{color:#2F5D3A}
 /* presente 1 */
 .conds{display:grid;gap:10px}
 .cond{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -275,8 +282,9 @@ body.noite .btn-verde{color:#10210F}
   .gel-cartao{border-width:1.5px;padding:8px;font-size:9pt}
   .gel-grade{grid-template-columns:1fr 1fr!important;gap:6px}
   .gel-item{padding:5px 7px;margin-bottom:4px;page-break-inside:avoid}
-  #presente-geladeira .presente-cab{display:none}
-  body.imprime-so #presente-remedio>*:not(#folhaMedico){display:none!important}
+  body.imprime-so #presente-noites>*:not(.noite-cartao){display:none!important}
+  .noite-cartao{page-break-inside:avoid}
+  .feira input{display:none}
   .fm-papel{border:0;padding:0}
   @page{margin:12mm}
   :root{--fs:12pt}
@@ -919,154 +927,154 @@ alertas:["bebe","diabetes"]});
 
 /* ============================================================
    OS 3 PRESENTES (bônus que vêm dentro do app)
-   1. Meu remédio e as receitas   (#presente-remedio)
-   2. A lista da feira dos antigos (#presente-feira)
-   3. O cartão da geladeira        (#presente-geladeira)
+   1. Bem-Estar Natural em Casa  (#presente-bemestar)
+   2. Cultive no Seu Quintal     (#presente-quintal)
+   3. Noites de Paz              (#presente-noites)
    ============================================================ */
 
-/* ---------- Presente 1: o que cada remédio/condição pede ---------- */
-const REMEDIO_REGRAS=[
-  ["💊","Nunca troque o remédio pelo chá.","O chá anda junto com o que o médico receitou. Não pare, não diminua e não pule remédio por conta própria."],
-  ["☝️","Um chá novo de cada vez.","Comece uma receita só, por alguns dias, e repare como o corpo responde. Se der certo, aí sim experimente outra."],
-  ["⏰","Separe o chá do comprimido.","Deixe de 1 a 2 horas entre a xícara e o remédio, para um não atrapalhar o outro."],
-  ["🩺","Leve a sua lista ao médico.","No fim deste presente tem uma folha pronta para imprimir e mostrar na consulta."]
+const hojeChave=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function linkReceita(id){const r=porId[id];return r?`<a href="#r-${id}" data-abrir="${id}">${r.ico} ${esc(r.nome)}</a>`:'';}
+
+/* ---------- Presente 1: Bem-Estar Natural em Casa ---------- */
+const COSTUMES=[
+  ["💧","Água ao longo do dia","Um copo ao acordar e outros espalhados pelo dia, sem esperar a sede. Quem tem ordem do médico de tomar pouco líquido segue a conta dele."],
+  ["☀️","Sol da manhã","De 10 a 15 minutos de sol antes das 10 horas, nos braços e nas pernas, sem chegar a queimar."],
+  ["🚶","Andar um pouco todo dia","Dez minutinhos depois do almoço já fazem diferença. No seu ritmo, de sapato firme e, se precisar, de bengala ou de braço dado."],
+  ["🍲","Comida de verdade","Arroz, feijão, verdura, legume e fruta, como na casa da avó. Menos pacote, salgadinho e refrigerante."],
+  ["🌿","Tempero de horta no lugar de tanto sal","Alho, cebola, salsinha, cebolinha, alecrim e o sal de ervas da vó (receita abaixo) dão gosto com menos sal."],
+  ["🛏️","Hora certa de deitar e levantar","O corpo gosta de rotina. O presente Noites de Paz ensina a hora antes de deitar."],
+  ["👵","Conversa e companhia","Uma visita, um telefonema, um café na casa da vizinha. Os antigos sabiam que isso também é cuidado."]
 ];
-const REMEDIO_TEXTO={
-  anticoag:{
-    o:"Varfarina (Marevan), AAS, clopidogrel e outros remédios que “afinam o sangue”.",
-    p:"Gengibre, alho, cúrcuma, canela e algumas outras receitas também afinam um pouco o sangue e podem somar com o remédio. E as folhas verdes, como a couve, têm vitamina K, que mexe no efeito da varfarina.",
-    f:"Mostre ao médico as receitas que quer usar antes de começar. Mantenha sempre a mesma quantidade de folha verde no dia a dia, sem exagerar numa semana e sumir na outra. Mancha roxa sem motivo ou sangramento na gengiva: pare e avise o médico."
-  },
-  diabetes:{
-    o:"Quem tem diabetes ou cuida do açúcar, com ou sem remédio.",
-    p:"Mel, ameixa e frutas docinhas são açúcar e entram na conta do dia. Canela, folha de amora e água de quiabo mexem um pouco no açúcar do sangue.",
-    f:"Continue medindo o açúcar em casa como o médico pediu. Prefira as receitas sem mel ou tire o mel delas. Se o açúcar baixar ou subir fora do normal, pare a receita nova e avise o médico. Compressa quente: teste a temperatura no braço, porque quem tem diabetes pode se queimar sem sentir."
-  },
-  pressao:{
-    o:"Remédio de pressão, diurético (remédio de urinar) ou remédio do coração.",
-    p:"Hibisco, capim-santo e os chás que fazem urinar (cavalinha, chapéu-de-couro) podem baixar a pressão além da conta junto com o remédio. Café forte e gengibre em quantidade podem fazer o contrário.",
-    f:"Se puder, meça a pressão nos primeiros dias de uma receita nova. Tontura ao levantar, fraqueza ou vista escurecendo: pare a receita e avise o médico."
-  },
-  sedativo:{
-    o:"Calmante, remédio para dormir ou remédio de tarja preta.",
-    p:"Camomila, erva-cidreira, maracujá, mulungu e capim-santo também acalmam. Junto com o remédio, o efeito soma: sono demais, tontura e risco de queda, principalmente à noite.",
-    f:"Converse com o médico antes. Deixe de 1 a 2 horas entre o chá e o comprimido. Levante da cama devagar e com luz acesa."
-  },
-  tireoide:{
-    o:"Hipotireoidismo, hipertireoidismo ou remédio de tireoide (levotiroxina, Puran e outros).",
-    p:"A erva-cidreira (melissa) pode mexer na tireoide e atrapalhar o remédio. Couve crua em grande quantidade também pede atenção.",
-    f:"Tome o remédio da tireoide sozinho, em jejum, com água, como o médico mandou. Deixe os chás para bem depois. Antes de fazer da cidreira um hábito, pergunte ao médico."
-  },
-  gravida:{
-    o:"Grávidas e mulheres que estão amamentando.",
-    p:"Muitas ervas não combinam com a gravidez ou passam para o leite. Algumas, como a espinheira-santa, podem até diminuir o leite.",
-    f:"Nesta fase, nenhuma receita por conta própria: pergunte ao médico ou à parteira antes, mesmo as que parecem mais mansas."
-  },
-  vesicula:{
-    o:"Quem tem pedra na vesícula ou problema nas vias da bile.",
-    p:"Boldo, gengibre, cúrcuma (açafrão-da-terra) e dente-de-leão mexem com a bile e podem provocar cólica.",
-    f:"Deixe essas de lado. Se aparecer dor forte do lado direito da barriga, embaixo das costelas, procure atendimento."
-  },
-  gastrite:{
-    o:"Gastrite, úlcera, azia ou refluxo.",
-    p:"Limão em jejum, gengibre, alho, cebola crua e até a hortelã podem piorar a queimação em quem já tem o estômago sensível.",
-    f:"Dilua mais, use menos ou pule essas. Para a queimação, a tradição usa a espinheira-santa, sempre junto com o tratamento que o médico passou."
-  },
-  figado:{
-    o:"Quem tem algum problema de fígado.",
-    p:"Boldo, guaco, cúrcuma e canela em quantidade passam pelo fígado e podem pesar.",
-    f:"Evite essas e mostre ao médico qualquer outra receita que queira tomar todo dia."
-  },
-  rim:{
-    o:"Quem tem coração ou rim com ordem de tomar pouco líquido.",
-    p:"Chá, suco e água das receitas também contam no líquido do dia. E os chás que fazem urinar mexem com o rim e com os sais do corpo.",
-    f:"Some as xícaras na conta de líquido que o médico liberou. Inchaço que aumenta ou falta de ar: procure atendimento."
-  }
+/* receitas simples da cozinha: [emoji, nome, para quê, ingredientes, como fazer, cuidado] */
+const COZINHA=[
+  ["🧂","Sal de ervas da vó","Para salgar a comida com menos sal.",
+    ["1 xícara de sal","1 xícara de ervas secas: alecrim, orégano, manjericão e salsinha (o que tiver)","1 colher de sopa de alho desidratado (se gostar)"],
+    ["Bata tudo no liquidificador ou no pilão até ficar um pó fininho.","Guarde num pote de vidro bem fechado.","Use no lugar do sal comum, na mesma colherada: como metade é erva, vai metade do sal."],
+    "Continua tendo sal. Quem tem pressão alta usa pouquinho e segue a orientação do médico."],
+  ["🥕","Caldo de legumes caseiro","Para trocar o caldo em tablete, que tem muito sal.",
+    ["2 cenouras","1 cebola","2 dentes de alho","1 talo de salsão ou um maço de salsinha com os talos","2 litros de água"],
+    ["Pique tudo grosso e ponha na panela com a água.","Cozinhe em fogo baixo por 40 minutos.","Coe, espere esfriar e congele em forminha de gelo.","Use 2 ou 3 cubinhos no arroz, no feijão ou na sopa."],
+    "Dura 3 dias na geladeira e 3 meses no congelador. Quem tem ordem de pouco líquido conta a sopa na água do dia."],
+  ["🫙","Água aromatizada da jarra","Para quem esquece de beber água.",
+    ["1 jarra de água filtrada","Rodelas de laranja ou de limão","Uns raminhos de hortelã ou 1 pau de canela"],
+    ["Ponha tudo na jarra e deixe na geladeira por 2 horas.","Vá bebendo ao longo do dia.","Faça uma jarra nova todo dia."],
+    "Não guarde de um dia para o outro. Quem tem gastrite ou azia prefere a de canela, sem limão."],
+  ["🍌","Vitamina de banana com aveia","Um café da manhã que segura até o almoço.",
+    ["1 banana madura","2 colheres de sopa de aveia","1 copo de leite (de vaca, sem lactose ou vegetal)","1 pitada de canela"],
+    ["Bata tudo no liquidificador.","Tome logo em seguida, sem açúcar: a banana madura já adoça."],
+    "Quem tem diabetes: a banana conta no açúcar do dia. Prefira meia banana."],
+  ["🎃","Sopa da semana","Para os dias frios e para quem come pouco à noite.",
+    ["1 pedaço de abóbora","1 chuchu","1 cenoura","1 batata","1 cebola e 2 dentes de alho","1 concha de caldo de feijão","Folhas de couve picadinhas no fim"],
+    ["Refogue a cebola e o alho num fio de azeite.","Junte os legumes picados, o caldo de feijão e água até cobrir.","Cozinhe até amolecer, uns 25 minutos.","Desligue, junte a couve e tampe por 2 minutos."],
+    "Tempere com o sal de ervas, pouquinho. Quem usa varfarina come a couve sempre na mesma quantidade."],
+  ["🍎","Banana assada com canela","Sobremesa sem açúcar.",
+    ["2 bananas","Canela em pó","Opcional: 1 colher de aveia por cima"],
+    ["Corte as bananas ao meio, no comprido.","Polvilhe canela e asse por 15 minutos, ou faça na frigideira tampada.","Sirva morninha."],
+    "Quem tem diabetes: conta no açúcar do dia, como qualquer fruta."]
+];
+/* o cantinho de cuidados da casa: [emoji, quando, o que fazer, ids de receitas do manual] */
+const CANTINHO=[
+  ["🧊","Pancada ou torção","Compressa fria nas primeiras 24 horas, 15 minutos de cada vez, com um pano entre o gelo e a pele.",["compressas","arnica"]],
+  ["🔥","Dor nas costas ou junta dura","Compressa morna, saquinho de sal grosso quente ou compressa de gengibre.",["compressa-gengibre","sal-grosso","compressas"]],
+  ["🤧","Nariz entupido e resfriado","O vapor da bacia e os xaropes caseiros do manual.",["vapor","xarope-limao-gengibre","cha-gengibre-mel"]],
+  ["🍳","Queimadinha de fogão, pequena","Primeiro, 10 minutos debaixo da água da torneira. Bolha grande, queimadura no rosto ou em criança: médico.",["babosa"]],
+  ["🩹","Arranhão e corte pequeno","Lave com água e sabão, seque e cubra. Sinal de inflamação (vermelho, quente, pus): médico.",["calendula","mel-ferida"]],
+  ["🍽️","Barriga pesada depois da comida","Chá depois da refeição, sem exagero.",["boldo","hortela","erva-doce"]]
+];
+const TER_EM_CASA=[
+  ["🌡️","Termômetro","digital, que é mais fácil de ler"],
+  ["🩺","Aparelho de pressão","para quem tem pressão alta, de braço"],
+  ["📋","A lista dos seus remédios","nome, dose e horário, presa na geladeira"],
+  ["☎️","Os telefones","do médico, de um parente, SAMU 192 e Bombeiros 193"],
+  ["🧻","Gaze, esparadrapo e soro fisiológico","para os machucadinhos"],
+  ["🔦","Lanterna e luz noturna","para não cair no escuro"]
+];
+const URGENCIA=[
+  "Dor ou aperto no peito, falta de ar ou suor frio.",
+  "Boca torta, fala enrolada, fraqueza ou formigamento de um lado do corpo: ligue 192 na hora.",
+  "Queda com batida na cabeça, principalmente em quem toma remédio para afinar o sangue.",
+  "Febre que passa de 3 dias, confusão ou sonolência fora do normal.",
+  "Sangramento que não para, vômito ou fezes com sangue ou pretas.",
+  "Qualquer coisa que piora em vez de melhorar."
+];
+
+/* ---------- Presente 2: Cultive no Seu Quintal ---------- */
+/* [id, emoji, nome, grupo, luz, vaso, como plantar, rega, colheita, dica, palavras para contar nas receitas] */
+const PLANTAS=[
+  ["hortela","🌿","Hortelã","Ervas de chá","Meia-sombra ou sol da manhã","Vaso médio, sozinha: ela se espalha e toma conta","Por um raminho com raiz, ou um galho de 10 cm deixado na água até soltar raiz.","Terra sempre úmida, sem encharcar.","Corte os galhos de cima, deixando 3 dedos acima da terra. Ela brota de novo.","Não deixe florir: a folha perde o cheiro. Corte as pontas com flor.","hortela"],
+  ["capim","🌾","Capim-santo (capim-cidreira)","Ervas de chá","Sol pleno","Vaso grande ou canteiro: forma touceira","Por uma muda arrancada da touceira de alguém, com raiz.","Quando a terra secar por cima.","Corte as folhas com tesoura, a um palmo da terra. Use luva: a folha corta.","Aguenta calor e esquecimento. Uma touceira dá chá para a família inteira.","capim"],
+  ["cidreira","🍃","Erva-cidreira (melissa)","Ervas de chá","Sol da manhã","Vaso médio","Por muda ou por semente, semeando raso.","Quando a terra secar por cima.","Colha as folhas antes de florir, de manhã cedo, quando o cheiro está mais forte.","Quem toma remédio de tireoide conversa com o médico antes de fazer o chá todo dia.","cidreira"],
+  ["boldo","🌱","Boldo-da-terra","Ervas de chá","Sol","Vaso pequeno ou médio","Por galho: corte um de 15 cm, tire as folhas de baixo e enterre metade.","Pouca água: só quando a terra estiver seca.","Uma ou duas folhas de cada vez, quando precisar.","É o boldo de folha grossa e aveludada. Muito resistente.","boldo"],
+  ["camomila","🌼","Camomila","Ervas de chá","Sol pleno","Vaso largo ou canteiro","Por semente, espalhada por cima da terra e só apertada com a mão (não enterre).","Terra úmida até nascer; depois, quando secar por cima.","Colha as florzinhas abertas, seque à sombra e guarde em vidro.","Gosta do tempo mais fresco. No calor forte, plante no outono.","camomila"],
+  ["alecrim","🌲","Alecrim","Temperos","Sol pleno","Vaso médio, com boa drenagem","Por galho de 10 cm enterrado, ou por muda.","Pouca água: odeia terra encharcada.","Corte as pontas dos galhos. Seca muito bem.","Tempero e chá. Grávidas e quem tem pressão alta evitam o chá forte.","alecrim"],
+  ["manjericao","🌿","Manjericão","Temperos","Sol","Vaso médio","Por semente ou por galho na água até soltar raiz.","Terra úmida; no calor, rega todo dia.","Colha as pontas de cima, sempre, para ele encorpar.","Tire as flores para a planta durar mais.","manjericao"],
+  ["salsinha","🌱","Salsinha e cebolinha","Temperos","Sol da manhã","Jardineira ou vaso comprido","Salsinha por semente (demora uns 20 dias para nascer). Cebolinha pelas raízes da que você comprou na feira.","Terra úmida.","Corte as folhas de fora da salsinha e a cebolinha a 3 dedos da terra.","A cebolinha da feira, com raiz, plantada no vaso, rebrota várias vezes.","salsinha|cebolinha"],
+  ["pimenta","🌶️","Pimenta","Temperos","Sol pleno","Vaso médio","Por semente tirada de uma pimenta madura e seca.","Quando a terra secar por cima.","Colha as maduras; o pé dá por muitos meses.","Lave as mãos depois de colher e não passe nos olhos.","pimenta(?!-do-reino)"],
+  ["babosa","🪴","Babosa","Para a pele","Sol","Vaso de barro com boa drenagem","Pelos filhotes que nascem em volta da planta-mãe.","Pouquíssima: só com a terra bem seca.","Corte uma folha de baixo, rente ao caule.","Só para usar na pele. Deixe longe de criança e de bicho, que é tóxica se comida.","babosa"],
+  ["calendula","🌻","Calêndula","Para a pele","Sol","Vaso médio ou canteiro","Por semente, enterrada 1 dedo.","Quando a terra secar por cima.","Colha as flores abertas e seque à sombra.","Florzinha alegre que também enfeita o quintal.","calendula"],
+  ["alface","🥬","Alface","Hortaliças","Sol da manhã e sombra à tarde","Jardineira ou caixote de 20 cm de fundo","Por muda (vende na feira) ou por semente rasinha.","Todo dia, de manhã cedo, sem molhar as folhas no sol quente.","Colha as folhas de fora, deixando o miolo crescer, ou o pé inteiro em uns 40 dias.","Plante um pouco a cada 15 dias: assim sempre tem.","alface"],
+  ["couve","🥬","Couve","Hortaliças","Sol","Vaso grande ou canteiro","Por muda.","Terra úmida.","Colha as folhas de baixo, deixando a ponta crescer. Um pé dá por meses.","Lagarta na folha: cate com a mão de manhã cedo.","couve"],
+  ["tomate","🍅","Tomate-cereja","Hortaliças","Sol pleno (6 horas)","Vaso grande, de 30 cm de fundo, com estaca","Por muda ou pelas sementes de um tomate maduro.","Regular, sempre na terra e não nas folhas.","Colha quando estiver vermelhinho. Começa em uns 70 dias.","Amarre o pé na estaca com tira de pano, frouxo, conforme ele cresce.","tomate"]
+];
+const BASICO=[
+  ["🪴","Plantio","Vaso sempre com furo no fundo e umas pedrinhas ou cacos por cima do furo. Terra boa: metade terra vegetal, metade húmus ou composto, que se compra em saco."],
+  ["☀️","Lugar","A maioria das ervas e das hortaliças quer de 4 a 6 horas de sol por dia. Janela virada para onde nasce o sol é ouro."],
+  ["💧","Rega","Enfie o dedo na terra: se estiver seca até a primeira dobra do dedo, regue. Melhor de manhã cedo ou no fim da tarde, nunca no sol quente."],
+  ["🥚","Adubo de casa","Casca de ovo lavada, seca e moída, e cascas de legume enterradas num canto do canteiro viram adubo. Um punhado de húmus por vaso, uma vez por mês, já basta."],
+  ["🐛","Bichinhos","Pulgão: borrife 1 colher de chá de sabão neutro dissolvida em 1 litro de água, no fim da tarde. Lesma: cate à noite com lanterna. Nada de veneno em erva de chá."],
+  ["✂️","Colheita","Colha sempre de cima ou de fora, nunca a planta toda, e ela continua dando. Erva de chá se colhe de manhã, depois que o orvalho secou."],
+  ["🏠","Em casa","Para secar: amarre em maços pequenos e pendure de cabeça para baixo na sombra, em lugar arejado, de 7 a 10 dias. Quando quebrar entre os dedos, guarde em vidro fechado, longe da luz."],
+  ["⚠️","Só use a planta que você conhece","Muita erva é parecida. Use no chá só a planta que você tem certeza de qual é. Na dúvida, pergunte numa casa de ervas ou não use."]
+];
+
+/* ---------- Presente 3: Noites de Paz ---------- */
+const RITUAL=[
+  ["🍽️","Janta leve, de 2 a 3 horas antes de deitar."],
+  ["☕","Café, chá preto, chá verde e chimarrão só até o meio da tarde."],
+  ["📺","Meia hora antes de deitar, desligue a TV e o celular, ou baixe bem a luz."],
+  ["🫖","Uma xícara de infusão da noite, 1 hora antes de deitar. E passe no banheiro antes de ir para a cama."],
+  ["🦶","Escalda-pés morno, 10 minutos."],
+  ["🌬️","A respiração do sono: puxe o ar contando até 4 e solte devagar contando até 6. Dez vezes."],
+  ["🛏️","Quarto escuro, fresco e quieto, e deitar mais ou menos na mesma hora todo dia."],
+  ["💡","Uma luz fraquinha no caminho do banheiro, para não cair de madrugada."]
+];
+/* [emoji, nome, como fazer, quanto, cuidado, ids de receitas do manual] */
+const INFUSOES=[
+  ["🌼","Camomila com erva-cidreira","1 colher de chá de cada, numa xícara de água que acabou de ferver. Tampe por 10 minutos e coe.","1 xícara, 1 hora antes de deitar.","Alergia a margarida, calmante ou tireoide: fale com o médico antes.",["camomila","erva-cidreira"]],
+  ["🌾","Capim-santo com casca de laranja","3 folhas de capim-santo picadas e uma tira de casca de laranja lavada. Água quente por cima, tampe por 5 minutos.","1 xícara depois do jantar.","Remédio de pressão ou pressão baixa: pode baixar demais.",["capim-santo"]],
+  ["🌱","Erva-doce com camomila","Para a barriga estufada que não deixa dormir. 1 colher de chá de cada, abafado por 10 minutos.","1 xícara depois do jantar.","Grávidas não tomam erva-doce em quantidade.",["erva-doce","camomila"]],
+  ["🍃","Folha de maracujá","O chá dos antigos para a cabeça que não desliga. Veja o modo certo no manual.","1 xícara, só à noite.","Soma com calmante e remédio de dormir: converse com o médico.",["maracuja"]],
+  ["🥛","Leite morno com canela","Leite morno (sem ferver), uma pitada de canela e, se quiser, uma colherzinha de mel.","1 copo antes de deitar.","Diabetes: tire o mel. Mel nunca para bebê.",["leite-mel","leite-dourado"]],
+  ["💜","Saquinho de lavanda","Um punhadinho de flor seca de lavanda num saquinho de pano, perto do travesseiro. É para cheirar, não para tomar.","Troque as flores a cada mês.","Se der espirro ou dor de cabeça, tire do quarto.",[]]
+];
+const SEM_SONO=[
+  ["⏱️","Não brigue com a cama","Se passou uns 20 minutos e o sono não veio, levante, vá para outro cômodo com luz fraca e volte quando der sono."],
+  ["🕰️","Vire o relógio","Ficar olhando as horas deixa a gente mais aflito. Vire o despertador para a parede."],
+  ["📝","Ponha no papel","Deixe um caderninho na mesa de cabeceira. Pensamento que não para? Escreva e deixe para resolver amanhã."],
+  ["😴","Cochilo curto","Se cochilar de dia, que seja até 30 minutos e antes das 3 da tarde."],
+  ["🚶","Mexa o corpo de dia","Quem anda um pouco e pega sol de manhã costuma dormir melhor à noite."]
+];
+const TENSAO=[
+  ["🤲","Ombros","Com a mão direita, aperte e solte o ombro esquerdo devagar, por 1 minuto. Depois troque."],
+  ["🙆","Pescoço","Sentado, incline a cabeça para um lado, como quem leva a orelha ao ombro, e conte até 10. Volte devagar e faça do outro lado. Sem dor e sem tranco."],
+  ["🔥","Calor nas costas","Compressa morna ou saquinho de sal grosso quente nos ombros, 15 minutos."],
+  ["🚿","Banho morno","Um banho morno antes de deitar relaxa o corpo inteiro."]
+];
+const NOITE_MEDICO=[
+  "Dorme mal quase todas as noites há mais de 3 semanas.",
+  "Ronca alto e alguém já viu você parar de respirar dormindo.",
+  "Acorda muitas vezes para urinar.",
+  "Sente as pernas inquietas, que não param, na hora de deitar.",
+  "Tristeza, aflição ou nervoso que não vão embora.",
+  "Toma remédio para dormir sem receita ou quer parar o que toma: só com o médico."
+];
+const NOITE_PERFIL={
+  sedativo:"Você marcou calmante ou remédio para dormir: as infusões somam com ele. Converse com o médico antes, deixe de 1 a 2 horas entre o chá e o comprimido e levante da cama devagar e com luz acesa. Nunca pare nem troque o remédio por conta própria.",
+  pressao:"Você marcou remédio de pressão: o capim-santo e o hibisco podem baixar a pressão além da conta. Prefira a camomila, e levante devagar à noite.",
+  diabetes:"Você marcou diabetes: faça o leite e as infusões sem mel. No escalda-pés, teste a água com o cotovelo antes: quem tem diabetes pode se queimar sem sentir nos pés.",
+  gravida:"Você marcou grávida ou amamentando: nada de infusão por conta própria. Pergunte ao médico ou à parteira antes, mesmo da camomila.",
+  rim:"Você marcou pouco líquido: a xícara da noite entra na conta do dia. E o chá à noite faz levantar para urinar."
 };
-
-/* ---------- Presente 2: a lista da feira ---------- */
-/* [emoji, nome, onde achar/observação, palavras para contar em quantas receitas aparece] */
-const FEIRA=[
-  {t:"Da feira e do hortifrúti",e:"🧺",itens:[
-    ["🍋","Limão","galego, taiti ou siciliano — o que tiver","limao"],
-    ["🫚","Gengibre fresco","firme e de casca lisinha","gengibre"],
-    ["🧅","Cebola","","cebola"],
-    ["🧄","Alho","","\\balho"],
-    ["🌿","Hortelã fresca","ou um vasinho na janela","hortela"],
-    ["🥬","Couve","","couve"],
-    ["🥒","Pepino","","pepino"],
-    ["🍆","Berinjela","","berinjela"],
-    ["🍊","Mamão e laranja","","mamao|laranja"],
-    ["🍌","Banana e maçã","","banana|\\bmaca\\b"]
-  ]},
-  {t:"Da casa de ervas ou do mercado",e:"🍂",itens:[
-    ["🌼","Camomila","flor seca a granel ou em sachê","camomila"],
-    ["🍃","Erva-cidreira (melissa)","","cidreira"],
-    ["🌾","Capim-santo","na feira, ou plante um pé","capim"],
-    ["🌱","Erva-doce (funcho)","as sementinhas","erva-doce|funcho"],
-    ["🌿","Boldo","folha fresca ou seca","boldo"],
-    ["🛡️","Espinheira-santa","só em lugar de confiança","espinheira"],
-    ["🍂","Folha de louro","","louro"],
-    ["🌺","Hibisco","flor seca","hibisco"]
-  ]},
-  {t:"Da despensa",e:"🏺",itens:[
-    ["🍯","Mel puro","de produtor ou marca de confiança","\\bmel\\b"],
-    ["🪵","Canela","em pau e em pó","canela"],
-    ["🟡","Cúrcuma (açafrão-da-terra)","em pó","curcuma|acafrao"],
-    ["🌰","Noz-moscada","inteira, para ralar só uma raspinha","noz-moscada"],
-    ["⚫","Pimenta-do-reino","moída","pimenta-do-reino"],
-    ["🫐","Ameixa preta seca","sem caroço","ameixa"],
-    ["🥣","Aveia ou linhaça","","aveia|linhaca"],
-    ["🥛","Leite","de vaca, sem lactose ou vegetal","\\bleite\\b"],
-    ["🧂","Sal grosso","","sal grosso"]
-  ]},
-  {t:"Para ter na cozinha",e:"🫖",itens:[
-    ["🫙","Pote de vidro com tampa","para xarope e erva seca",""],
-    ["🍽️","Pires ou tampinha","para abafar o chá",""],
-    ["🫖","Coador de pano ou peneirinha","",""],
-    ["🧻","Pano ou toalha pequena","para as compressas",""],
-    ["🧦","Um par de meias","para a folha de louro no pé",""]
-  ]}
-];
-const FEIRA_DICAS=[
-  ["🫚","Gengibre","Escolha o firme, pesado e de casca lisinha. Guarde na gaveta de verduras da geladeira: dura umas 3 semanas."],
-  ["🍂","Erva seca","Pote de vidro bem fechado, longe da luz e do calor do fogão. Erva sem cheiro é erva sem força: quando o cheiro sumir, troque."],
-  ["🌿","Folha fresca","Lave só na hora de usar. Para guardar, enrole num pano úmido e ponha na geladeira: aguenta 2 ou 3 dias."],
-  ["🍯","Mel","Desconfie de mel muito barato. Não vai à geladeira e não deve ferver: o calor forte estraga o mel."],
-  ["🛡️","Espinheira-santa","Tem folha parecida vendida como se fosse ela. Compre em casa de ervas ou farmácia de confiança."]
-];
-const VASO=[
-  ["🌿","Hortelã","Gosta de terra sempre úmida e de meia-sombra. Esparrama: melhor num vaso só dela."],
-  ["🌾","Capim-santo","Quer sol. Cresce em touceira e aguenta bem o calor."],
-  ["🍃","Erva-cidreira","Sol da manhã e rega quando a terra secar por cima."],
-  ["🌱","Boldo-da-terra","Muito resistente: sol e pouca água. Vai bem até em vaso pequeno."],
-  ["🪴","Babosa","Sol e pouquíssima água. Regue só quando a terra estiver bem seca."]
-];
-
-/* ---------- Presente 3: o cartão da geladeira ---------- */
-/* [id da receita, quando, como (curto), quanto, atenção principal] */
-const GELADEIRA=[
-  {t:"🌅 De manhã",itens:[
-    ["agua-limao","Em jejum","Meio limão espremido num copo de água morna. Depois, bocheche com água.","1 copo","Azia ou gastrite: dilua mais ou pule."],
-    ["cha-gengibre-manha","De manhã","2 ou 3 rodelas de gengibre na água que acabou de ferver. Tampe por 5 a 10 minutos.","1 xícara (máximo 2 a 3 no dia)","Vesícula, gastrite ou anticoagulante: pergunte ao médico."],
-    ["ameixa","Em jejum","4 ou 5 ameixas de molho num copo de água à noite. De manhã, coma e beba a água.","4 a 5 ameixas","Diabetes: conta no açúcar do dia. Diarreia: pule."]
-  ]},
-  {t:"☀️ Depois do almoço",itens:[
-    ["boldo","Depois da comida pesada","1 folha na água que acabou de ferver (fogo desligado). Tampe por 5 a 10 minutos.","1 xícara, só quando precisar","Grávida, vesícula ou fígado: não."],
-    ["hortela","Depois das refeições","6 a 8 folhinhas amassadas. Água quente por cima e tampe por 5 minutos.","1 a 2 xícaras no dia","Refluxo: pode piorar. Prefira a espinheira."],
-    ["erva-doce","Depois das refeições","1 colher de chá das sementes amassadas. Tampe por 10 minutos.","1 xícara, até 2 a 3 no dia","Grávida: não em quantidade."],
-    ["espinheira","Meia hora antes de comer","1 colher de sopa da folha seca. Tampe por 10 minutos.","1 xícara, por alguns dias","Grávida, amamentando ou criança: não."]
-  ]},
-  {t:"🌙 À noite",itens:[
-    ["camomila","Depois do jantar","1 colher de sopa das flores. Tampe por 5 a 10 minutos.","1 xícara","Alergia, anticoagulante ou calmante: fale com o médico."],
-    ["capim-santo","Depois do jantar","3 ou 4 folhas picadas. Água quente por cima e tampe por 5 minutos.","1 xícara","Remédio de pressão ou pressão baixa: pode baixar demais."],
-    ["leite-mel","Antes de deitar","Leite morno, 1 colher de chá de mel e uma raspinha de noz-moscada.","1 copo","Mel nunca para bebê. Diabetes: o mel conta."]
-  ]},
-  {t:"🩹 Quando precisar",itens:[
-    ["compressa-gengibre","Junta ou lombar doendo","Gengibre ralado fervido 10 minutos em 1 litro de água. Pano morno em cima da dor.","15 a 20 minutos, 1 a 2 vezes no dia","Teste no braço antes. Diabetes: cuidado para não queimar."],
-    ["xarope-limao-gengibre","Gripe e garganta","Gengibre fervido 5 minutos em meia xícara de água. Amornou: 3 colheres de mel e meio limão.","1 a 2 colheres, até 3 vezes no dia","Bebê não. Diabetes ou anticoagulante: fale com o médico."]
-  ]}
-];
 
 /* ---------- telas dos presentes ---------- */
 function htmlPresentesAtalho(){
@@ -1074,115 +1082,128 @@ function htmlPresentesAtalho(){
     <h2 class="sec-tit">🎁 Seus 3 presentes</h2>
     <p class="sec-sub">Vieram junto com o manual. Toque para abrir.</p>
     <div class="presentes-grade">
-      <a class="presente-atalho" href="#presente-remedio"><span class="e">💊</span><span><small>Presente 1</small><b>Meu remédio e as receitas</b>O que cada remédio pede de cuidado, e uma folha pronta para levar ao médico.</span></a>
-      <a class="presente-atalho" href="#presente-feira"><span class="e">🧺</span><span><small>Presente 2</small><b>A lista da feira dos antigos</b>Tudo o que comprar, onde achar, como guardar e o que plantar no vaso.</span></a>
-      <a class="presente-atalho" href="#presente-geladeira"><span class="e">🧲</span><span><small>Presente 3</small><b>O cartão da geladeira</b>As 12 receitas mais usadas numa folha só, para imprimir e deixar na cozinha.</span></a>
+      <a class="presente-atalho" href="#presente-bemestar"><span class="e">🏡</span><span><small>Presente 1</small><b>Bem-Estar Natural em Casa</b>Os costumes dos antigos para o dia a dia, receitas simples da cozinha e o cantinho de cuidados da casa.</span></a>
+      <a class="presente-atalho" href="#presente-quintal"><span class="e">🪴</span><span><small>Presente 2</small><b>Cultive no Seu Quintal</b>Como plantar ervas, temperos e hortaliças em casa, mesmo em vaso, e secar o que colheu.</span></a>
+      <a class="presente-atalho" href="#presente-noites"><span class="e">🌙</span><span><small>Presente 3</small><b>Noites de Paz</b>Infusões e cuidados para relaxar no fim do dia e dormir melhor, com um cartão para a cabeceira.</span></a>
     </div>
   </section></div>`;
 }
 function presenteCab(n,e,t,p){
   return `<div class="presente-cab"><span class="emo">${e}</span><div class="rot">🎁 Presente ${n}</div><h2>${esc(t)}</h2><p>${esc(p)}</p></div>`;
 }
-function htmlPresenteRemedio(){
-  const regras=REMEDIO_REGRAS.map(r=>`<li><span class="ic">${r[0]}</span><span><b>${esc(r[1])}</b> ${esc(r[2])}</span></li>`).join('');
-  const conds=PERFIL_OPCOES.map(([k,rot])=>{
-    const tx=REMEDIO_TEXTO[k]; if(!tx) return '';
-    const recs=R.filter(r=>r.alertas.includes(k));
-    const links=recs.map(r=>`<a href="#r-${r.id}" data-abrir="${r.id}">${r.ico} ${esc(r.nome)}</a>`).join('');
-    return `<details class="cond" data-cond="${k}">
-      <summary><span class="cond-tit">${esc(rot)}</span><span class="cond-n">${recs.length} receitas</span><span class="chevron">▼</span></summary>
+function listaAvisos(arr){return arr.map(d=>`<li><span class="ic">${d[0]}</span><span><b>${esc(d[1])}.</b> ${esc(d[2])}</span></li>`).join('');}
+function htmlPresenteBemEstar(){
+  const costumes=COSTUMES.map((c,i)=>`<li><label><input type="checkbox" data-costume="${i}"><span class="fe">${c[0]}</span><span class="ft"><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span></label></li>`).join('');
+  const cozinha=COZINHA.map(([e,n,pq,ing,passos,cuid])=>`<details class="cond">
+      <summary><span class="cond-tit">${e} ${esc(n)}</span><span class="chevron">▼</span></summary>
       <div class="cond-corpo">
-        <p class="cond-quem">${esc(tx.o)}</p>
-        <div class="bl"><h4>Por que pede cuidado</h4><p>${esc(tx.p)}</p></div>
-        <div class="bl"><h4>O que fazer</h4><p>${esc(tx.f)}</p></div>
-        <div class="bl"><h4>Receitas do manual com aviso para isso</h4><div class="cond-links">${links||'<span>Nenhuma receita do manual tem aviso específico para isso.</span>'}</div></div>
+        <p class="cond-quem">${esc(pq)}</p>
+        <div class="bl"><h4>Ingredientes</h4><ul class="pres-ul">${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="bl"><h4>Como fazer</h4><ol class="pres-ul">${passos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="bl"><h4>Cuidado</h4><p>${esc(cuid)}</p></div>
       </div>
-    </details>`;
-  }).join('');
-  return `<div class="wrap"><section class="parte presente" id="presente-remedio">
-    ${presenteCab(1,"💊","Meu remédio e as receitas","Quem toma remédio todo dia precisa saber quais receitas pedem conversa com o médico antes. Aqui está tudo separado por remédio e por condição, com a folha pronta para levar à consulta.")}
-    <div class="card" style="margin-top:12px"><h3 class="mini-tit">As 4 regras de ouro</h3><ul class="lista-avisos">${regras}</ul></div>
-    <h3 class="mini-tit" style="margin-top:22px">Ache o seu caso</h3>
-    <p class="sec-sub">Os que você marcou no seu perfil de cuidado já aparecem abertos.</p>
-    <div class="conds">${conds}</div>
-    <div class="card folha-medico" id="folhaMedico" style="margin-top:22px"></div>
-  </section></div>`;
-}
-function htmlFolhaMedico(){
-  const favs=R.filter(r=>fav.has(r.id));
-  const perf=PERFIL_OPCOES.filter(o=>perfil.has(o[0])).map(o=>esc(o[1])).join(' · ');
-  const linhas=favs.map(r=>{
-    const al=r.alertas.map(a=>ALERTAS[a]);
-    return `<tr><td><b>${r.ico} ${esc(r.nome)}</b><small>${esc(r.dose.match(/^[^.]*\.?/)[0])}</small></td><td>${al.map(a=>a.i).join(' ')||'—'}</td><td class="ok-col">☐ pode &nbsp; ☐ não</td></tr>`;
-  }).join('');
-  return `<h3 class="mini-tit">🩺 A folha para levar ao médico</h3>
-    <p class="sec-sub no-print">Ela é montada sozinha com as receitas que você marcou com ☆ e com o seu perfil de cuidado. Imprima ou mostre a tela na consulta.</p>
-    <div class="fm-papel">
-      <p class="fm-cab"><b>Doutor(a), estas são as receitas caseiras que quero usar. Posso?</b></p>
-      <p class="fm-perfil"><b>Meu cuidado:</b> ${perf||'<span class="fm-vazio">nada marcado no perfil</span>'}</p>
-      <p class="fm-perfil"><b>Meus remédios:</b></p>
-      <div class="fm-linhas" style="height:56px;margin-bottom:6px"></div>
-      ${favs.length?`<table class="fm-tab"><thead><tr><th>Receita e quanto tomar</th><th>Avisos</th><th>O médico diz</th></tr></thead><tbody>${linhas}</tbody></table>`
-        :`<p class="fm-vazio">Você ainda não marcou nenhuma receita. Toque na estrelinha ☆ das receitas que quer usar e elas aparecem aqui.</p>`}
-      <p class="fm-perfil" style="margin-top:12px"><b>Anotações do médico:</b></p>
-      <div class="fm-linhas"></div>
-    </div>
-    <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-verde" data-imprimir="presente-remedio">🖨️ Imprimir a folha</button>
-      <a class="btn btn-claro" href="#receitas">☆ Escolher receitas</a>
-    </div>`;
-}
-function feiraConta(chave){
-  if(!chave) return 0;
-  const rx=new RegExp(chave);
-  return R.filter(r=>rx.test(norm(r.nome+' '+r.ing.join(' ')))).length;
-}
-function htmlPresenteFeira(){
-  const grupos=FEIRA.map((g,gi)=>`<div class="feira-grupo"><h3 class="mini-tit">${g.e} ${esc(g.t)}</h3><ul class="feira">${
-    g.itens.map((it,ii)=>{const k=gi+'-'+ii,n=feiraConta(it[3]);
-      return `<li><label><input type="checkbox" data-feira="${k}"><span class="fe">${it[0]}</span><span class="ft"><b>${esc(it[1])}</b>${it[2]?`<small>${esc(it[2])}</small>`:''}</span>${n?`<span class="fn">em ${n} ${n===1?'receita':'receitas'}</span>`:''}</label></li>`;}).join('')
-  }</ul></div>`).join('');
-  const dicas=FEIRA_DICAS.map(d=>`<li><span class="ic">${d[0]}</span><span><b>${esc(d[1])}.</b> ${esc(d[2])}</span></li>`).join('');
-  const vaso=VASO.map(d=>`<li><span class="ic">${d[0]}</span><span><b>${esc(d[1])}.</b> ${esc(d[2])}</span></li>`).join('');
-  return `<div class="wrap"><section class="parte presente" id="presente-feira">
-    ${presenteCab(2,"🧺","A lista da feira dos antigos","Tudo o que as receitas do manual pedem, separado por onde comprar. Leve o celular na feira e vá marcando o que já pegou: a lista fica guardada.")}
+    </details>`).join('');
+  const cantinho=CANTINHO.map(([e,q,f,ids])=>`<li><span class="ic">${e}</span><span><b>${esc(q)}.</b> ${esc(f)}<span class="cond-links pres-links">${ids.map(linkReceita).join('')}</span></span></li>`).join('');
+  const ter=TER_EM_CASA.map(t=>`<li><span class="ic">${t[0]}</span><span><b>${esc(t[1])}</b>: ${esc(t[2])}.</span></li>`).join('');
+  const urg=URGENCIA.map(u=>`<li>${esc(u)}</li>`).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-bemestar">
+    ${presenteCab(1,"🏡","Bem-Estar Natural em Casa","Receitas simples e costumes dos antigos para cuidar da saúde e da família no dia a dia, com o que você já tem em casa.")}
     <div class="card" style="margin-top:12px">
-      <div class="feira-topo no-print"><span id="feiraConta"></span><button class="link-btn" id="feiraLimpar">Desmarcar tudo</button></div>
-      ${grupos}
-      <div class="no-print" style="margin-top:14px"><button class="btn btn-verde" data-imprimir="presente-feira">🖨️ Imprimir a lista</button></div>
+      <h3 class="mini-tit">Os 7 costumes dos antigos</h3>
+      <p class="sec-sub no-print">Marque o que você já fez hoje. Amanhã a lista começa de novo.</p>
+      <div class="feira-topo no-print"><span id="costumeConta"></span></div>
+      <ul class="feira">${costumes}</ul>
     </div>
-    <div class="card" style="margin-top:16px"><h3 class="mini-tit">Como escolher e guardar</h3><ul class="lista-avisos">${dicas}</ul></div>
-    <div class="card" style="margin-top:16px"><h3 class="mini-tit">🪴 O quintal no vaso da janela</h3><p class="sec-sub">Não tem quintal? Estas cinco vão bem em vaso e deixam o chá sempre à mão.</p><ul class="lista-avisos">${vaso}</ul></div>
+    <h3 class="mini-tit" style="margin-top:22px">Receitas simples da cozinha</h3>
+    <p class="sec-sub">Para comer melhor sem complicar. Toque para abrir.</p>
+    <div class="conds">${cozinha}</div>
+    <div class="card" style="margin-top:22px"><h3 class="mini-tit">🧺 O cantinho de cuidados da casa</h3><p class="sec-sub">O que fazer nos probleminhas de todo dia, e as receitas do manual para cada um.</p><ul class="lista-avisos">${cantinho}</ul></div>
+    <div class="card" style="margin-top:16px"><h3 class="mini-tit">Para ter sempre em casa</h3><ul class="lista-avisos">${ter}</ul></div>
+    <div class="destaque-aviso" style="margin-top:16px"><h3>🚑 Aqui não é caso de receita: procure atendimento</h3><ul class="pres-ul">${urg}</ul></div>
+    <div class="no-print" style="margin-top:14px"><button class="btn btn-verde" data-imprimir="presente-bemestar">🖨️ Imprimir este presente</button></div>
   </section></div>`;
 }
-function htmlPresenteGeladeira(){
-  const blocos=GELADEIRA.map(g=>`<div class="gel-bloco"><h3>${esc(g.t)}</h3>${g.itens.map(([id,q,c,d,a])=>{
-    const r=porId[id];
-    return `<div class="gel-item"><div class="gel-nome"><span>${r.ico}</span><a href="#r-${id}" data-abrir="${id}">${esc(r.nome)}</a></div>
-      <p><b>Quando:</b> ${esc(q)}</p><p><b>Como:</b> ${esc(c)}</p><p><b>Quanto:</b> ${esc(d)}</p><p class="gel-at">⚠️ ${esc(a)}</p></div>`;
-  }).join('')}</div>`).join('');
-  return `<div class="wrap"><section class="parte presente" id="presente-geladeira">
-    ${presenteCab(3,"🧲","O cartão da geladeira","As 12 receitas que mais se usa no dia a dia, resumidas numa folha só. Imprima, prenda com um ímã na geladeira e pronto: nem precisa abrir o celular.")}
-    <div class="no-print" style="margin:12px 0"><button class="btn btn-verde" data-imprimir="presente-geladeira">🖨️ Imprimir o cartão</button></div>
-    <div class="gel-cartao">
-      <div class="gel-cab"><b>O Manual dos Antigos</b><span>As receitas de todo dia</span></div>
-      <div class="gel-grade">${blocos}</div>
-      <p class="gel-rodape">Tradição popular: anda junto com o remédio do médico, nunca no lugar. Os cuidados completos de cada receita estão no manual.</p>
+function plantaConta(chave){
+  if(!chave) return [];
+  const rx=new RegExp(chave);
+  return R.filter(r=>rx.test(norm(r.nome+' '+r.ing.join(' '))));
+}
+function htmlPresenteQuintal(){
+  const basico=listaAvisos(BASICO);
+  const grupos=[...new Set(PLANTAS.map(p=>p[3]))];
+  const fichas=grupos.map(g=>`<h3 class="mini-tit" style="margin-top:20px">${esc(g)}</h3><div class="conds">${
+    PLANTAS.filter(p=>p[3]===g).map(([id,e,nome,,luz,vaso,plantar,rega,colher,dica,chave])=>{
+      const recs=plantaConta(chave);
+      return `<details class="cond" data-planta="${id}">
+        <summary><span class="cond-tit">${e} ${esc(nome)}</span>${recs.length?`<span class="cond-n">em ${recs.length} ${recs.length===1?'receita':'receitas'}</span>`:''}<span class="chevron">▼</span></summary>
+        <div class="cond-corpo">
+          <p class="cond-quem">☀️ ${esc(luz)} · 🪴 ${esc(vaso)}</p>
+          <div class="bl"><h4>Como plantar</h4><p>${esc(plantar)}</p></div>
+          <div class="bl"><h4>Rega</h4><p>${esc(rega)}</p></div>
+          <div class="bl"><h4>Colheita</h4><p>${esc(colher)}</p></div>
+          <div class="bl"><h4>Dica dos antigos</h4><p>${esc(dica)}</p></div>
+          ${recs.length?`<div class="bl"><h4>Receitas do manual com ela</h4><div class="cond-links">${recs.map(r=>linkReceita(r.id)).join('')}</div></div>`:''}
+        </div>
+      </details>`;}).join('')
+  }</div>`).join('');
+  const meu=PLANTAS.map(([id,e,nome])=>`<li><label><input type="checkbox" data-quintal="${id}"><span class="fe">${e}</span><span class="ft"><b>${esc(nome)}</b></span></label></li>`).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-quintal">
+    ${presenteCab(2,"🪴","Cultive no Seu Quintal","Guia prático para plantar ervas, temperos e alimentos frescos em casa, mesmo sem quintal: um vaso na janela já começa a horta.")}
+    <div class="card" style="margin-top:12px"><h3 class="mini-tit">O básico: plantio, cuidados, colheita e em casa</h3><ul class="lista-avisos">${basico}</ul></div>
+    ${fichas}
+    <div class="card no-print" style="margin-top:22px">
+      <h3 class="mini-tit">🌱 O meu quintal</h3>
+      <p class="sec-sub">Marque o que você já tem plantado. Fica guardado no celular.</p>
+      <div class="feira-topo"><span id="quintalConta"></span></div>
+      <ul class="feira">${meu}</ul>
     </div>
+    <div class="no-print" style="margin-top:14px"><button class="btn btn-verde" data-imprimir="presente-quintal">🖨️ Imprimir o guia</button></div>
+  </section></div>`;
+}
+function htmlPresenteNoites(){
+  const ritual=RITUAL.map((r,i)=>`<li><label><input type="checkbox" data-ritual="${i}"><span class="fe">${r[0]}</span><span class="ft">${esc(r[1])}</span></label></li>`).join('');
+  const infus=INFUSOES.map(([e,n,como,quanto,cuid,ids])=>`<div class="gel-item"><div class="gel-nome"><span>${e}</span><b>${esc(n)}</b></div>
+      <p><b>Como:</b> ${esc(como)}</p><p><b>Quanto:</b> ${esc(quanto)}</p><p class="gel-at">⚠️ ${esc(cuid)}</p>
+      ${ids.length?`<div class="cond-links pres-links no-print">${ids.map(linkReceita).join('')}</div>`:''}</div>`).join('');
+  const cartao=RITUAL.map(r=>`<p>${r[0]} ${esc(r[1])}</p>`).join('');
+  const medico=NOITE_MEDICO.map(u=>`<li>${esc(u)}</li>`).join('');
+  return `<div class="wrap"><section class="parte presente" id="presente-noites">
+    ${presenteCab(3,"🌙","Noites de Paz","Infusões e cuidados tradicionais para relaxar no fim do dia, aliviar a tensão do corpo e deitar com tranquilidade.")}
+    <div id="noitesAviso"></div>
+    <div class="card" style="margin-top:12px">
+      <h3 class="mini-tit">🕯️ A hora antes de deitar</h3>
+      <p class="sec-sub no-print">Marque o que já fez hoje. Amanhã a lista começa de novo.</p>
+      <div class="feira-topo no-print"><span id="ritualConta"></span></div>
+      <ul class="feira">${ritual}</ul>
+    </div>
+    <h3 class="mini-tit" style="margin-top:22px">🫖 As infusões da noite</h3>
+    <p class="sec-sub">Uma por noite, nunca todas juntas. Toque no nome da receita para ver o modo completo no manual.</p>
+    <div class="gel-grade">${infus}</div>
+    <div class="card" style="margin-top:22px"><h3 class="mini-tit">Quando o sono não vem</h3><ul class="lista-avisos">${listaAvisos(SEM_SONO)}</ul></div>
+    <div class="card" style="margin-top:16px"><h3 class="mini-tit">Para soltar a tensão do corpo</h3><ul class="lista-avisos">${listaAvisos(TENSAO)}<li><span class="ic">🦶</span><span><b>Escalda-pés.</b> Bacia com água morna até o tornozelo, por 10 minutos. Teste a água com o cotovelo antes. Quem tem diabetes, má circulação ou ferida no pé: água só morninha e pergunte ao médico.</span></li></ul></div>
+    <div class="destaque-aviso" style="margin-top:16px"><h3>🩺 Converse com o médico se</h3><ul class="pres-ul">${medico}</ul></div>
+    <div class="gel-cartao noite-cartao" style="margin-top:22px">
+      <div class="gel-cab"><b>Noites de Paz</b><span>O cartão da cabeceira</span></div>
+      ${cartao}
+      <p class="gel-rodape">Tradição popular: anda junto com o remédio do médico, nunca no lugar.</p>
+    </div>
+    <div class="no-print" style="margin-top:14px"><button class="btn btn-verde" data-imprimir="presente-noites">🖨️ Imprimir o cartão da cabeceira</button></div>
   </section></div>`;
 }
 
 /* ---------- comportamento dos presentes ---------- */
-let feiraMarcados=null; /* carregado em ligarPresentes(), depois que o "store" existe */
+let quintalMarcados=null, costumesHoje=null, ritualHoje=null; /* carregados em ligarPresentes(), depois que o "store" existe */
+function diaGuardado(chave){const s=store.get(chave,null);return new Set(s&&s.dia===hojeChave()?s.itens:[]);}
+function contar(seletor,set,el,txt){const n=$$(seletor).length;$$(seletor).forEach(c=>c.checked=set.has(c.dataset[Object.keys(c.dataset)[0]]));const e=$(el);if(e)e.textContent=txt(set.size,n);}
 function atualizarPresentes(){
-  $$('.cond').forEach(d=>{const meu=perfil.has(d.dataset.cond);d.classList.toggle('meu',meu);if(meu&&!d.dataset.mexeu)d.open=true;});
-  const fm=$('#folhaMedico'); if(fm) fm.innerHTML=htmlFolhaMedico();
-  $$('#folhaMedico [data-imprimir]').forEach(ligarImprimir);
+  const av=$('#noitesAviso'); if(!av) return;
+  const meus=Object.keys(NOITE_PERFIL).filter(k=>perfil.has(k));
+  av.innerHTML=meus.length?`<div class="card noite-perfil" style="margin-top:12px"><h3 class="mini-tit">Pelo seu perfil de cuidado</h3><ul class="lista-avisos">${meus.map(k=>`<li><span class="ic">${ALERTAS[k].i}</span><span>${esc(NOITE_PERFIL[k])}</span></li>`).join('')}</ul></div>`:'';
 }
 function atualizarFeira(){
-  const caixas=$$('[data-feira]');
-  caixas.forEach(c=>c.checked=feiraMarcados.has(c.dataset.feira));
-  const el=$('#feiraConta'); if(el) el.textContent=`${feiraMarcados.size} de ${caixas.length} itens já na sacola`;
+  contar('[data-quintal]',quintalMarcados,'#quintalConta',(a,n)=>`${a} de ${n} plantas no seu quintal`);
+  contar('[data-costume]',costumesHoje,'#costumeConta',(a,n)=>`${a} de ${n} costumes hoje`);
+  contar('[data-ritual]',ritualHoje,'#ritualConta',(a,n)=>`${a} de ${n} passos hoje`);
 }
 function imprimirSo(id){
   const alvo=document.getElementById(id); if(!alvo) return;
@@ -1195,14 +1216,16 @@ function imprimirSo(id){
 }
 function ligarImprimir(b){ b.addEventListener('click',()=>imprimirSo(b.dataset.imprimir)); }
 function ligarPresentes(){
-  feiraMarcados=new Set(store.get('feira',[]));
-  $$('.cond').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{d.dataset.mexeu='1';}));
-  $$('[data-feira]').forEach(c=>c.addEventListener('change',()=>{
-    c.checked?feiraMarcados.add(c.dataset.feira):feiraMarcados.delete(c.dataset.feira);
-    store.set('feira',[...feiraMarcados]); atualizarFeira();
+  quintalMarcados=new Set(store.get('quintal',[]));
+  costumesHoje=diaGuardado('costumes');
+  ritualHoje=diaGuardado('ritual');
+  const ligar=(sel,attr,set,salvar)=>$$(sel).forEach(c=>c.addEventListener('change',()=>{
+    c.checked?set.add(c.dataset[attr]):set.delete(c.dataset[attr]); salvar(); atualizarFeira();
   }));
-  const lp=$('#feiraLimpar'); if(lp) lp.addEventListener('click',()=>{feiraMarcados.clear();store.set('feira',[]);atualizarFeira();});
-  $$('.presente:not(#presente-remedio) [data-imprimir]').forEach(ligarImprimir);
+  ligar('[data-quintal]','quintal',quintalMarcados,()=>store.set('quintal',[...quintalMarcados]));
+  ligar('[data-costume]','costume',costumesHoje,()=>store.set('costumes',{dia:hojeChave(),itens:[...costumesHoje]}));
+  ligar('[data-ritual]','ritual',ritualHoje,()=>store.set('ritual',{dia:hojeChave(),itens:[...ritualHoje]}));
+  $$('.presente [data-imprimir]').forEach(ligarImprimir);
 }
 
 /* ============================================================
@@ -1438,7 +1461,7 @@ function htmlRodape(){
 /* ---------- montagem ---------- */
 function montar(){
   $('#app').innerHTML=[htmlCapa(),htmlCarta(),htmlComo(),htmlPresentesAtalho(),htmlSintomas(),htmlPerfil(),htmlRotina(),htmlFerramentas(),
-    P.map(htmlParte).join(''),htmlPresenteRemedio(),htmlPresenteFeira(),htmlPresenteGeladeira(),
+    P.map(htmlParte).join(''),htmlPresenteBemEstar(),htmlPresenteQuintal(),htmlPresenteNoites(),
     htmlTabela(),htmlDespedida(),htmlRodape()].join('');
   ligarEventos();
   ligarPresentes();
