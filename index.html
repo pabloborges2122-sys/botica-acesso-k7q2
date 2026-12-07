@@ -670,6 +670,415 @@ cuidado:"Grávida e quem amamenta não tomam de jeito nenhum (boldo e carqueja).
 medico:"Dor forte na barriga do lado direito, pele ou olho amarelado, urina escura: pare e procure o médico.",
 alertas:["alcool","gravida","vesicula","figado","diabetes","pressao"]});
 
+/* ===== RECEITAS NOVAS (v3, dez/2026) — 39 preparos que entram nas Partes 2 a 7 =====
+   Ficam num arquivo só para facilitar a revisão. No fim do arquivo, R é reordenado pela parte
+   (ordenação estável), então cada receita nova aparece no fim da sua parte, antes dos presentes. */
+
+/* ---------- PARTE 2 — DIGESTÃO (+7) ---------- */
+
+R.push({p:2,id:"t-alcachofra",nome:"Tintura de alcachofra",sub:"a folha amarga do almoço gorduroso",tipo:"Tintura",mom:["tarde"],ico:"🥬",
+uso:"Não é o coração da alcachofra que vai à mesa: é a folha, a parte amarga que ninguém come. Os antigos usavam depois da comida gordurosa, quando a barriga fica pesada e dá aquele enjoo de fritura. É um dos amargos mais estudados para a má digestão.",
+ing:["20 g de folha de alcachofra seca, picada (umas 6 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a folha seca com a mão ou a tesoura.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água, depois do almoço ou do jantar pesado. Até 2 vezes por dia, por no máximo 2 semanas seguidas.",
+dica:"É bem amarga. Se não descer, pingue num chá morno de erva-doce ou de hortelã.",
+cuidado:"Quem tem pedra na vesícula ou já teve o canal da bile entupido não usa: a alcachofra faz a vesícula trabalhar. Quem tem alergia a margarida, camomila ou arnica pode ter alergia (é da mesma família). Grávida e quem amamenta não usam.",
+medico:"Dor forte embaixo das costelas do lado direito, com febre, olho amarelo ou vômito: é caso de médico, pode ser a vesícula.",
+alertas:["alcool","vesicula","alergia","gravida"]});
+
+R.push({p:2,id:"t-dente-leao",nome:"Tintura de dente-de-leão",sub:"a ‘praga’ do quintal que os antigos guardavam",tipo:"Tintura",mom:["manha","tarde"],ico:"🌼",
+uso:"O dente-de-leão é aquela florzinha amarela que vira bolinha de soprar. Para muita gente é mato; para os antigos era amargo de estômago e de ‘limpar’ o corpo, porque faz urinar mais. Usa-se a raiz, que é a parte mais forte.",
+ing:["20 g de raiz de dente-de-leão seca, picada (comprada em casa de produtos naturais)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Quebre ou pique a raiz em pedacinhos.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água, antes do almoço. Até 2 vezes por dia, por até 4 semanas. Tome cedo: ela faz urinar, e de noite atrapalha o sono.",
+dica:"Só colha do quintal se tiver certeza da planta e de que o lugar não recebe veneno, cachorro nem fumaça de rua. Na dúvida, compre a raiz seca.",
+cuidado:"Faz urinar mais: quem toma diurético, remédio de pressão, de coração ou lítio fala com o médico antes. Quem tem pedra na vesícula, úlcera ou gastrite não usa. Alergia a margarida e camomila: pode ter alergia. Grávida não usa a tintura.",
+medico:"Inchaço nas pernas, falta de ar ou urina muito pouca não se resolvem com planta: procure o médico.",
+alertas:["alcool","pressao","vesicula","gastrite","alergia","gravida"]});
+
+R.push({p:2,id:"t-cardo-mariano",nome:"Tintura de cardo-mariano",sub:"a semente do cardo de folha manchada",tipo:"Tintura",mom:["tarde"],ico:"🌰",
+uso:"O cardo-mariano é um cardo de folha com veios brancos, e a semente dele é usada há séculos na Europa por quem exagerou na comida gordurosa. Os antigos chamavam de ‘planta do fígado’. É um costume de apoio para depois dos excessos, não tratamento de doença.",
+ing:["20 g de semente de cardo-mariano","100 ml da mistura de tintura","1 vidro de boca larga","Pilão ou liquidificador para quebrar a semente"],
+passos:["Quebre a semente no pilão ou bata rapidinho no liquidificador seco: inteira, ela não solta quase nada.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe com pano fino e passe para o vidro âmbar."],
+dose:"20 gotas em meio copo de água, depois do almoço, nos dias de excesso. Até 2 vezes por dia, por até 4 semanas.",
+dica:"Quem não pode com álcool faz o chá da semente quebrada: 1 colher de chá numa xícara de água fervendo, tampado por 10 minutos.",
+cuidado:"Quem TEM doença de fígado (hepatite, gordura no fígado, cirrose) não toma tintura: álcool é exatamente o que o fígado doente não pode. Fale com o médico. Alergia a margarida e camomila: pode ter alergia. Pode baixar um pouco o açúcar: quem tem diabetes mede. Grávida não usa.",
+medico:"Olho ou pele amarelada, urina escura, barriga inchada ou cansaço que não passa: procure o médico. Nenhuma planta trata o fígado doente.",
+alertas:["alcool","figado","alergia","diabetes","gravida"]});
+
+R.push({p:2,id:"t-mil-folhas",nome:"Tintura de mil-folhas",sub:"a ‘erva-de-carpinteiro’ do amargo suave",tipo:"Tintura",mom:["tarde"],ico:"🌿",
+uso:"A mil-folhas (ou aquileia) tem a folha recortadinha como pena e uma florada branca em guarda-chuva. Os antigos usavam como amargo suave, para a digestão lenta, o gás e a cólica de barriga. É menos amarga que a carqueja e o boldo.",
+ing:["20 g de mil-folhas seca (folha e flor), picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a erva seca.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 gotas em meio copo de água morna, depois das refeições. Até 3 vezes por dia, por até 2 semanas.",
+dica:"Planta fácil de pegar em vaso e muito bonita florida. Seque as pontas floridas de cabeça para baixo, à sombra.",
+cuidado:"Grávida não usa de jeito nenhum: a mil-folhas mexe com o útero. Alergia a margarida, camomila e arnica: pode ter alergia, e em algumas pessoas a pele fica sensível ao sol. Quem usa anticoagulante fala com o médico.",
+medico:"Cólica forte que não passa, com febre, vômito ou sangue nas fezes: procure o médico.",
+alertas:["alcool","gravida","alergia","anticoag"]});
+
+R.push({p:2,id:"t-goiabeira",nome:"Tintura de folha de goiabeira",sub:"para o intestino que soltou",tipo:"Tintura",mom:["qualquer"],ico:"🍐",
+uso:"A folha da goiabeira é o remédio mais antigo do quintal brasileiro para o intestino solto. É adstringente: ‘amarra’. O próprio Formulário de Fitoterápicos da Anvisa traz a folha da goiabeira para a diarreia leve, sem febre e sem sangue.",
+ing:["20 g de folha de goiabeira seca, picada (ou o broto novo, seco à sombra)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Seque as folhas novas à sombra por uns dias e pique.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas em meio copo de água, depois de cada evacuação mole, até 4 vezes por dia. No máximo 2 dias. Junto, beba muito líquido e soro caseiro.",
+dica:"O mais importante na diarreia é repor a água: 1 litro de água filtrada, 1 colher de chá rasa de sal e 2 colheres de sopa de açúcar. A gotinha ajuda; o soro é que segura.",
+cuidado:"Criança, idoso fraquinho e grávida com diarreia vão ao médico, não à tintura: eles desidratam rápido. Quem tem intestino preso não usa. Pode baixar o açúcar do sangue: quem tem diabetes mede.",
+medico:"Diarreia com sangue, febre, vômito que não deixa beber, boca seca, pouco xixi, ou que passa de 2 dias: procure o médico ou o posto.",
+alertas:["alcool","crianca","gravida","diabetes"]});
+
+R.push({p:2,id:"t-manjericao",nome:"Tintura de manjericão",sub:"o cheiro da horta para a barriga estufada",tipo:"Tintura",mom:["tarde"],ico:"🌱",
+uso:"O manjericão não é só do molho de tomate. Os antigos usavam a folha para o gás, a barriga estufada e o enjoo depois da comida. Feita com a folha fresca do vaso, dá uma tintura muito perfumada.",
+ing:["Folha fresca de manjericão para encher meio vidro (ou 20 g da seca)","Mistura forte (9 de álcool pra 1 de água) se for fresca; a normal se for seca","1 vidro de boca larga"],
+passos:["Colha de manhã, depois que o orvalho secar.","Rasgue as folhas com a mão e encha meio vidro sem apertar.","Cubra com a mistura até passar dois dedos.","15 dias no escuro sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"15 gotas em meio copo de água morna, depois do almoço e do jantar. Por até 2 semanas seguidas.",
+dica:"Corte sempre as flores do pé de manjericão: assim ele dá mais folha e dura mais no vaso.",
+cuidado:"Grávida e quem amamenta não usam a tintura. Criança pequena também não: o manjericão concentrado não é para eles. No tempero, todo mundo pode.",
+medico:"Barriga estufada todo dia, com dor ou perda de peso sem explicação, merece consulta.",
+alertas:["alcool","gravida","crianca"]});
+
+R.push({p:2,id:"t-coentro",nome:"Tintura de semente de coentro",sub:"a semente que acalma o gás",tipo:"Tintura",mom:["tarde","noite"],ico:"🟤",
+uso:"Quem tem pé de coentro sabe: deixa ele florir e vêm as bolinhas que, secas, são a semente. No mundo todo ela é usada para o gás e a cólica de barriga, igual a erva-doce. Tem um cheiro de casca de laranja, nada a ver com a folha.",
+ing:["20 g de semente de coentro (umas 4 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Amasse as sementes no pilão ou com o fundo de um copo, só para abrir.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água morna, depois das refeições. Até 3 vezes por dia.",
+dica:"Coentro, erva-doce e cominho são primos de gás. 10 gotas de coentro com 10 de erva-doce fazem um vidrinho de ‘barriga leve’.",
+cuidado:"Quem tem alergia a cenoura, salsão, aipo ou erva-doce pode ter alergia (mesma família). Grávida não usa a tintura. Para criança, não.",
+medico:"Barriga dura e inchada, sem soltar gases nem evacuar, com dor forte: é urgência.",
+alertas:["alcool","alergia","gravida","crianca"]});
+
+/* ---------- PARTE 3 — CALMA E SONO (+7) ---------- */
+
+R.push({p:3,id:"t-cidreira-arbusto",nome:"Tintura de erva-cidreira de arbusto",sub:"a ‘cidreira de moita’, falsa-melissa",tipo:"Tintura",mom:["noite","tarde"],ico:"🍃",
+uso:"No Brasil, ‘erva-cidreira’ é nome de três plantas. Esta é a de arbusto, que cresce em moita, tem folha áspera e florzinha lilás. É a cidreira do Nordeste e do interior, usada para o nervoso, para dormir e para a barriga que embrulha. O Formulário de Fitoterápicos da Anvisa também traz ela como calmante suave.",
+ing:["Folha fresca de erva-cidreira de arbusto para encher meio vidro (ou 20 g da seca)","Mistura forte se for fresca; normal se for seca","1 vidro de boca larga"],
+passos:["Colha as pontas com folha, de manhã.","Pique e encha meio vidro sem apertar.","Cubra com a mistura até passar dois dedos.","15 dias no escuro sacudindo todo dia. Coe e guarde no âmbar."],
+dose:"20 gotas em meio copo de água morna, até 3 vezes por dia nos dias de nervoso; a última meia hora antes de deitar.",
+dica:"Não confunda: a melissa (Parte 3) tem folha lisinha e cresce rasteira; o capim-santo é de folha comprida; esta é de galho, folha áspera e cheiro de limão.",
+cuidado:"Soma com calmante e remédio de dormir. Pode baixar um pouco a pressão: quem já toma remédio de pressão repara se ficar tonto. Grávida não usa.",
+medico:"Ansiedade que não deixa trabalhar, comer ou dormir por semanas: procure o médico ou o posto. Pensamento de se machucar: ligue 188 (CVV).",
+alertas:["alcool","sedativo","pressao","gravida"]});
+
+R.push({p:3,id:"t-valeriana",nome:"Tintura de valeriana",sub:"a raiz de cheiro forte para a noite teimosa",tipo:"Tintura",mom:["noite"],ico:"🌙",
+uso:"A valeriana é a raiz de sono mais famosa da Europa, e é a base de vários calmantes naturais de farmácia. Tem um cheiro forte, de queijo curado, que espanta à primeira vista. Os antigos usavam para a insônia de quem não consegue desligar a cabeça.",
+ing:["20 g de raiz de valeriana seca, picada","100 ml da mistura de tintura","1 vidro de boca larga, bem tampado (o cheiro é forte)"],
+passos:["Pique a raiz em pedaços pequenos.","Ponha no vidro e cubra com a mistura.","Feche bem, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 a 30 gotas em meio copo de água, meia hora a uma hora antes de deitar. Ela leva uns dias para mostrar efeito. Use por até 4 semanas e dê um descanso.",
+dica:"O cheiro some quase todo numa xícara de chá de camomila ou de melissa, que ainda somam no sono.",
+cuidado:"Dá sono: não dirija nem mexa com máquina depois. Não junte com remédio de dormir, calmante de tarja preta, antidepressivo ou bebida. Grávida, quem amamenta e criança não usam. Quem tem doença de fígado fala com o médico.",
+medico:"Insônia que passa de um mês, ronco alto com cansaço de dia, ou tristeza que não vai embora: converse com o médico.",
+alertas:["alcool","sedativo","gravida","crianca","figado"]});
+
+R.push({p:3,id:"t-alfazema",nome:"Tintura de alfazema",sub:"a lavanda da gaveta, agora no vidrinho",tipo:"Tintura",mom:["noite"],ico:"💜",
+uso:"A alfazema (lavanda) é o cheiro de roupa limpa da casa da avó. Além do sachê na gaveta, a flor seca era usada para o nervoso e para o sono leve. A tintura fica roxinha e perfumada.",
+ing:["15 g de flor de alfazema seca, própria para chá (umas 5 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as flores no vidro sem esmagar.","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"10 a 15 gotas numa xícara de água morna ou de chá, à noite. Por até 4 semanas.",
+dica:"Use a flor seca vendida para chá. NUNCA ponha óleo essencial de lavanda na água: óleo essencial não se bebe.",
+cuidado:"Soma com calmante e remédio de dormir. Grávida, quem amamenta e criança não usam a tintura. Quem tem alergia a perfume pode reagir.",
+medico:"Nervoso que vem com aperto no peito, falta de ar ou desmaio: é emergência, ligue 192.",
+alertas:["alcool","sedativo","gravida","crianca","alergia"]});
+
+R.push({p:3,id:"t-tilia",nome:"Tintura de tília",sub:"a flor da árvore que perfuma a rua",tipo:"Tintura",mom:["noite"],ico:"🌳",
+uso:"A tília é uma árvore de flor miudinha e cheirosa, muito usada pelos imigrantes do Sul. O chá de tília era o calmante da noite e o chá de suar quando a gripe começava. A tintura guarda as duas coisas.",
+ing:["20 g de flor de tília seca (com a ‘asinha’ que vem junto)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as flores no vidro e empurre para baixo com a colher.","Cubra com a mistura até em cima: elas boiam.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas numa xícara de água quente ou de chá, meia hora antes de deitar.",
+dica:"No começo do resfriado, os antigos tomavam o chá de tília bem quente e iam para debaixo da coberta suar.",
+cuidado:"Soma com calmante e remédio de dormir. Quem tem doença do coração fala com o médico antes. Grávida e criança: só a versão sem álcool, e com orientação.",
+medico:"Febre alta, falta de ar ou gripe que piora depois de 3 dias: procure o médico.",
+alertas:["alcool","sedativo","pressao","gravida","crianca"]});
+
+R.push({p:3,id:"t-lupulo",nome:"Tintura de lúpulo",sub:"a flor da cerveja que dá sono",tipo:"Tintura",mom:["noite"],ico:"🍺",
+uso:"O lúpulo é a florzinha verde que dá o amargo da cerveja. Os antigos repararam que quem colhia lúpulo vivia com sono, e passaram a usar para a insônia. É costume encher travesseirinho com a flor seca.",
+ing:["15 g de flor (cone) de lúpulo seca","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha os cones no vidro, apertando com a colher.","Cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água, meia hora antes de deitar. Por até 4 semanas.",
+dica:"Valeriana e lúpulo juntos são uma dupla antiga de sono: 10 gotas de cada.",
+cuidado:"Dá sono: não dirija depois. Não junte com remédio de dormir nem bebida. Quem tem depressão não usa. Quem tem ou teve câncer de mama, de útero ou de próstata não usa: o lúpulo age parecido com hormônio. Grávida e criança não usam.",
+medico:"Sono demais durante o dia, desânimo ou tristeza que não passa: procure o médico.",
+alertas:["alcool","sedativo","gravida","crianca"]});
+
+R.push({p:3,id:"t-flor-laranjeira",nome:"Tintura de flor de laranjeira",sub:"o cheiro de casamento que acalma",tipo:"Tintura",mom:["noite","qualquer"],ico:"🤍",
+uso:"A flor da laranjeira-amarga (a laranja-da-terra) é o perfume dos buquês de noiva de antigamente. As avós faziam ‘água de flor de laranjeira’ para o nervoso e o sono leve. O Formulário de Fitoterápicos da Anvisa traz a flor como calmante suave.",
+ing:["20 g de flor de laranjeira seca (ou flores frescas para encher meio vidro, de pé sem veneno)","Mistura normal se for seca; forte se for fresca","1 vidro de boca larga"],
+passos:["Ponha as flores no vidro sem esmagar.","Cubra com a mistura até passar dois dedos.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe com cuidado e passe para o vidro âmbar."],
+dose:"20 gotas em meio copo de água, até 3 vezes por dia nos dias de nervoso; a última meia hora antes de deitar.",
+dica:"Pode usar a flor de qualquer laranjeira do quintal, mas a da laranja-da-terra (a azeda) é a mais cheirosa.",
+cuidado:"Soma com calmante e remédio de dormir. Quem tem pressão alta ou arritmia fala com o médico antes. Grávida e criança: só a versão sem álcool, com orientação.",
+medico:"Coração disparado com dor no peito, falta de ar ou desmaio: é emergência, ligue 192.",
+alertas:["alcool","sedativo","pressao","gravida","crianca"]});
+
+R.push({p:3,id:"t-composta-noite",nome:"O vidrinho da noite (tintura composta)",sub:"camomila, melissa e maracujá no mesmo frasco",tipo:"Tintura",mom:["noite"],ico:"🌛",
+uso:"Depois que você já tem as tinturas da Parte 3 coadas, dá para juntar as três mais usadas num vidrinho só, na proporção certa. É o frasco do criado-mudo: camomila para o nervoso, melissa para o coração acelerado e maracujá para pegar no sono.",
+ing:["40 ml de tintura de camomila pronta","30 ml de tintura de melissa pronta","30 ml de tintura de folha de maracujá pronta","1 vidro âmbar de 100 ml com conta-gotas"],
+passos:["Confira as datas: as três tinturas têm que estar dentro da validade.","Com um copinho medidor ou seringa sem agulha, ponha as três no vidro âmbar.","Tampe e sacuda.","Etiquete com os nomes e a data mais antiga das três: essa é a validade do vidrinho."],
+dose:"20 gotas numa xícara de água morna ou de chá, meia hora antes de deitar. Use por até 4 semanas e dê uma semana de descanso.",
+dica:"Não tem as três? Faça com duas (camomila e melissa, metade de cada). O que não pode é subir a dose para ‘dar mais efeito’.",
+cuidado:"Junta os cuidados das três plantas: soma com calmante, remédio de dormir e bebida; quem tem tireoide fala com o médico (melissa); alergia a margarida (camomila). Grávida, quem amamenta e criança não usam. Não dirija depois.",
+medico:"Insônia que dura mais de um mês, tristeza que não passa ou pensamento de se machucar: procure o médico ou ligue 188 (CVV).",
+alertas:["alcool","sedativo","tireoide","alergia","anticoag","gravida","crianca"]});
+
+/* ---------- PARTE 4 — INVERNO (+6) ---------- */
+
+R.push({p:4,id:"t-salvia",nome:"Tintura de sálvia — só para gargarejo",sub:"a folha aveludada da garganta",tipo:"Uso por fora",mom:["qualquer"],ico:"🌿",
+uso:"A sálvia, de folha cinza-esverdeada e aveludada, é a erva do gargarejo em boa parte do mundo. Os antigos usavam para a garganta inflamada e para a gengiva sensível. O Formulário de Fitoterápicos da Anvisa traz a folha para as inflamações da boca e da garganta.",
+ing:["20 g de folha de sálvia seca, picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique as folhas secas.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: SÓ GARGAREJO."],
+dose:"30 gotas em meio copo de água morna. Gargareje bem, bocheche e cuspa. Até 3 vezes por dia, por até 1 semana.",
+dica:"Pingue também uma colher de chá de mel na água do gargarejo: suaviza o gosto e a garganta.",
+cuidado:"NÃO ENGOLIR: a sálvia concentrada tem uma substância que, engolida em quantidade, faz mal aos nervos. Grávida, quem amamenta e quem tem epilepsia não usam. Não faça em criança que ainda não sabe gargarejar e cuspir.",
+medico:"Placas brancas na garganta, febre alta, dificuldade de engolir ou de abrir a boca: é caso de médico.",
+alertas:["externo","gravida","crianca"]});
+
+R.push({p:4,id:"t-malva",nome:"Tintura de malva — gargarejo e bochecho",sub:"a malva do gargarejo da vó",tipo:"Uso por fora",mom:["qualquer"],ico:"🌸",
+uso:"A malva é a planta de folha redonda e flor rosa-arroxeada que se planta em lata na janela. O gargarejo de malva é dos mais conhecidos do Brasil para garganta irritada, aftas e gengiva inflamada. Ela é ‘mole’: deixa uma camadinha suave na boca.",
+ing:["20 g de folha e flor de malva seca","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a malva seca.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: GARGAREJO."],
+dose:"30 gotas em meio copo de água morna. Gargareje ou bocheche e cuspa. Até 4 vezes por dia.",
+dica:"Para afta, o chá de malva bem forte e frio também serve de bochecho, sem o ardido do álcool.",
+cuidado:"É para gargarejar e cuspir. Não faça em criança que ainda não sabe cuspir. Grávida: prefira o chá de malva para o gargarejo.",
+medico:"Afta que não fecha em 2 semanas, ferida na boca que sangra ou dói muito, ou garganta com febre alta: procure o médico ou o dentista.",
+alertas:["externo","crianca"]});
+
+R.push({p:4,id:"t-tanchagem",nome:"Tintura de tanchagem — gargarejo",sub:"a ‘orelha-de-veado’ da beira do caminho",tipo:"Uso por fora",mom:["qualquer"],ico:"🍃",
+uso:"A tanchagem (ou transagem) é a plantinha de folha larga com nervuras compridas, que nasce em calçada e beira de estrada. Os antigos usavam para gargarejo de garganta inflamada e para a gengiva. A Anvisa traz a tanchagem para as inflamações da boca e da garganta.",
+ing:["20 g de folha de tanchagem seca, picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique as folhas secas.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: GARGAREJO."],
+dose:"30 gotas em meio copo de água morna. Gargareje e cuspa. Até 3 vezes por dia.",
+dica:"Compre seca ou colha de um canteiro seu. A da calçada pega poeira, xixi de cachorro e fumaça.",
+cuidado:"É para gargarejar e cuspir. Não faça em criança que ainda não sabe cuspir. Grávida: prefira o chá para o gargarejo.",
+medico:"Garganta com placas brancas, febre alta, dificuldade de engolir ou de abrir a boca: procure o médico.",
+alertas:["externo","crianca"]});
+
+R.push({p:4,id:"t-sabugueiro",nome:"Tintura de flor de sabugueiro",sub:"para o começo do resfriado — só a flor",tipo:"Tintura",mom:["noite"],ico:"🤍",
+uso:"O sabugueiro é o arbusto de florada branca em ‘prato’. Os antigos davam o chá da flor bem quente no começo do resfriado, para suar e ir para a cama. A tintura deixa isso pronto para pingar no chá.",
+ing:["20 g de flor de sabugueiro seca","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha as flores no vidro e empurre para baixo: elas boiam.","Cubra com a mistura até em cima.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas numa xícara de chá quente, até 3 vezes por dia, só nos primeiros dias do resfriado (no máximo 1 semana).",
+dica:"Fica ótimo com mel e limão no chá quente, e com tília (Parte 3): 10 gotas de cada.",
+cuidado:"USE SÓ A FLOR. Folha, casca, raiz e fruto verde do sabugueiro fazem mal, e o fruto maduro cru também. Faz suar e urinar: quem toma diurético ou remédio de pressão fala com o médico. Grávida e criança não usam a tintura.",
+medico:"Febre alta, falta de ar, dor no peito, ou gripe que piora depois de 3 dias: procure o médico.",
+alertas:["alcool","pressao","gravida","crianca"]});
+
+R.push({p:4,id:"t-equinacea",nome:"Tintura de equinácea",sub:"a flor roxa dos índios norte-americanos",tipo:"Tintura",mom:["manha","qualquer"],ico:"🟣",
+uso:"A equinácea é a flor roxa de miolo espetado que os povos indígenas da América do Norte usavam quando o resfriado chegava. Hoje é uma das plantas mais vendidas no mundo para os primeiros dias de gripe, e está no Formulário de Fitoterápicos da Anvisa.",
+ing:["20 g de equinácea seca (raiz ou a planta florida), picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a planta seca.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"20 gotas em meio copo de água, 3 vezes por dia, a partir do primeiro espirro. No máximo 10 dias seguidos.",
+dica:"Ela deixa a língua formigando: é normal, é sinal de que a tintura ficou boa.",
+cuidado:"Quem tem doença autoimune (lúpus, artrite reumatoide, esclerose múltipla), HIV, ou toma remédio que abaixa a imunidade (transplante, corticoide forte) não usa. Alergia a margarida e camomila: pode ter alergia. Grávida, quem amamenta e criança não usam.",
+medico:"Febre alta, falta de ar, dor no peito, ou resfriado que passa de 10 dias: procure o médico.",
+alertas:["alcool","alergia","gravida","crianca"]});
+
+R.push({p:4,id:"t-alho",nome:"Tintura de alho",sub:"o dente de alho no vidrinho do inverno",tipo:"Tintura",mom:["manha"],ico:"🧄",
+uso:"O alho é o remédio de cozinha mais antigo do mundo. No inverno, os antigos comiam alho cru e guardavam alho no álcool ou na cachaça para pingar no chá com mel quando a garganta arranhava. O cheiro é forte; o costume, mais ainda.",
+ing:["30 g de alho descascado (uns 8 dentes), amassado","100 ml da mistura forte (9 de álcool pra 1 de água)","1 vidro de boca larga, bem tampado"],
+passos:["Amasse os dentes e espere 10 minutos antes de pôr no álcool: é quando o alho ‘acorda’.","Ponha no vidro e cubra com a mistura forte.","Feche bem, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"10 gotas numa xícara de chá morno com mel e limão, de manhã, nos dias de frio. No máximo 2 vezes por dia, por até 2 semanas.",
+dica:"Use a mistura forte de propósito: alho tem muita água, e a mistura fraca deixa o vidro estragar. NUNCA guarde alho no óleo fora da geladeira.",
+cuidado:"Alho concentrado afina o sangue: quem usa anticoagulante ou AAS, ou vai operar, não usa. Quem tem gastrite ou refluxo sente queimação. Pode mexer com alguns remédios de HIV. Grávida e quem amamenta: o alho da comida pode, a tintura não.",
+medico:"Febre alta, falta de ar, catarro com sangue, ou gripe que não melhora em 3 dias: procure o médico.",
+alertas:["alcool","anticoag","gastrite","gravida","crianca"]});
+
+/* ---------- PARTE 5 — USO POR FORA (+7) ---------- */
+
+R.push({p:5,id:"t-castanha-india",nome:"Tintura de castanha-da-índia",sub:"a fricção da perna pesada — NUNCA se bebe",tipo:"Uso por fora",mom:["noite"],ico:"🌰",
+uso:"A castanha-da-índia é a semente lustrosa de uma árvore europeia, base de muito gel para perna cansada. Os antigos faziam o álcool dela para massagear de baixo para cima as pernas pesadas e inchadas do fim do dia.",
+ing:["20 g de castanha-da-índia seca, quebrada em pedaços (comprada em casa de produtos naturais)","100 ml de álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga"],
+passos:["Quebre as castanhas com um martelo, dentro de um pano.","Ponha no vidro e cubra com o álcool.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO — NÃO BEBER.","Para usar: passe nas pernas e massageie sempre do tornozelo para o joelho."],
+dose:"Fricção à noite, 1 vez por dia, com as pernas para cima depois.",
+dica:"O que mais ajuda a perna pesada é deitar com os pés acima do coração por 15 minutos. A fricção é o carinho que acompanha.",
+cuidado:"A CASTANHA CRUA É VENENOSA POR DENTRO: nunca beba e guarde longe das crianças. Só em pele inteira: nada de ferida, úlcera de perna ou pele rachada. Não esfregue com força em cima da veia saltada.",
+medico:"Uma perna só inchada, quente, vermelha e doendo (principalmente depois de viagem longa ou cirurgia) pode ser trombose: vá ao pronto-socorro na hora.",
+alertas:["externo","crianca","alergia"]});
+
+R.push({p:5,id:"t-hamamelis",nome:"Tintura de hamamélis",sub:"a ‘água’ que fecha e refresca a pele",tipo:"Uso por fora",mom:["qualquer"],ico:"🍂",
+uso:"A hamamélis é um arbusto americano de casca e folha adstringentes, famosa no mundo como ‘água de hamamélis’. Os antigos usavam para a pele irritada, o vermelhinho depois do barbear, a picada de inseto e as pernas cansadas.",
+ing:["20 g de folha ou casca de hamamélis seca","100 ml de álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga"],
+passos:["Ponha a hamamélis no vidro e cubra com o álcool.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO.","Para usar: 1 colher de sopa em meio copo de água fria. Molhe um algodão ou pano e passe na pele."],
+dose:"Compressa ou passada na pele 2 a 3 vezes por dia.",
+dica:"Guarde a mistura já diluída na geladeira: gelada, refresca ainda mais a picada e a pele quente de sol.",
+cuidado:"Só por fora, sempre diluída. Não passe em ferida aberta nem perto dos olhos. Teste antes num pedacinho do braço: pele sensível pode avermelhar.",
+medico:"Pele com bolha, pus, febre ou vermelhidão que se espalha: procure o médico.",
+alertas:["externo","alergia"]});
+
+R.push({p:5,id:"t-confrei",nome:"Tintura de confrei",sub:"a ‘consolda’ da junta e da pancada — NUNCA se bebe",tipo:"Uso por fora",mom:["noite"],ico:"🥬",
+uso:"O confrei é a folha grande e peluda que os antigos chamavam de consolda, porque era usada para pancada, torção e junta dolorida. Hoje se sabe que ele faz mal por dentro, e a Anvisa só permite o uso por fora, em pele inteira.",
+ing:["20 g de raiz ou folha de confrei seca","100 ml de álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga"],
+passos:["Pique o confrei seco.","Ponha no vidro e cubra com o álcool.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo bem grande: USO EXTERNO — NÃO BEBER.","Para usar: 1 colher de sopa em meio copo de água. Molhe um pano e ponha na junta ou na pancada por 15 minutos."],
+dose:"Compressa 2 vezes por dia, por no máximo 10 dias seguidos, e no máximo 4 a 6 semanas no ano.",
+dica:"Muita gente ainda come folha de confrei à milanesa ou toma o chá. Não faça: é justamente por dentro que ele estraga o fígado.",
+cuidado:"CONFREI NUNCA SE BEBE E NUNCA SE COME: faz mal ao fígado. Só em pele inteira, nada de ferida, corte ou arranhão. Grávida, quem amamenta e criança não usam nem por fora. Quem tem doença de fígado não usa.",
+medico:"Junta inchada, quente e vermelha com febre, ou dor que não deixa pisar: procure o médico.",
+alertas:["externo","gravida","crianca","figado"]});
+
+R.push({p:5,id:"t-hortela-pes",nome:"Álcool de hortelã para os pés",sub:"o frescor do fim do dia",tipo:"Uso por fora",mom:["noite"],ico:"🦶",
+uso:"É o primo do álcool de alecrim: a hortelã fresca no álcool, para passar nos pés cansados e quentes depois de um dia em pé. O que alivia é o geladinho da hortelã e a massagem. Também tira o cheiro do sapato fechado.",
+ing:["Folha de hortelã fresca para encher meio vidro (ou 20 g da seca)","Álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga, ou frasco com borrifador"],
+passos:["Rasgue as folhas e encha meio vidro sem apertar.","Cubra com o álcool até passar dois dedos.","Feche, etiquete e deixe 15 dias no escuro, sacudindo todo dia.","Coe e passe para um frasco com borrifador, com o rótulo: USO EXTERNO."],
+dose:"Borrife ou passe nos pés e massageie, à noite. Também dentro do sapato, que seca rápido.",
+dica:"Escalda-pés morno primeiro (veja o Presente 3) e o álcool de hortelã depois: é o fim de dia dos antigos.",
+cuidado:"Só por fora. Não passe em pé com rachadura aberta, frieira em carne viva ou ferida. Quem tem diabetes não esfrega o pé com força e olha o pé todo dia. Nada de hortelã forte no rosto de criança pequena e bebê.",
+medico:"Pé de quem tem diabetes com ferida, mudança de cor ou que perdeu a sensibilidade: vá ao posto de saúde logo.",
+alertas:["externo","crianca","diabetes"]});
+
+R.push({p:5,id:"t-eucalipto",nome:"Álcool de eucalipto para o peito",sub:"a fricção de cheiro forte — só adulto",tipo:"Uso por fora",mom:["noite"],ico:"🌲",
+uso:"A folha de eucalipto tem aquele cheiro que abre o nariz. Os antigos faziam a fricção no peito e nas costas nas noites de resfriado, e a inalação com a folha na água quente. O cheiro ajuda a sensação de nariz livre.",
+ing:["20 g de folha de eucalipto seca, picada (ou folha fresca para encher meio vidro)","100 ml de álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga"],
+passos:["Pique as folhas.","Ponha no vidro e cubra com o álcool.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: USO EXTERNO — NÃO BEBER.","Para usar: esfregue umas gotas nas mãos e massageie o peito e as costas."],
+dose:"Fricção à noite, nos dias de resfriado. Para inalar, use a folha (não o álcool): um punhado na água quente, fora do fogo, e respire o vapor de longe.",
+dica:"Na inalação, cuidado com a água: incline o rosto sem chegar perto, para não queimar. Nada de toalha na cabeça de criança.",
+cuidado:"NÃO BEBER. Não use em criança menor de 6 anos nem perto do nariz e do rosto de bebê: o eucalipto pode fechar a respiração deles. Quem tem asma pode ter crise com o cheiro forte. Grávida não usa. Longe dos olhos.",
+medico:"Falta de ar, chiado no peito, febre alta ou lábio roxo: é emergência.",
+alertas:["externo","crianca","gravida"]});
+
+R.push({p:5,id:"t-citronela",nome:"Álcool de citronela",sub:"o capim que espanta mosquito",tipo:"Uso por fora",mom:["noite"],ico:"🦟",
+uso:"A citronela é parente do capim-santo, mas não é de chá: é o capim de cheiro forte que se planta perto da porta para espantar mosquito. O álcool dela vira um borrifador para a roupa, a varanda e o mosquiteiro.",
+ing:["Folha fresca de citronela para encher meio vidro, cortada miúda com tesoura","Álcool de cereais misturado (metade álcool, metade água)","Frasco com borrifador"],
+passos:["Corte as folhas bem miúdas (cuidado: cortam a mão).","Encha meio vidro e cubra com o álcool.","Feche e deixe 7 dias no escuro, sacudindo todo dia.","Coe e passe para o borrifador, com o rótulo: USO EXTERNO."],
+dose:"Borrife na roupa, na cortina, no mosquiteiro e nos cantos da varanda. Reaplique a cada hora.",
+dica:"Junte metade com o álcool de cravo (Parte 5) num borrifador só: um cheiro reforça o outro.",
+cuidado:"Não substitui o repelente de farmácia em área de dengue, zika ou chikungunya. Não borrife em bebê, no rosto, nem perto da boca e dos olhos. Pode irritar pele sensível. Não se bebe. Álcool pega fogo.",
+medico:"Febre alta com dor no corpo, atrás dos olhos ou manchas na pele, em época de dengue: procure o posto de saúde.",
+alertas:["externo","crianca","alergia"]});
+
+R.push({p:5,id:"t-pimenta",nome:"Fricção quente de pimenta",sub:"a pimenta no álcool para a junta e as costas",tipo:"Uso por fora",mom:["noite"],ico:"🌶️",
+uso:"A pimenta-malagueta no álcool é uma fricção antiga do interior para costas duras, junta fria e dor de mau jeito. A pimenta esquenta a pele e esse calor alivia a sensação da dor. Muita pomada de farmácia para dor usa o mesmo princípio.",
+ing:["10 g de pimenta-malagueta seca (umas 2 colheres de sopa)","100 ml de álcool de cereais misturado (metade álcool, metade água)","1 vidro de boca larga","Luva para manusear"],
+passos:["De luva, quebre as pimentas e ponha no vidro.","Cubra com o álcool, feche e etiquete: USO EXTERNO — ARDE.","Deixe 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar.","Para usar: misture 1 colher de chá com 1 colher de sopa de óleo de cozinha e massageie."],
+dose:"Massagem 1 a 2 vezes por dia, numa área pequena. Primeiro teste num pedacinho do braço.",
+dica:"Lave muito bem as mãos com água e sabão (e óleo antes, se arder) depois de passar. Pimenta no olho é dor de verdade.",
+cuidado:"NÃO BEBER. Nunca em ferida, pele rachada, rosto, olhos, boca ou parte íntima. Não ponha bolsa quente em cima: queima. Pele que fica muito vermelha ou cheia de bolinha: lave com óleo e depois sabão, e pare. Criança não usa.",
+medico:"Dor nas costas que desce pela perna com formigamento, perda de força, ou dor com febre: procure o médico.",
+alertas:["externo","crianca","alergia"]});
+
+/* ---------- PARTE 6 — DESPENSA (+7) ---------- */
+
+R.push({p:6,id:"t-hibisco",nome:"Tintura de hibisco",sub:"a flor vermelha e azedinha",tipo:"Tintura",mom:["manha","tarde"],ico:"🌺",
+uso:"O hibisco que vai no chá é o cálice vermelho de uma flor (a vinagreira do Maranhão, que lá vira arroz de cuxá). Tem um gosto azedinho de fruta e uma cor linda. A tradição usa para o corpo que segura líquido, porque faz urinar mais.",
+ing:["20 g de hibisco seco (umas 5 colheres de sopa)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha o hibisco no vidro.","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar: fica vermelho-rubi."],
+dose:"20 gotas num copo de água gelada ou num chá, de manhã ou à tarde. Até 2 vezes por dia, por até 4 semanas. Não tome à noite: faz urinar.",
+dica:"Pingue na água gelada com rodela de limão e canela: vira um refresco cor-de-rosa sem açúcar.",
+cuidado:"Pode baixar a pressão: quem toma remédio de pressão ou diurético fala com o médico e mede em casa. Grávida e quem amamenta não usam. Quem tem diabetes: pode baixar o açúcar, meça. Hibisco não emagrece sozinho: quem promete isso está enganando.",
+medico:"Tontura, fraqueza ou pressão muito baixa: pare e procure o médico. Inchaço nas pernas que não passa também é caso de consulta.",
+alertas:["alcool","pressao","gravida","diabetes"]});
+
+R.push({p:6,id:"t-alecrim-beber",nome:"Tintura de alecrim (a de beber)",sub:"o alecrim da cozinha para a manhã e a digestão",tipo:"Tintura",mom:["manha","tarde"],ico:"🌿",
+uso:"O álcool de alecrim da Parte 5 é de passar. Este é o outro: o alecrim de tempero, de molho no álcool de beber, para pingar na água de manhã e depois do almoço. A tradição usa para a digestão pesada e para ‘acordar’ o corpo cansado.",
+ing:["20 g de folha de alecrim seca (ou ramos frescos para encher meio vidro)","Mistura normal se for seco; forte se for fresco","1 vidro de boca larga"],
+passos:["Debulhe as folhas do galho (o galho é duro e não solta quase nada).","Ponha no vidro e cubra com a mistura.","Feche, etiquete com DE BEBER e a data, e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água, de manhã e depois do almoço. Não tome à noite: pode tirar o sono. Por até 4 semanas.",
+dica:"Use etiquetas de cores diferentes para o alecrim de beber e o de passar, para nunca trocar. O de passar é mais fraco e não é feito para tomar.",
+cuidado:"Grávida não usa: o alecrim concentrado mexe com o útero. Quem tem epilepsia não usa. Quem tem pressão alta mede em casa. Quem usa anticoagulante fala com o médico.",
+medico:"Cansaço que não passa com descanso, falta de memória que piora ou tontura frequente merecem consulta.",
+alertas:["alcool","gravida","pressao","anticoag"]});
+
+R.push({p:6,id:"t-cravo-bochecho",nome:"Tintura de cravo — bochecho da boca",sub:"o cravinho da dor de dente da vó",tipo:"Uso por fora",mom:["qualquer"],ico:"🦷",
+uso:"Quem nunca viu a avó pôr um cravinho no dente doendo? O cravo-da-índia tem uma substância que adormece um pouco a boca. No vidrinho, vira um bochecho para hálito, gengiva sensível e para segurar a dor até chegar ao dentista.",
+ing:["15 g de cravo-da-índia (umas 3 colheres de sopa), amassado","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Amasse os cravos no pilão, só para quebrar.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e guarde no âmbar com o rótulo: BOCHECHO — NÃO ENGOLIR."],
+dose:"20 gotas em meio copo de água morna. Bocheche por 1 minuto e cuspa. Até 3 vezes por dia.",
+dica:"Para o dente doendo, molhe um algodãozinho no bochecho já diluído e encoste no dente por uns minutos. É para aguentar até o dentista, não para ficar sem ir.",
+cuidado:"Não engolir. Nunca ponha a tintura pura nem óleo de cravo direto na gengiva: queima. Não faça em criança que ainda não sabe cuspir. Quem usa anticoagulante: cuspa sempre, nunca engula.",
+medico:"Dente com inchaço no rosto, febre, pus ou dor que não deixa dormir: é caso de dentista logo, pode precisar de antibiótico.",
+alertas:["externo","crianca","alergia"]});
+
+R.push({p:6,id:"t-cardamomo",nome:"Tintura de cardamomo",sub:"a semente perfumada do café árabe",tipo:"Tintura",mom:["tarde"],ico:"🫛",
+uso:"O cardamomo é a bagem verdinha cheia de sementes pretas que os árabes põem no café. Os antigos do mundo todo usavam para a digestão, o gás e o hálito depois da refeição. A tintura é das mais cheirosas do livro.",
+ing:["15 g de cardamomo em bagem (umas 3 colheres de sopa), aberto","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Abra as bagens apertando com a faca deitada: as sementes têm que aparecer.","Ponha bagem e semente no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"10 a 15 gotas em meio copo de água morna ou no cafezinho, depois do almoço.",
+dica:"Pingue 3 gotas no café coado: é o café árabe da avó, sem precisar moer nada.",
+cuidado:"Quem tem pedra na vesícula não usa em quantidade. Grávida não usa a tintura. No tempero, todo mundo pode.",
+medico:"Mau hálito que não passa com escovação pode ser dente, gengiva ou estômago: vale o dentista e o médico.",
+alertas:["alcool","vesicula","gravida"]});
+
+R.push({p:6,id:"t-louro",nome:"Tintura de louro",sub:"a folha do feijão também vai pro vidrinho",tipo:"Tintura",mom:["tarde"],ico:"🍃",
+uso:"Não é à toa que o louro vai no feijão: os antigos sabiam que ele ajuda a digerir o que dá gás. A folha seca no vidrinho vira um digestivo de tempero, perfumado, para depois da feijoada e da comida pesada.",
+ing:["15 g de folha de louro seca (umas 15 folhas), quebrada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Quebre as folhas com a mão.","Ponha no vidro e cubra com a mistura.","Feche, etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe e passe para o vidro âmbar."],
+dose:"15 gotas em meio copo de água morna, depois do almoço pesado. Até 2 vezes por dia, por até 2 semanas.",
+dica:"Use o louro de cozinha (o de folha dura e brilhante). Não confunda com o ‘louro-rosa’ (espirradeira) de jardim, que é venenoso.",
+cuidado:"Grávida não usa a tintura. Pode baixar um pouco o açúcar: quem toma remédio de diabetes mede. No tempero, todo mundo pode.",
+medico:"Gases e barriga estufada todo dia, com dor ou mudança no intestino, merecem consulta.",
+alertas:["alcool","gravida","diabetes"]});
+
+R.push({p:6,id:"t-mate",nome:"Tintura de erva-mate",sub:"o chimarrão no vidrinho da manhã",tipo:"Tintura",mom:["manha"],ico:"🧉",
+uso:"A erva-mate é a planta do chimarrão e do tereré, o ‘café’ do gaúcho e do povo de fronteira. Os antigos tomavam de manhã para ter disposição no trabalho. A tintura leva esse costume para quem não tem a cuia à mão.",
+ing:["20 g de erva-mate (a de chimarrão ou a de chá, sem açúcar)","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Ponha a erva no vidro.","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe com pano fino (o pó passa no coador comum) e passe para o vidro âmbar."],
+dose:"20 gotas num copo de água ou num suco, de manhã. No máximo 2 vezes por dia, sempre antes das 14h.",
+dica:"Tem cafeína, como o café: conte como mais um cafezinho do dia.",
+cuidado:"Tem cafeína: quem tem pressão alta, arritmia, ansiedade ou insônia não usa. Gastrite e refluxo podem piorar. Grávida e quem amamenta não usam. Não tome à noite.",
+medico:"Coração disparado, tremor ou insônia depois de tomar: pare. Cansaço que não passa com sono e descanso é caso de exame.",
+alertas:["alcool","pressao","gastrite","gravida","crianca"]});
+
+R.push({p:6,id:"t-dourada",nome:"O vidrinho dourado (tintura composta)",sub:"cúrcuma, gengibre e pimenta-do-reino juntos",tipo:"Tintura",mom:["manha"],ico:"✨",
+uso:"Cúrcuma e gengibre são primas: as duas são raízes amarelas da mesma família. Os antigos da Índia juntavam as duas com uma pitada de pimenta-do-reino, que ‘ajuda a cúrcuma a pegar’. Aqui elas vão de molho juntas, num vidro só, para a junta dura da manhã e o corpo frio.",
+ing:["10 g de cúrcuma seca em pedacinhos ou em pó (1 colher e meia de sopa do pó)","10 g de gengibre seco em lascas (ou 20 g do fresco, com casca, em rodelas finas)","1 pitada de pimenta-do-reino moída na hora","100 ml da mistura de tintura (a forte, se usar gengibre fresco)","1 vidro de boca larga"],
+passos:["Ponha a cúrcuma, o gengibre e a pimenta no vidro.","Cubra com a mistura e feche.","Etiquete e guarde 15 dias no escuro, sacudindo todo dia.","Coe num coador de papel (o pó é fino) e guarde no âmbar."],
+dose:"20 gotas num copo de suco ou de água morna, de manhã, depois do café. Use por até 4 semanas e descanse 1.",
+dica:"Use luva: a cúrcuma mancha unha, pano e pia. Já tem as duas tinturas prontas? Misture metade de cada no vidro âmbar e ponha a pitada de pimenta.",
+cuidado:"Junta os cuidados das duas raízes: quem usa anticoagulante ou AAS não usa sem o médico; quem tem pedra na vesícula não usa; gastrite e refluxo podem piorar (comece com 5 gotas); pode baixar o açúcar, e quem é diabético mede. Grávida não usa a tintura.",
+medico:"Junta quente, vermelha e muito inchada, dor que não passa, ou pele e olho amarelados: procure o médico.",
+alertas:["alcool","anticoag","vesicula","gastrite","diabetes","gravida"]});
+
+/* ---------- PARTE 7 — GARRAFADAS (+5) ---------- */
+
+R.push({p:7,id:"g-jurubeba",nome:"Garrafada de jurubeba",sub:"o amargo do sertão, no vinho ou na cachaça",tipo:"Garrafada",mom:["tarde"],ico:"🟢",
+uso:"A jurubeba é o arbusto de espinho e frutinho verde redondo que dá em todo pasto do Brasil. O ‘vinho de jurubeba’ era vendido em toda venda de interior como amargo de depois do almoço. Esta é a versão de casa, só com o fruto seco e a cachaça.",
+ing:["2 colheres de sopa de fruto de jurubeba SECO (comprado em casa de produtos naturais de confiança)","Casca de meia laranja (só a parte de fora), seca","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Ponha o fruto seco e a casca de laranja na garrafa.","Cubra com a cachaça e tampe.","Escreva na garrafa: o que tem e a data.","Deixe 15 dias no escuro, sacudindo de vez em quando.","Coe e volte para a garrafa limpa."],
+dose:"1 colher de sopa (no máximo um cálice pequeno) depois do almoço pesado. No máximo 1 vez por dia, por até 2 semanas.",
+dica:"É muito amarga: é para ser um golinho, não um copo.",
+cuidado:"Use só o fruto seco e comprado: o fruto verde fresco, a folha e a raiz da jurubeba têm substâncias que fazem mal em quantidade. É bebida alcoólica: só para adulto que pode beber. Grávida, quem amamenta, quem tem doença de fígado e quem toma remédio contínuo não usam.",
+medico:"Pele ou olho amarelado, urina escura ou dor do lado direito da barriga: pare e vá ao médico.",
+alertas:["alcool","gravida","crianca","figado"]});
+
+R.push({p:7,id:"g-vinho-alecrim",nome:"Vinho de alecrim",sub:"o vinho branco com ramos, das casas portuguesas",tipo:"Garrafada",mom:["tarde"],ico:"🍷",
+uso:"Os portugueses trouxeram o costume do vinho de alecrim: ramos frescos num vinho branco seco, para tomar um cálice antes ou depois da comida. É mais costume de mesa do que remédio, e é muito perfumado.",
+ing:["3 ramos de alecrim fresco, lavados e bem secos","1 garrafa (750 ml) de vinho branco seco","1 garrafa de vidro limpa com tampa"],
+passos:["Ponha os ramos inteiros dentro da garrafa de vinho (se não couber, numa garrafa maior).","Tampe bem.","Deixe 10 dias na geladeira, virando a garrafa de vez em quando.","Tire os ramos e guarde de novo na geladeira."],
+dose:"1 cálice pequeno (50 ml) antes ou depois do almoço, no máximo 1 vez por dia.",
+dica:"Vinho tem pouco álcool comparado à cachaça: por isso fica na geladeira e dura pouco. Tome em até 2 meses.",
+cuidado:"É bebida alcoólica: só para adulto que pode beber. Grávida, quem amamenta, quem tem epilepsia e quem toma remédio que não combina com álcool não usam.",
+medico:"Se aparecer cheiro de vinagre, mofo ou bolhinhas, jogue fora: estragou.",
+alertas:["alcool","gravida","crianca"]});
+
+R.push({p:7,id:"g-macela",nome:"Cachaça de macela",sub:"a flor da Sexta-feira Santa, na cachaça",tipo:"Garrafada",mom:["tarde"],ico:"🌼",
+uso:"A macela (marcela) é a florzinha amarela e seca do campo que, no Sul, se colhe na Sexta-feira Santa, e enche até travesseiro. A cachaça de macela é o amargo-cheiroso do armário gaúcho, para o estômago pesado e a cólica de barriga.",
+ing:["1 xícara (chá) de flor de macela seca","1 colher de sopa de semente de erva-doce","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Ponha a macela e a erva-doce na garrafa.","Cubra com a cachaça e tampe.","Escreva na garrafa: o que tem e a data.","Deixe 15 dias no escuro, sacudindo de vez em quando.","Coe espremendo e volte para a garrafa limpa."],
+dose:"1 colher de sopa depois da refeição pesada. No máximo 1 vez por dia.",
+dica:"A macela boa tem as florzinhas douradas e cheiro de maçã. Se estiver marrom e sem cheiro, está velha.",
+cuidado:"É bebida alcoólica: só para adulto. A macela é da família da margarida: quem tem alergia a camomila e arnica pode ter alergia. Grávida e quem amamenta não usam. Soma com calmante.",
+medico:"Cólica forte que não passa, com febre ou vômito: procure o médico.",
+alertas:["alcool","alergia","gravida","crianca","sedativo"]});
+
+R.push({p:7,id:"g-quintal",nome:"Garrafada fresca do quintal",sub:"hortelã, capim-santo e casca de limão",tipo:"Garrafada",mom:["tarde"],ico:"🍋",
+uso:"É a garrafada verde, das plantas que estão no canteiro: hortelã, capim-santo e casca de limão na cachaça. Os antigos tomavam um golinho depois do almoço, para refrescar e assentar a comida. É a garrafada mais leve do livro.",
+ing:["1 punhado de folha de hortelã fresca","2 folhas compridas de capim-santo, cortadas miúdo","Casca de 1 limão (só a parte verde, sem o branco)","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Colha as ervas de manhã, sem lavar se estiverem limpas (ou lave e seque muito bem).","Ponha tudo na garrafa e cubra com a cachaça.","Escreva o que tem e a data.","Deixe 15 dias no escuro, sacudindo de vez em quando.","Coe e volte para a garrafa limpa: guardar as folhas dentro escurece e amarga."],
+dose:"1 colher de sopa pura ou numa água com gelo, depois do almoço. No máximo 1 vez por dia.",
+dica:"A parte branca da casca do limão amarga tudo. Tire só a verde, com o descascador de batata.",
+cuidado:"É bebida alcoólica: só para adulto. Quem tem refluxo pode sentir mais (hortelã). Grávida e quem amamenta não usam.",
+medico:"Azia ou dor de estômago frequente não se trata com garrafada: procure o médico.",
+alertas:["alcool","gastrite","gravida","crianca"]});
+
+R.push({p:7,id:"g-mel-limao",nome:"Cachaça com mel e limão dos antigos",sub:"a avó da caipirinha",tipo:"Garrafada",mom:["noite"],ico:"🍯",
+uso:"Conta a história que, antes de virar a caipirinha da festa, a cachaça com limão, mel e alho era o remédio caseiro da gripe no interior de São Paulo. Esta é a versão de garrafa, para pingar no chá quente das noites frias.",
+ing:["Casca de 2 limões (só a parte verde) e o suco deles","4 colheres de sopa de mel","2 dentes de alho amassados (opcional, do jeito antigo)","1 pedaço pequeno de gengibre em rodelas","500 ml de cachaça boa","1 garrafa de vidro limpa"],
+passos:["Ponha a casca, o alho e o gengibre na garrafa.","Misture o mel com o suco dos limões até dissolver e despeje na garrafa.","Complete com a cachaça e tampe. Escreva o que tem e a data.","Deixe 7 dias no escuro, sacudindo todo dia.","Coe e guarde na geladeira."],
+dose:"1 colher de sopa numa caneca de chá quente (camomila, cidreira ou capim-santo), à noite, nos dias frios. No máximo 1 vez por dia.",
+dica:"Quem não toma álcool faz o mesmo no chá quente: limão, mel e gengibre direto na caneca.",
+cuidado:"É bebida alcoólica: só para adulto que pode beber. Tem mel: nunca para bebê. Alho e gengibre afinam o sangue: quem usa anticoagulante não toma. Quem tem diabetes: tem mel e álcool, fale com o médico. Gastrite pode piorar.",
+medico:"Gripe com febre alta, falta de ar ou que não melhora em 3 dias: procure o médico. Cachaça não trata gripe.",
+alertas:["alcool","anticoag","diabetes","gastrite","gravida","crianca"]});
+
+/* cada receita nova vai para o fim da sua parte (ordenação estável) */
+R.sort((a,b)=>a.p-b.p);
+
 /* ============================================================
    OS 4 PRESENTES (bônus dentro do app)
    b:1 A Farmacinha Sem Álcool
@@ -1020,7 +1429,7 @@ const PERFIL_OPCOES=[
   ["figado","🟤","Problema de fígado"]
 ];
 const SINTOMAS=[
-  ["🍽️","Comi demais, a barriga está pesada",2],["🔥","Queimação no estômago",2],
+  ["🍽️","Comi demais, a barriga está pesada",2],["🔥","Queimação no estômago",2],["🚽","Intestino solto",2],["☀️","Quero disposição de manhã",6],
   ["💨","Gases e barriga estufada",2],["😰","Nervoso, cabeça a mil",3],
   ["🌙","Não consigo pegar no sono",3],["🤧","Garganta arranhando e tosse",4],
   ["🦵","Perna cansada ou pancada",5],["🩹","Pele irritada e vermelha",5],
@@ -1034,7 +1443,7 @@ const PRESENTES=[
   [4,"♻️","Não Jogue Fora","Casca, talo, gengibre murcho e maço que sobrou: o que ia para o lixo vira vidrinho."]
 ];
 /* dias de molho e meses de validade, quando diferem do padrão (15 dias, 12 meses) */
-const TEMPOS={"t-cravo-repelente":[7,12],"s-glicerito":[21,6],"s-oximel":[15,3],"s-mel-ervas":[14,6],"pr-vinagre":[14,6],"pr-azeite":[7,2],"nj-vinagre-limpeza":[14,12]};
+const TEMPOS={"t-cravo-repelente":[7,12],"t-citronela":[7,12],"g-vinho-alecrim":[10,2],"g-mel-limao":[7,6],"s-glicerito":[21,6],"s-oximel":[15,3],"s-mel-ervas":[14,6],"pr-vinagre":[14,6],"pr-azeite":[7,2],"nj-vinagre-limpeza":[14,12]};
 const TIPOS=["Todas","Tintura","Garrafada","Uso por fora","O jeito de fazer","Sem álcool","Do quintal","Presente","Aproveitamento"];
 const MOMENTO={manha:"☀️ Manhã",tarde:"🌤️ Tarde",noite:"🌙 Noite",qualquer:"🕰️ Qualquer hora"};
 const LAB_PADRAO={uso:"Para que os antigos usavam",ing:"O que você vai precisar",passos:"Como fazer",dose:"⏱️ Quanto e de quanto em quanto",cuidado:"⚠️ Cuidados",medico:"🚑 Quando procurar o médico"};
