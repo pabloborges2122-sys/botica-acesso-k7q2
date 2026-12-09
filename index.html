@@ -319,6 +319,57 @@ body.noite .passos li::before{background:#2C4230}
   .impressao .parte-print{break-before:page}
   @page{margin:12mm}
 }
+/* ============ plantas, calculadora e caderno (dez/2026) ============ */
+.abas{grid-template-columns:repeat(6,1fr);padding-left:2px;padding-right:2px}
+.aba{font-size:.64em}
+.aba .bolha{width:46px}
+.pl-x{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.pl-x::-webkit-scrollbar{display:none}
+.pl-card{flex:none;width:128px;display:flex;flex-direction:column;gap:2px;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:12px;text-decoration:none;color:var(--tinta)}
+.pl-card .e{font-size:28px;line-height:1;margin-bottom:6px}
+.pl-card b{font-size:.92em;line-height:1.2}
+.pl-card i{font-size:.74em;color:var(--suave);line-height:1.25}
+.pl-links{display:grid;gap:8px}
+.pl-links a{display:flex;align-items:center;gap:12px;background:var(--verde-s);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--tinta)}
+.pl-links .e{font-size:24px;flex:none}
+.pl-links a>span:nth-child(2){flex:1;min-width:0;line-height:1.3}
+.pl-links small{display:block;font-size:.74em;color:var(--suave);font-weight:700}
+.pl-links i{color:var(--suave);font-size:.86em}
+.pl-links svg.i{width:18px;height:18px;flex:none;color:var(--suave)}
+.letra{font-family:var(--disp);font-weight:700;font-size:1.4em;color:var(--verde);margin:20px 4px 6px}
+.nv{font-size:.9em}
+.nv-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--suave);margin:-4px 2px 4px}
+.lousa .cien{font-style:italic;color:var(--ouro)}
+.ficha-dados{display:grid;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.ficha-dados div{padding:12px 16px}
+.ficha-dados div+div{border-top:1px solid var(--linha)}
+.ficha-dados small{display:block;font-size:.76em;font-weight:700;color:var(--suave)}
+.ficha-dados b{font-weight:600}
+.cuid-lista{display:grid;gap:12px}
+.cuid{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.cuid-cab{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.cuid-cab .e{font-size:30px;flex:none}
+.cuid-cab b{display:block;font-size:1.05em}
+.cuid-cab i{display:block;color:var(--suave);font-size:.86em}
+.cuid-cab small{display:block;color:var(--suave);font-size:.78em}
+.cuid p{margin:0 0 8px;font-size:.94em;line-height:1.5}
+.cuid-pq{background:var(--verm-s);border-radius:12px;padding:10px 12px}
+.cuid-pq b{color:var(--verm)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--linha);background:var(--papel);color:var(--tinta);border-radius:14px;padding:12px;font:inherit;font-weight:700;font-size:.92em}
+.seg-b small{font-weight:600;color:var(--suave);font-size:.8em}
+.seg-b.on{border-color:var(--verde);background:var(--verde-s)}
+.rapidos{display:flex;flex-wrap:wrap;gap:8px}
+.calc-res{margin-top:12px;background:var(--lousa);color:#EFE6D2;border-radius:16px;padding:6px 16px 14px}
+.res-linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res-linha b{font-family:var(--disp);font-size:1.6em;color:var(--ouro2);white-space:nowrap}
+.res-nota{margin:12px 0 0;font-size:.84em;line-height:1.5;color:#E6DCC6}
+.lab-falso{font-size:.82em;font-weight:700;color:var(--suave);margin-bottom:-4px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.como-b{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--linha);background:var(--papel);color:var(--tinta);border-radius:14px;padding:10px 6px;font:inherit;font-size:.78em;font-weight:700;line-height:1.2;text-align:center}
+.como-b .e{font-size:26px;line-height:1}
+.como-b.on{border-color:var(--verde);background:var(--verde-s)}
+.form textarea{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:12px;font:inherit;font-size:1rem;background:var(--papel);color:var(--tinta);resize:vertical}
 </style>
 </head>
 <body>
@@ -1079,6 +1130,253 @@ alertas:["alcool","anticoag","diabetes","gastrite","gravida","crianca"]});
 /* cada receita nova vai para o fim da sua parte (ordenação estável) */
 R.sort((a,b)=>a.p-b.p);
 
+/* ===== NOVIDADES (dez/2026): 2 lições da Parte 1 e 3 plantas novas ===== */
+
+/* Lição: chá ou tintura — entra como a 1ª lição da Parte 1 */
+R.splice(R.findIndex(r=>r.id==="alcool-certo"),0,
+{p:1,id:"cha-ou-tintura",nome:"Chá ou tintura: quando usar cada um",sub:"a mesma planta, de dois jeitos",tipo:"O jeito de fazer",mom:["qualquer"],ico:"🫖",
+lab:{uso:"A diferença entre os dois",ing:"Quando cada um é melhor",passos:"Como fazer um e outro",dose:"⏱️ Quanto tempo cada um dura"},
+uso:"O chá e a tintura são a mesma planta em dois jeitos. O chá é feito na hora, com água quente, e precisa ser tomado no mesmo dia. A tintura passa 15 dias no álcool de beber, que puxa a força da planta de um jeito mais concentrado, e fica pronta no armário por um ano: umas gotas na água e pronto. Os antigos tinham os dois em casa: o chá da hora e o vidrinho do armário.",
+ing:["A tintura ajuda mais em quem precisa da planta todo dia, trabalha fora, viaja ou não tem tempo de ferver água","A tintura também guarda a planta fora da época: a erva colhida no verão serve o ano inteiro","Raiz, casca e semente (gengibre, canela, cúrcuma, erva-doce) soltam muito bem no álcool","O chá é o melhor para criança, grávida, quem amamenta e quem não pode tomar álcool","Flor e folha delicada (camomila, melissa, hortelã) ficam boas dos dois jeitos"],
+passos:["Chá de folha ou flor: 1 colher de chá da erva seca numa xícara de água que acabou de ferver. Tampe e espere de 5 a 10 minutos. Coe.","Chá de raiz, casca ou semente: ferva a erva na água por 5 minutos em fogo baixo, desligue, tampe e espere mais 10.","Tintura: siga as próximas lições desta parte, o álcool certo e o método 1 pra 5.","Quer a tintura com menos álcool? Pingue as gotas numa xícara de chá ou água bem quente e espere 5 minutos antes de beber.","Não tente trocar gota por xícara: cada receita deste livro traz a sua medida."],
+dose:"Chá: feito na hora, tomado no mesmo dia; o que sobrar, vai fora. Tintura: coada e no vidro escuro, dura 1 ano.",
+dica:"Para quem esquece de tomar o chá, a tintura é a salvação: o vidrinho fica na mesa da cozinha e as gotas vão no copo d'água do almoço.",
+cuidado:"Chá também é planta de remédio: os cuidados de cada erva valem para o chá e para a tintura. Chá não é ‘fraco demais para fazer mal’.",
+medico:"Os cuidados de saúde de cada planta estão na receita dela. Se o mal-estar não passa em poucos dias, é caso de médico, não de trocar o chá pela tintura.",
+alertas:["alcool"]});
+
+/* Lição: cada corpo é um corpo — entra logo depois de "Como tomar as gotinhas" */
+R.splice(R.findIndex(r=>r.id==="como-tomar")+1,0,
+{p:1,id:"cada-corpo",nome:"Cada corpo é um corpo: ache a sua medida",sub:"comece pouco, repare e anote",tipo:"O jeito de fazer",mom:["qualquer"],ico:"📓",
+lab:{uso:"Por que cada um sente de um jeito",ing:"O que você vai precisar",passos:"Como achar a sua medida"},
+uso:"Duas pessoas tomam a mesma tintura e cada uma sente de um jeito. Os antigos sabiam disso: a vó dava menos gotas para quem era mais sensível e ia ajustando com o tempo. Peso, idade, os remédios que a pessoa toma e até o estômago vazio mudam tudo. Por isso não existe medida mágica: existe começar pouco, reparar e anotar.",
+ing:["O vidrinho que você vai começar","O ‘Meu caderno’ deste app (na aba Vidrinhos) ou um caderninho de papel"],
+passos:["Comece pela menor medida da receita. Se ela diz 15 a 20 gotas, comece com 15.","Tome por 3 dias e repare: a barriga assentou? dormiu melhor? sentiu alguma coisa estranha?","Anote o dia, quantas gotas tomou e como foi.","Se estiver tudo bem e você precisar, suba aos poucos, até a medida maior da receita. Nunca passe dela.","Um vidrinho novo de cada vez. Espere uns dias antes de começar outro, para saber qual fez o quê.","Se em duas semanas não sentiu diferença, talvez aquela planta não seja para você. Experimente outra do mesmo grupo."],
+dose:"Nunca passe da medida maior escrita na receita. Mais gotas não quer dizer mais efeito, e pode fazer mal.",
+dica:"Leve o caderno na consulta. O médico gosta de saber o que você usa, quanto e desde quando, e isso ajuda ele a cuidar de você.",
+cuidado:"Quem toma remédio de uso contínuo fala com o médico antes de começar qualquer vidrinho. Pare na hora se aparecer coceira, enjoo forte, palpitação, tontura ou sono demais.",
+medico:"Se um mal-estar volta toda semana ou vai piorando, não é caso de trocar de vidrinho: é caso de médico.",
+alertas:["alcool","sedativo"]});
+
+/* Planta nova: colônia — Parte 3 (calma) */
+R.push({p:3,id:"t-colonia",nome:"Tintura de colônia",sub:"a folha larga do Nordeste, para desacelerar",tipo:"Tintura",mom:["noite"],ico:"🌺",
+uso:"A colônia é a planta de folha larga e comprida, parente do gengibre, que dá cachos de flor branca e rosada parecidos com conchinhas. No Nordeste, o chá da folha era o calmante da tarde, para o nervoso e o coração acelerado de preocupação. Na tintura, a folha seca guarda esse costume no armário.",
+ing:["20 g de folha de colônia seca, picada (ou folha fresca para encher meio vidro)","100 ml da mistura de tintura (a forte, 9 pra 1, se a folha for fresca)","1 vidro de boca larga"],
+passos:["Pique bem as folhas.","Ponha no vidro e cubra com a mistura, dois dedos acima das folhas.","Feche, etiquete com nome e data e guarde no escuro por 15 dias, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 a 20 gotas em meio copo de água, no fim da tarde ou à noite. Comece com 15.",
+dica:"A folha fresca do quintal dá uma tintura muito cheirosa. Colha de manhã, depois que o orvalho secar, e siga a lição da erva fresca na Parte 1.",
+cuidado:"A colônia pode baixar um pouco a pressão: quem já toma remédio de pressão ou costuma ter pressão baixa fala com o médico antes. Não junte com calmante de farmácia nem com outro vidrinho da calma no mesmo dia. Grávida, quem amamenta e criança: não.",
+medico:"Coração disparado que não passa, dor no peito, falta de ar ou desmaio: é pronto-socorro, não é caso de gotinha.",
+alertas:["alcool","pressao","sedativo","gravida","crianca"]});
+
+/* Planta nova: picão-preto — Parte 2 (digestão) */
+R.push({p:2,id:"t-picao",nome:"Tintura de picão-preto",sub:"o carrapicho do quintal, amargo de depois da comida",tipo:"Tintura",mom:["tarde"],ico:"🌼",
+uso:"O picão-preto é aquele mato de florzinha branca com miolo amarelo, cujas sementes pretas grudam na roupa e no pelo do cachorro. Para muita gente é praga. Para os antigos era um amargo de casa, tomado depois da comida gordurosa, junto com o boldo e a carqueja. Seca e no vidrinho, a planta dura o ano todo.",
+ing:["20 g da planta seca (folhas e flores), picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique a planta seca.","Ponha no vidro e cubra com a mistura.","Feche, etiquete com nome e data e guarde no escuro por 15 dias, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 gotas em meio copo de água depois do almoço. Use por até duas semanas e descanse uma.",
+dica:"O picão nasce em todo canto, até onde não devia ser colhido. Só colha longe de estrada, de esgoto e de horta com veneno. Na dúvida, compre seco em casa de produtos naturais.",
+cuidado:"O picão pode baixar o açúcar e a pressão: quem tem diabetes ou toma remédio de pressão fala com o médico antes. É da família da margarida: quem tem alergia a camomila ou arnica pode ter alergia a ele. Grávida, quem amamenta e criança: não.",
+medico:"Pele ou olho amarelado, urina escura, dor do lado direito da barriga ou vômito: procure o médico. Isso não se cuida em casa.",
+alertas:["alcool","diabetes","pressao","alergia","gravida","crianca"]});
+
+/* Planta nova: embaúba — Parte 4 (inverno) */
+R.push({p:4,id:"t-embauba",nome:"Tintura de embaúba",sub:"a folha da árvore-da-preguiça, do xarope de tosse",tipo:"Tintura",mom:["noite","qualquer"],ico:"🌳",
+uso:"A embaúba é a árvore de tronco oco e folha grande, recortada como uma mão aberta e prateada por baixo, a preferida do bicho-preguiça. Os antigos faziam o xarope e o chá das folhas para a tosse e o peito cheio do inverno. Na tintura, a folha seca fica pronta para pingar no chá quente.",
+ing:["20 g de folha de embaúba seca, picada","100 ml da mistura de tintura","1 vidro de boca larga"],
+passos:["Pique bem as folhas secas.","Ponha no vidro e cubra com a mistura.","Feche, etiquete com nome e data e guarde no escuro por 15 dias, sacudindo todo dia.","Coe espremendo bem e passe para o vidro âmbar."],
+dose:"15 a 20 gotas numa xícara de chá quente ou de água morna com mel, até 3 vezes por dia, por poucos dias.",
+dica:"Para a tosse da noite, pingue as gotas na água morna com uma colher do mel de ervas da Farmacinha Sem Álcool.",
+cuidado:"A embaúba mexe com a pressão e com o coração: quem toma remédio de pressão, diurético ou do coração fala com o médico antes. Grávida, quem amamenta e criança: não. Mel nunca para bebê com menos de 1 ano.",
+medico:"Tosse por mais de 3 semanas, febre alta, catarro com sangue, chiado ou falta de ar: procure o médico.",
+alertas:["alcool","pressao","gravida","crianca"]});
+
+/* ===== AS PLANTAS DO LIVRO: uma ficha para cada erva (dez/2026) =====
+   n: nome popular · c: nome científico · parte: o que se usa · sin: outros nomes
+   ant: para que os antigos usavam (tradição, sem promessa de cura)
+   rec: como reconhecer / não confundir · r: receitas do livro com a planta · q: como plantar (Presente 2) */
+const PL=[
+{id:"alcachofra",n:"Alcachofra",c:"Cynara scolymus",parte:"Folhas",
+ ant:"A folha amarga, que ninguém come, era tomada depois da comida gordurosa, quando a barriga pesava.",
+ rec:"Use a folha grande e acinzentada, não o ‘coração’ que vai à mesa.",r:["t-alcachofra"]},
+{id:"alecrim",n:"Alecrim",c:"Salvia rosmarinus (antes Rosmarinus officinalis)",parte:"Folhas e ramos",
+ ant:"Nas pernas cansadas, a fricção do fim do dia. No copo, umas gotas de manhã para começar o dia com disposição, e o vinho de alecrim depois da comida.",
+ rec:"Arbusto de folha fininha como agulha, verde por cima e esbranquiçada por baixo, com cheiro forte e resinoso.",
+ r:["t-alecrim-beber","t-alecrim","g-vinho-alecrim","pr-escalda","pr-sal-ervas","pr-sache"],q:"q-alecrim"},
+{id:"alfazema",n:"Alfazema",c:"Lavandula angustifolia",parte:"Flores",sin:"lavanda",
+ ant:"O cheiro de roupa limpa da casa da vó. A flor seca ia no sachê da gaveta, na bacia dos pés e, em gotinhas, na água da noite.",r:["t-alfazema","pr-escalda"]},
+{id:"alho",n:"Alho",c:"Allium sativum",parte:"Dentes (bulbilhos)",
+ ant:"O remédio de cozinha mais antigo do mundo. No inverno, os antigos comiam cru e guardavam no álcool ou na cachaça com mel e limão.",r:["t-alho","g-mel-limao"]},
+{id:"arnica",n:"Arnica",c:"Arnica montana",parte:"Flores",
+ ant:"A planta da pancada: compressa na mancha roxa e na torção, sempre por fora.",
+ rec:"No Brasil também vendem como ‘arnica’ outras plantas (a arnica-brasileira, Solidago chilensis, e a arnica-da-serra, Lychnophora). Todas são só de passar.",
+ r:["t-arnica"]},
+{id:"boldo",n:"Boldo",c:"Plectranthus barbatus",parte:"Folhas",sin:"boldo-brasileiro, boldo-de-jardim, falso-boldo",
+ ant:"O santo amargo de toda casa: a folha espremida no copo depois da feijoada, do churrasco e da bebida.",
+ rec:"Folha grossa, aveludada e muito amarga. Não é o boldo-do-chile (Peumus boldus), que vem seco de fora e é outra planta.",
+ r:["t-boldo","g-amarga"],q:"q-boldo"},
+{id:"calendula",n:"Calêndula",c:"Calendula officinalis",parte:"Flores",sin:"maravilha, malmequer",
+ ant:"A planta da pele: compressa na assadura, na vermelhidão e na pele irritada.",r:["t-calendula"],q:"q-calendula"},
+{id:"camomila",n:"Camomila",c:"Matricaria chamomilla",parte:"Flores",sin:"maçanilha",
+ ant:"O calmante mais conhecido das casas brasileiras: para o nervoso, para a noite comprida e para a barriga que embrulha de preocupação.",
+ rec:"Florzinha branca de miolo amarelo e alto. Corte o miolo ao meio: na camomila de verdade ele é oco por dentro.",
+ r:["t-camomila","t-composta-noite","pr-tintura-presente"],q:"q-camomila"},
+{id:"canela",n:"Canela",c:"Cinnamomum verum e Cinnamomum cassia",parte:"Casca",
+ ant:"O cheiro da casa da vó. Depois do almoço, para a digestão, e nas noites frias, na garrafada quente.",
+ rec:"A canela-do-ceilão (verum) vem em canudos finos, de várias camadas, que quebram fácil. A cássia é mais grossa e dura, e se usa com mais moderação.",
+ r:["t-canela","g-inverno","pr-acucar-canela","pr-sache"]},
+{id:"capim-santo",n:"Capim-santo",c:"Cymbopogon citratus",parte:"Folhas",sin:"capim-limão, capim-cidreira",
+ ant:"O chá perfumado da tarde, para acalmar e para a barriga. Vai também na garrafada fresca do quintal.",
+ rec:"Touceira de folhas compridas e ásperas, com cheiro de limão ao amassar. A citronela é parente, mas não é de beber.",
+ r:["t-capim-santo","g-quintal"],q:"q-capim"},
+{id:"cardamomo",n:"Cardamomo",c:"Elettaria cardamomum",parte:"Sementes (dentro da bagem)",
+ ant:"A bagem verdinha que os árabes põem no café. Os antigos usavam para a digestão, o gás e o hálito.",r:["t-cardamomo"]},
+{id:"cardo-mariano",n:"Cardo-mariano",c:"Silybum marianum",parte:"Sementes",
+ ant:"Na Europa, a semente era tomada por quem exagerou na comida gordurosa e na bebida.",
+ rec:"Cardo espinhento de folha com veios brancos e flor roxa. Usa-se só a semente, comprada seca.",r:["t-cardo-mariano"]},
+{id:"carqueja",n:"Carqueja",c:"Baccharis crispa (B. trimera)",parte:"Ramos",
+ ant:"O amargo do Sul e do interior, para depois da comida gordurosa e para a boca amarga.",
+ rec:"Planta sem folhas de verdade: o caule é achatado, com três ‘asinhas’ verdes.",r:["t-carqueja","g-amarga"]},
+{id:"castanha-india",n:"Castanha-da-índia",c:"Aesculus hippocastanum",parte:"Sementes",
+ ant:"O álcool da castanha era a massagem das pernas cansadas e pesadas do fim do dia. Só por fora.",
+ rec:"Semente marrom e lustrosa de uma árvore europeia. Crua, por dentro, é venenosa: não é a castanha de comer.",r:["t-castanha-india"]},
+{id:"citronela",n:"Citronela",c:"Cymbopogon winterianus",parte:"Folhas",
+ ant:"O capim de cheiro forte plantado perto da porta para espantar mosquito. O álcool dela vai no borrifador.",
+ rec:"Parece o capim-santo, mas o cheiro é mais forte e ‘de repelente’. Não é de chá.",r:["t-citronela"]},
+{id:"coentro",n:"Coentro (semente)",c:"Coriandrum sativum",parte:"Sementes",
+ ant:"As bolinhas secas do pé de coentro que floriu eram usadas no mundo todo para o gás e a cólica de barriga.",r:["t-coentro"]},
+{id:"colonia",n:"Colônia",c:"Alpinia zerumbet",parte:"Folhas",sin:"alpínia, gengibre-concha",
+ ant:"No Nordeste, o chá da folha era o calmante da tarde, para o nervoso e o coração acelerado de preocupação.",
+ rec:"Touceira alta de folhas largas e compridas, parente do gengibre, com cachos de flor branca e rosada que lembram conchinhas.",r:["t-colonia"]},
+{id:"confrei",n:"Confrei",c:"Symphytum officinale",parte:"Folhas",sin:"consolda",
+ ant:"A folha grande e peluda da pancada e da junta dolorida. Hoje se sabe que, por dentro, faz mal ao fígado: no livro, é só de passar.",r:["t-confrei"]},
+{id:"cravo",n:"Cravo-da-índia",c:"Syzygium aromaticum",parte:"Botões das flores, secos",
+ ant:"O cravinho no dente que dói, o bochecho da boca, o cheiro que espanta mosquito e o calor da garrafada de inverno.",
+ r:["t-cravo-bochecho","t-cravo-repelente","g-inverno","pr-escalda","pr-sache"]},
+{id:"curcuma",n:"Cúrcuma",c:"Curcuma longa",parte:"Raiz (rizoma)",sin:"açafrão-da-terra",
+ ant:"A raiz amarela, muito estudada, que a tradição usa para a junta dura de manhã. Na Índia, ia junto com o gengibre e a pimenta-do-reino.",
+ rec:"Não é o açafrão verdadeiro (Crocus sativus), que é o fiozinho vermelho caríssimo da flor.",
+ r:["t-curcuma","t-dourada"],q:"q-curcuma"},
+{id:"dente-leao",n:"Dente-de-leão",c:"Taraxacum officinale",parte:"Raiz",
+ ant:"Para muita gente é mato. Para os antigos era o amargo do estômago e de ‘limpar’ o corpo, porque faz urinar mais.",
+ rec:"A florzinha amarela que vira bolinha branca de soprar. As folhas, recortadas em ‘dentes’, saem todas do chão.",r:["t-dente-leao"]},
+{id:"embauba",n:"Embaúba",c:"Cecropia pachystachya",parte:"Folhas",sin:"imbaúba, árvore-da-preguiça",
+ ant:"As folhas iam no xarope e no chá dos antigos para a tosse e o peito cheio do inverno.",
+ rec:"Árvore de tronco oco e folha grande, recortada como uma mão aberta e prateada por baixo. É a preferida do bicho-preguiça.",r:["t-embauba"]},
+{id:"equinacea",n:"Equinácea",c:"Echinacea purpurea",parte:"Raiz e partes de cima",
+ ant:"A flor roxa de miolo espetado que os povos indígenas da América do Norte usavam quando o resfriado chegava.",r:["t-equinacea"]},
+{id:"baleeira",n:"Erva-baleeira",c:"Varronia curassavica (antes Cordia verbenacea)",parte:"Folhas",
+ ant:"O arbusto do litoral que os pescadores usavam na dor muscular e na pancada. Virou até remédio de farmácia.",
+ rec:"Arbusto de folha áspera e cheirosa, com frutinhos vermelhos em cacho.",r:["t-baleeira"]},
+{id:"cidreira-arbusto",n:"Erva-cidreira de arbusto",c:"Lippia alba",parte:"Folhas",sin:"falsa-melissa, cidreira-brava",
+ ant:"A cidreira do Norte e do Nordeste: o chá da noite para acalmar e da barriga nervosa.",
+ rec:"No Brasil, ‘erva-cidreira’ é nome de três plantas: a melissa (folha enrugada, rasteira), o capim-santo (capim) e esta, que cresce em moita, tem folha áspera e florzinha lilás.",
+ r:["t-cidreira-arbusto"]},
+{id:"erva-doce",n:"Erva-doce",c:"Foeniculum vulgare",parte:"Sementes",sin:"funcho",
+ ant:"Mastigar uns grãos depois da comida para o gás e a barriga estufada é costume no mundo todo.",
+ rec:"No Brasil, ‘erva-doce’ pode ser o funcho ou o anis (Pimpinella anisum). Os dois são usados do mesmo jeito para o gás.",
+ r:["t-erva-doce","g-macela"]},
+{id:"mate",n:"Erva-mate",c:"Ilex paraguariensis",parte:"Folhas",
+ ant:"O ‘café’ do gaúcho e do povo da fronteira: chimarrão e tereré de manhã para ter disposição no trabalho.",r:["t-mate"]},
+{id:"espinheira",n:"Espinheira-santa",c:"Maytenus ilicifolia (Monteverdia ilicifolia)",parte:"Folhas",
+ ant:"A folha da mata brasileira que o povo usa há gerações para queimação e azia.",
+ rec:"Folha dura, com espinhinhos na beira, parecida com a do azevinho. Há muita folha falsificada no comércio: compre de quem conhece.",
+ r:["t-espinheira"]},
+{id:"eucalipto",n:"Eucalipto",c:"Eucalyptus globulus",parte:"Folhas",
+ ant:"A fricção no peito e nas costas nas noites de resfriado, e a inalação com o vapor da folha.",r:["t-eucalipto"]},
+{id:"flor-laranjeira",n:"Flor de laranjeira",c:"Citrus aurantium",parte:"Flores",sin:"flor da laranja-da-terra, laranja-amarga",
+ ant:"O perfume dos buquês de noiva. As avós faziam a ‘água de flor de laranjeira’ para o nervoso e para a noite.",r:["t-flor-laranjeira"]},
+{id:"gengibre",n:"Gengibre",c:"Zingiber officinale",parte:"Raiz (rizoma)",
+ ant:"Para o enjoo, o estômago parado e para esquentar o corpo no frio. Vai no vidrinho, na garrafada de inverno e no vidrinho dourado.",
+ r:["t-gengibre","t-dourada","g-inverno","nj-gengibre"],q:"q-gengibre"},
+{id:"goiabeira",n:"Goiabeira (folha)",c:"Psidium guajava",parte:"Folhas novas",
+ ant:"O remédio mais antigo do quintal brasileiro para o intestino solto: a folha ‘amarra’.",r:["t-goiabeira"]},
+{id:"guaco",n:"Guaco",c:"Mikania glomerata",parte:"Folhas",
+ ant:"A folha de quase todo xarope caseiro de tosse do Brasil, para ‘abrir o peito’.",
+ rec:"Trepadeira de folha lisa em forma de coração, com cheiro de baunilha quando seca.",r:["t-guaco"],q:"q-guaco"},
+{id:"hamamelis",n:"Hamamélis",c:"Hamamelis virginiana",parte:"Folhas e casca",
+ ant:"A famosa ‘água de hamamélis’: na pele irritada e nas pernas pesadas, sempre por fora.",r:["t-hamamelis"]},
+{id:"hibisco",n:"Hibisco",c:"Hibiscus sabdariffa",parte:"Cálices da flor",sin:"vinagreira, rosélia, azedinha",
+ ant:"O cálice vermelho e azedinho que tinge o chá. No Maranhão, a folha vira o arroz de cuxá.",
+ rec:"Não é o hibisco de jardim (de flor grande e enfeite). É a vinagreira, de cálice carnudo e vermelho.",r:["t-hibisco"]},
+{id:"hortela",n:"Hortelã",c:"Mentha spp.",parte:"Folhas",
+ ant:"Para a cólica de barriga, o gás e para refrescar a boca. Fresca no álcool, vira o refresco dos pés cansados.",
+ r:["t-hortela","t-hortela-pes","g-quintal","nj-maco"],q:"q-hortela"},
+{id:"jurubeba",n:"Jurubeba",c:"Solanum paniculatum",parte:"Frutos",
+ ant:"O ‘vinho de jurubeba’ era vendido em toda venda de interior como amargo de depois do almoço.",
+ rec:"Arbusto de espinho com frutinho verde e redondo. É parente do jiló e da berinjela, mas o fruto verde cru não se come.",r:["g-jurubeba"]},
+{id:"laranja",n:"Laranja (casca)",c:"Citrus sinensis e Citrus aurantium",parte:"Casca seca (só a parte de fora)",
+ ant:"A base do ‘amargo’ de antes do almoço, da garrafada de inverno e de muita receita de presente.",
+ r:["t-amargo-laranja","g-inverno","g-amarga","nj-cascas","pr-acucar-canela","pr-sache"]},
+{id:"limao",n:"Limão",c:"Citrus limon e Citrus × latifolia",parte:"Fruto e casca",
+ ant:"Na cachaça com mel e alho, era o remédio caseiro da gripe no interior, antes de virar caipirinha.",r:["g-mel-limao","g-quintal","nj-cascas"]},
+{id:"louro",n:"Louro",c:"Laurus nobilis",parte:"Folhas",
+ ant:"Não é à toa que vai no feijão: os antigos sabiam que ajuda a digerir o que dá gás.",r:["t-louro"]},
+{id:"lupulo",n:"Lúpulo",c:"Humulus lupulus",parte:"Flores femininas (cones)",
+ ant:"A florzinha verde que dá o amargo da cerveja. Quem colhia lúpulo vivia com sono, e os antigos passaram a usar para a noite.",r:["t-lupulo"]},
+{id:"macela",n:"Macela",c:"Achyrocline satureioides",parte:"Flores",sin:"marcela, macela-do-campo",
+ ant:"A florzinha amarela do campo que, no Sul, se colhe na Sexta-feira Santa. A cachaça de macela era o socorro da barriga.",r:["g-macela"]},
+{id:"malva",n:"Malva",c:"Malva sylvestris",parte:"Folhas e flores",
+ ant:"O gargarejo mais conhecido do Brasil para garganta e gengiva.",
+ rec:"Folha redonda e macia, flor rosa-arroxeada com risquinhos escuros. Muita gente chama de malva outras plantas de folha cheirosa: confira com quem vende.",r:["t-malva"]},
+{id:"manjericao",n:"Manjericão",c:"Ocimum basilicum",parte:"Folhas",
+ ant:"Além do molho de tomate, a folha era usada para o gás, a barriga estufada e o enjoo depois da comida.",r:["t-manjericao","nj-maco","nj-talos"]},
+{id:"maracuja",n:"Maracujá (folha)",c:"Passiflora edulis e Passiflora incarnata",parte:"Folhas",sin:"passiflora",
+ ant:"Não é a fruta: é a folha do pé, base de muitos calmantes naturais, usada para acalmar e para a noite.",
+ r:["t-maracuja","t-composta-noite"]},
+{id:"melissa",n:"Melissa",c:"Melissa officinalis",parte:"Folhas",sin:"erva-cidreira de folha",
+ ant:"A planta do nervoso no peito: para acalmar, para a noite e para a barriga nervosa.",
+ rec:"Folha enrugada, de borda serrilhada, com cheiro de limão. É a ‘cidreira de folha’, diferente do capim-santo e da cidreira de arbusto.",
+ r:["t-melissa","t-composta-noite","pr-tintura-presente"],q:"q-melissa"},
+{id:"mil-folhas",n:"Mil-folhas",c:"Achillea millefolium",parte:"Partes de cima, floridas",sin:"aquileia, novalgina-de-jardim",
+ ant:"Amargo suave para a digestão. A folha recortadinha como pena era também colocada em machucado pequeno.",r:["t-mil-folhas"]},
+{id:"mulungu",n:"Mulungu",c:"Erythrina verna (E. mulungu)",parte:"Casca",
+ ant:"A árvore de flor vermelha do sertão, cuja casca o povo usa como o calmante mais forte da casa.",r:["t-mulungu"]},
+{id:"picao",n:"Picão-preto",c:"Bidens pilosa",parte:"Folhas e flores",sin:"picão, carrapicho-de-agulha",
+ ant:"Um amargo de casa para depois da comida gordurosa, como o boldo e a carqueja.",
+ rec:"Mato de florzinha branca com miolo amarelo. As sementes são pretas, finas como agulha, e grudam na roupa.",r:["t-picao"]},
+{id:"pimenta",n:"Pimenta-malagueta",c:"Capsicum frutescens",parte:"Frutos",
+ ant:"No álcool, a fricção quente do interior para as costas duras e a junta fria. Só por fora.",r:["t-pimenta"]},
+{id:"propolis",n:"Própolis",c:"Resina das abelhas (Apis mellifera)",parte:"Resina bruta",
+ ant:"Não é planta: é a resina que as abelhas juntam das árvores para proteger a colmeia. O extrato é o socorro da garganta.",
+ rec:"A própolis verde, comum no Brasil, vem do alecrim-do-campo (Baccharis dracunculifolia).",r:["t-propolis"]},
+{id:"roma",n:"Romã",c:"Punica granatum",parte:"Casca do fruto",
+ ant:"A casca ‘amarra’ a boca. A vó fazia gargarejo com ela quando a garganta inflamava.",r:["t-roma"]},
+{id:"sabugueiro",n:"Sabugueiro",c:"Sambucus nigra (e S. australis)",parte:"Flores",
+ ant:"O chá da flor bem quente no começo do resfriado, para suar e ir para a cama.",
+ rec:"Use só as flores. Folhas, galhos e frutinhos verdes ou crus fazem mal.",r:["t-sabugueiro"]},
+{id:"salvia",n:"Sálvia",c:"Salvia officinalis",parte:"Folhas",
+ ant:"A erva do gargarejo em boa parte do mundo, para a garganta e a gengiva.",r:["t-salvia"]},
+{id:"tanchagem",n:"Tanchagem",c:"Plantago major",parte:"Folhas",sin:"transagem, tansagem",
+ ant:"A plantinha de calçada usada no gargarejo da garganta e na boca.",
+ rec:"Folha larga, rente ao chão, com nervuras compridas que vão da base até a ponta.",r:["t-tanchagem"]},
+{id:"tilia",n:"Tília",c:"Tilia spp.",parte:"Flores (com a folhinha de baixo)",
+ ant:"Trazida pelos imigrantes do Sul: o chá da noite e o chá de suar no resfriado.",r:["t-tilia"]},
+{id:"tomilho",n:"Tomilho",c:"Thymus vulgaris",parte:"Folhas e ramos",
+ ant:"Tempero de cozinha e, na Europa, uma das plantas mais usadas para a tosse seca e de irritação.",r:["t-tomilho","s-mel-ervas","pr-sal-ervas"]},
+{id:"valeriana",n:"Valeriana",c:"Valeriana officinalis",parte:"Raiz",
+ ant:"A raiz de sono mais famosa da Europa, base de vários calmantes de farmácia. Tem cheiro forte de queijo curado.",r:["t-valeriana"]}
+];
+
+/* Plantas famosas que o livro NÃO ensina a fazer em casa, e por quê */
+const PL_CUIDADO=[
+{n:"Melão-de-são-caetano",c:"Momordica charantia",e:"🥒",
+ t:"A trepadeira de fruto verrugoso que fica laranja quando madura. É muito falada para o açúcar do sangue.",
+ p:"Pode baixar o açúcar demais, principalmente em quem já toma remédio de diabetes, e há casos de criança que passou mal com o chá. Pode provocar aborto e as sementes fazem mal. Diabetes é com o médico, não com o vidrinho."},
+{n:"Ginkgo",c:"Ginkgo biloba",e:"🍂",
+ t:"A árvore de folha em forma de leque, famosa para memória e circulação.",
+ p:"O ginkgo que funciona é remédio de farmácia, com dose medida. Ele afina o sangue: junto com anticoagulante, AAS ou antes de cirurgia, pode dar sangramento. A semente crua é tóxica. Só com orientação médica."},
+{n:"Arruda",c:"Ruta graveolens",e:"🌿",
+ t:"A de espantar mau-olhado, que ainda aparece em garrafada de feira.",
+ p:"Por dentro, pode intoxicar e provocar aborto. O sumo na pele, com sol, dá queimadura com bolhas. Fica no vaso da porta, fora do vidrinho."},
+{n:"Erva-de-santa-maria",c:"Dysphania ambrosioides",e:"🌱",sin:"mastruz, mentruz",
+ t:"Muito usada no lambedor e na garrafada ‘de verme’.",
+ p:"O óleo dela é tóxico, e a diferença entre a dose ‘de remédio’ e a que intoxica é pequena; já houve morte por excesso. Verme se cuida no posto de saúde."},
+{n:"Confrei por dentro",c:"Symphytum officinale",e:"🥬",id:"t-confrei",
+ t:"Antigamente se tomava o chá de confrei.",
+ p:"Hoje se sabe que ele tem substâncias que fazem mal ao fígado, mesmo em pouca quantidade. Neste livro, o confrei é só de passar na pele inteira."}
+];
+
 /* ============================================================
    OS 4 PRESENTES (bônus dentro do app)
    b:1 A Farmacinha Sem Álcool
@@ -1477,6 +1775,32 @@ const resto=s=>String(s).split(' — ').slice(1).join(' — ');
 const rotParte=p=>p.b?'Presente '+p.b:'Parte '+p.n;
 const precisaAtencao=r=>r.alertas.some(a=>perfil.has(a));
 
+/* ---------- as plantas: índice e nível de cuidado ---------- */
+const USAVEIS=["Tintura","Garrafada","Uso por fora"];
+const NIVEL={
+  casa:{i:"🟢",t:"Uso de casa",d:"Planta de uso comum na tradição. Siga a medida e os cuidados de cada receita."},
+  atencao:{i:"🟡",t:"Pede atenção",d:"Mexe com algum remédio ou condição de saúde. Veja abaixo quem deve falar com o médico antes."},
+  fora:{i:"🔵",t:"Só de passar",d:"Neste livro, esta planta é só por fora: NÃO BEBER."}
+};
+const GRUPOS_PL=[[0,"Todas"],[2,"Digestão"],[3,"Calma e noite"],[4,"Garganta e peito"],[5,"De passar"],[6,"Da despensa"],[7,"Garrafadas"]];
+const plPorId={}, plDaRec={};
+PL.forEach(pl=>{
+  plPorId[pl.id]=pl;
+  pl.r=pl.r.filter(id=>porId[id]);
+  pl.r.forEach(id=>(plDaRec[id]=plDaRec[id]||[]).push(pl));
+  const rs=pl.r.map(id=>porId[id]), us=rs.filter(r=>USAVEIS.includes(r.tipo)), base=us.length?us:rs;
+  pl.e=pl.e||(us[0]||rs[0]||{}).ico||'🌿';
+  pl.al=[...new Set(base.flatMap(r=>r.alertas))];
+  pl.nivel=us.length&&us.every(r=>r.alertas.includes('externo'))?'fora'
+    :pl.al.some(a=>['anticoag','pressao','sedativo','tireoide','diabetes','figado'].includes(a))?'atencao':'casa';
+  pl.grupos=[...new Set(rs.filter(r=>!parteN[r.p].b).map(r=>r.p))];
+  pl._h=norm([pl.n,pl.c,pl.sin||'',pl.ant,pl.parte].join(' '));
+});
+const PLs=[...PL].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+const plAtencao=pl=>pl.al.some(a=>perfil.has(a));
+let caderno=store.get('caderno',[]);
+let buscaPl="", grupoPl=0;
+
 const IC={
   inicio:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
   livro:'<path d="M12 6.5C10 5 7.5 4.5 4.5 4.8v13.4c3-.3 5.5.2 7.5 1.8 2-1.6 4.5-2.1 7.5-1.8V4.8C16.5 4.5 14 5 12 6.5zM12 6.5V20"/>',
@@ -1487,7 +1811,8 @@ const IC={
   busca:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   seta:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
   letra:'<path d="M3 19 8 6l5 13M4.8 14.5h6.4M14.5 19l3.2-8.5L21 19M15.6 16.3h4.3"/>',
-  pdf:'<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>'
+  pdf:'<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>',
+  planta:'<path d="M5.5 19.5C5 11 10 5.5 19.5 4.5 19 13 14 18.5 5.5 19.5zM5.5 19.5 14 10"/>'
 };
 const ico=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
@@ -1534,7 +1859,7 @@ function barra(t){
 }
 function abas(atual){
   const n=esperando();
-  const A=[["inicio","#/","Início"],["livro","#/livro","Receitas"],["vidro","#/vidrinhos","Vidrinhos"],["estrela","#/salvos","Salvas"],["mais","#/mais","Mais"]];
+  const A=[["inicio","#/","Início"],["livro","#/livro","Receitas"],["planta","#/plantas","Plantas"],["vidro","#/vidrinhos","Vidrinhos"],["estrela","#/salvos","Salvas"],["mais","#/mais","Mais"]];
   $('#abas').innerHTML=A.map(([k,h,t])=>`<a class="aba${atual===k?' on':''}" href="${h}"${atual===k?' aria-current="page"':''}><span class="bolha">${ico(k)}</span>${t}${k==='vidro'&&n?`<span class="ponto">${n}</span>`:''}</a>`).join('');
 }
 let toastT;
@@ -1565,6 +1890,10 @@ function telaInicio(){
     ${vid}
     <section class="sec"><h2 class="tit">O que você está sentindo?</h2><p class="sub">Toque e vá direto aos vidrinhos certos.</p>
       <div class="sintomas">${SINTOMAS.map(s=>`<a class="sint" href="#/parte/${s[2]}"><span class="e">${s[0]}</span><span>${esc(s[1])}</span></a>`).join('')}</div></section>
+    <section class="sec"><div class="tit-linha"><h2 class="tit">As plantas do livro</h2><a href="#/plantas">Ver as ${PL.length}</a></div><p class="sub">A ficha de cada erva: nome científico, parte usada, como reconhecer e os cuidados.</p>
+      <div class="pl-x">${['gengibre','camomila','boldo','alecrim','guaco','curcuma','espinheira','colonia'].map(k=>plPorId[k]).filter(Boolean).map(pl=>`<a class="pl-card" href="#/planta/${pl.id}"><span class="e">${pl.e}</span><b>${esc(pl.n)}</b><i>${esc(pl.c.split(' (')[0])}</i></a>`).join('')}</div></section>
+    <section class="sec"><h2 class="tit">Ferramentas da botica</h2>
+      <div class="lista">${linhaMais('#/calculadora','🧮','Calculadora da mistura','Quanto de álcool, água e erva para o seu vidro')}${linhaMais('#/caderno','📓','Meu caderno','Anote as gotas e como cada vidrinho fez com você')}</div></section>
     <section class="sec"><h2 class="tit">A regra de ouro</h2><p class="sub">Vale para quase todos os vidrinhos do livro.</p>
       <div class="regra"><div><b>1:5</b>1 parte de erva seca para 5 de álcool</div><div><b>15</b>dias de molho, no escuro, sacudindo</div><div><b>1 ano</b>de validade depois de coada</div></div></section>
     <section class="sec"><div class="tit-linha"><h2 class="tit">O livro</h2><a href="#/livro">Ver tudo</a></div><p class="sub">${nPrinc} preparos em ${PRINC.length} partes.</p>
@@ -1610,8 +1939,10 @@ function desenharResultado(){
     if(nq&&!r._h.includes(nq))return false;
     return true;
   });
-  box.innerHTML=lista.length?`<p class="contador">${lista.length} ${lista.length===1?'receita encontrada':'receitas encontradas'}</p><div class="lista">${lista.map(linhaRec).join('')}</div>`
-    :`<div class="vazio" style="margin-top:14px"><div class="e">🔍</div><b>Nada encontrado${nq?' para “'+esc(busca.trim())+'”':''}</b><p>Tente o nome de uma erva (gengibre, boldo) ou o que você sente (sono, tosse).</p><button class="btn btn-linha" id="limparTudo">Limpar busca e filtros</button></div>`;
+  const pls=nq&&filtroTipo==='Todas'&&!especial?PLs.filter(pl=>pl._h.includes(nq)).slice(0,5):[];
+  const blocoPl=pls.length?`<p class="contador">${pls.length===1?'1 ficha de planta':pls.length+' fichas de planta'}</p><div class="lista" style="margin-bottom:18px">${pls.map(linhaPl).join('')}</div>`:'';
+  box.innerHTML=blocoPl+(lista.length?`<p class="contador">${lista.length} ${lista.length===1?'receita encontrada':'receitas encontradas'}</p><div class="lista">${lista.map(linhaRec).join('')}</div>`
+    :pls.length?'':`<div class="vazio" style="margin-top:14px"><div class="e">🔍</div><b>Nada encontrado${nq?' para “'+esc(busca.trim())+'”':''}</b><p>Tente o nome de uma erva (gengibre, boldo) ou o que você sente (sono, tosse).</p><button class="btn btn-linha" id="limparTudo">Limpar busca e filtros</button></div>`);
   const lt=$('#limparTudo');
   if(lt)lt.addEventListener('click',()=>{busca='';filtroTipo='Todas';especial='';render();});
 }
@@ -1636,8 +1967,11 @@ function telaParte(n){
 
 function telaReceita(id){
   const r=porId[id];if(!r)return telaLivro();
-  const p=parteN[r.p], L=Object.assign({},LAB_PADRAO,p.lab||{});
+  const p=parteN[r.p], L=Object.assign({},LAB_PADRAO,p.lab||{},r.lab||{});
   ultima=r.id;store.set('ultima',ultima);
+  const plsR=plDaRec[r.id]||[];
+  const nCad=caderno.filter(c=>c.id===r.id).length;
+  const ferr={"alcool-certo":"calc","metodo-1-5":"calc","erva-fresca":"calc","cada-corpo":"cad","como-tomar":"calc"}[r.id];
   const meus=r.alertas.filter(a=>perfil.has(a));
   let pav='';
   if(meus.length){
@@ -1656,6 +1990,7 @@ function telaReceita(id){
     <div class="tags"><span class="tag">${esc(r.tipo)}</span>${r.mom.map(m=>`<span class="tag">${MOMENTO[m]||''}</span>`).join('')}</div></header>
   <div class="rec-corpo">
     ${pav}
+    ${plsR.length?`<div class="pl-links">${plsR.map(pl=>`<a href="#/planta/${pl.id}"><span class="e">${pl.e}</span><span><small>Ficha da planta</small><b>${esc(pl.n)}</b> <i>${esc(pl.c.split(' (')[0])}</i></span>${ico('seta')}</a>`).join('')}</div>`:''}
     <div class="bloco"><h3>${esc(L.uso)}</h3><div class="uso"><p>${esc(r.uso)}</p></div></div>
     <div class="bloco ing"><h3>${esc(L.ing)}</h3><ul>${r.ing.map(x=>`<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul></div>
     <div class="bloco passos"><h3>${esc(L.passos)}</h3><ol>${r.passos.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
@@ -1663,7 +1998,10 @@ function telaReceita(id){
     ${r.dica?`<div class="caixa dica"><b class="t">A dica de ${esc(NARRADOR)}</b>${esc(r.dica)}</div>`:''}
     ${r.cuidado?`<div class="caixa cuidado"><b class="t">${esc(L.cuidado)}</b>${esc(r.cuidado)}${chips?`<div class="al">${chips}</div>`:''}</div>`:''}
     ${r.medico?`<div class="caixa medico"><b class="t">${esc(L.medico)}</b>${esc(r.medico)}</div>`:''}
-    ${fazivel?`<div class="acao-molho"><button class="btn btn-verde btn-largo" id="bMolho">🫙 Botei de molho hoje</button><p class="sub" style="margin:8px 0 0;text-align:center">O app avisa o dia de coar (${t[0]} dias) em Meus vidrinhos.</p></div>`:''}
+    ${ferr==='calc'?`<a class="btn btn-ouro btn-largo" href="#/calculadora">🧮 Abrir a calculadora da mistura</a>`:''}
+    ${ferr==='cad'?`<a class="btn btn-verde btn-largo" href="#/caderno">📓 Abrir o Meu caderno</a>`:''}
+    ${fazivel?`<div class="acao-molho"><button class="btn btn-verde btn-largo" id="bMolho">🫙 Botei de molho hoje</button><p class="sub" style="margin:8px 0 0;text-align:center">O app avisa o dia de coar (${t[0]} dias) em Meus vidrinhos.</p>
+      <a class="btn btn-linha btn-largo" style="margin-top:10px" href="#/caderno/${r.id}">📓 Anotar como foi${nCad?` (${nCad} ${nCad===1?'anotação':'anotações'})`:''}</a></div>`:''}
     <nav class="navs" aria-label="Outras receitas desta parte">
       ${ant?`<a class="nav-rec" href="#/r/${ant.id}"><small>‹ Anterior</small>${esc(curto(ant.nome))}</a>`:''}
       ${prox?`<a class="nav-rec prox" href="#/r/${prox.id}"><small>Próxima ›</small>${esc(curto(prox.nome))}</a>`:''}
@@ -1696,6 +2034,7 @@ function telaVidrinhos(){
   <div class="miolo">
     <p class="sub" style="margin-top:16px">O vidro vai enchendo de cor conforme os dias de molho passam. Fica salvo só neste aparelho.</p>
     ${lista}
+    <section class="sec"><div class="lista">${linhaMais('#/caderno','📓','Meu caderno',caderno.length?`${caderno.length} ${caderno.length===1?'anotação':'anotações'} de como os vidrinhos fizeram com você`:'Anote as gotas e como cada vidrinho fez com você')}${linhaMais('#/calculadora','🧮','Calculadora da mistura','Álcool, água e erva para o tamanho do seu vidro')}</div></section>
     <section class="sec"><h2 class="tit">Anotar um vidrinho</h2>
       <div class="form">
         <label>Qual vidrinho<select id="vidSel">${grupos}</select></label>
@@ -1733,12 +2072,17 @@ function telaMais(sub){
     <p class="grupo-tit">Para você</p>
     <div class="lista">
       ${linhaMais('#/mais/perfil','🩺','Meu perfil de cuidado',perfil.size?`${perfil.size} marcado${perfil.size>1?'s':''} · ${nAt} receitas pedem atenção`:'Marque os remédios que você toma')}
+      ${linhaMais('#/caderno','📓','Meu caderno','Anote as gotas e como cada vidrinho fez com você')}
+      ${linhaMais('#/calculadora','🧮','Calculadora da mistura','Álcool, água e erva para o tamanho do seu vidro')}
       <div class="linha"><span class="l-ico">🔠</span><span class="l-txt"><b>Tamanho da letra</b></span><span class="ajuste"><button id="fMenos" aria-label="Diminuir letra">A−</button><output id="fsVal">${fs}</output><button id="fMais" aria-label="Aumentar letra">A+</button></span></div>
       <button class="linha" id="tTema" role="switch" aria-checked="${tema==='noite'}"><span class="l-ico">🌙</span><span class="l-txt"><b>Modo noturno</b><small>Tela escura para ler à noite</small></span><span class="chave${tema==='noite'?' on':''}"></span></button>
     </div>
     <p class="grupo-tit">O livro</p>
     <div class="lista">
       ${linhaMais('#/mais/como','🧭','Como usar o livro','A regra de ouro e por onde começar')}
+      ${linhaMais('#/plantas','🌿','As plantas do livro',PL.length+' fichas, de A a Z')}
+      ${linhaMais('#/plantas/cuidado','🚫','Plantas famosas que pedem muito cuidado','E por que elas não estão nos vidrinhos')}
+      ${linhaMais('#/mais/historia','📜','De onde vem esse costume','Dos indígenas às boticas e ao armário da vó')}
       ${linhaMais('#/mais/carta','✉️','Uma palavra de '+esc(NARRADOR),'')}
       ${linhaMais('#/mais/avisos','⚠️','Avisos que valem para o livro inteiro','Releia sempre que tiver dúvida')}
       ${linhaMais('#/mais/rotulos','🏷️','Rótulos para imprimir','Para colar nos vidrinhos')}
@@ -1833,6 +2177,20 @@ const SUBMAIS={
       </ol></div></section>`,
       ()=>{const b=$('#bInstalar');if(pedidoInstalar&&!instalado){b.hidden=false;b.addEventListener('click',async()=>{pedidoInstalar.prompt();await pedidoInstalar.userChoice.catch(()=>{});pedidoInstalar=null;b.hidden=true;});}});
   },
+  historia(){
+    return pagMais('De onde vem esse costume',`
+      <div class="texto">
+      <p>Muito antes de existir farmácia em cada esquina, quem cuidava da casa era quem conhecia as plantas. No Brasil, esse saber tem três raízes que foram se misturando.</p>
+      <p><b>Os povos indígenas</b> já conheciam as plantas da mata: o guaco, a espinheira-santa, a erva-baleeira, a embaúba, a macela. Esse conhecimento passava de boca em boca, dos mais velhos para os mais novos.</p>
+      <p><b>Os povos africanos</b> trouxeram o costume das raízes, dos banhos e das garrafadas. As erveiras dos mercados, que até hoje sabem o nome de cada folha, são herdeiras desse saber.</p>
+      <p><b>Os portugueses</b> trouxeram o alecrim, a camomila, a erva-doce e as boticas. No tempo da colônia, os padres jesuítas mantinham boticas nos colégios, onde juntavam as plantas de lá com as daqui.</p>
+      <p><b>A tintura veio da Europa.</b> Por volta dos anos 1500, médicos e boticários espalharam o costume de deixar a planta de molho no álcool, para tirar a força dela e guardá-la por muito tempo. O médico suíço Paracelso costuma ser lembrado como um dos que mais difundiram esse jeito.</p>
+      <p>Por séculos, o boticário do bairro e a avó do armário de vidrinhos fizeram esse papel. Com os remédios de fábrica, o costume foi sumindo das casas, e ficou a fama da garrafada de feira, sem rótulo e sem cuidado.</p>
+      <p>Hoje ele volta com outro olhar. Em 2009, o Ministério da Saúde publicou uma lista de 71 plantas de interesse do SUS, e a Farmacopeia Brasileira tem um formulário só de preparos com plantas. Várias ervas deste livro estão lá.</p>
+      <p>A regra continua a mesma de sempre: planta certa, medida certa e respeito pelo que o médico diz. É isso que este livro tenta guardar.</p>
+      <p class="assina">${esc(NARRADOR)}</p></div>
+      <section class="sec"><a class="btn btn-verde btn-largo" href="#/plantas">🌿 Ver as plantas do livro</a></section>`);
+  },
   abraco(){
     return pagMais('Um abraço',`
       <div class="texto">
@@ -1843,8 +2201,191 @@ const SUBMAIS={
   }
 };
 
+/* ============ PLANTAS ============ */
+function linhaPl(pl){
+  const at=plAtencao(pl), N=NIVEL[pl.nivel];
+  return `<a class="linha" href="#/planta/${pl.id}">
+    <span class="l-ico">${pl.e}</span>
+    <span class="l-txt"><b>${esc(pl.n)}</b><small><i>${esc(pl.c.split(' (')[0])}</i> · ${esc(pl.parte)}</small></span>
+    <span class="l-fim">${at?'<span class="selo-at">atenção</span>':''}<span class="nv" title="${esc(N.t)}" aria-label="${esc(N.t)}">${N.i}</span>${ico('seta')}</span></a>`;
+}
+function telaPlantas(arg){
+  if(arg==='cuidado')return telaPlantasCuidado();
+  if(grupoPl==='at'&&!perfil.size)grupoPl=0;
+  const chips=GRUPOS_PL.map(([g,t])=>`<button class="chip${grupoPl===g?' on':''}" data-grupo="${g}">${t}</button>`).join('')
+    +(perfil.size?`<button class="chip at${grupoPl==='at'?' on':''}" data-grupo="at">⚠️ Pedem atenção pra mim</button>`:'');
+  return {aba:'planta',titulo:'As plantas',doc:'As plantas · A Botica dos Antigos',html:`
+  <div class="busca-fixa" id="buscaFixa">
+    <label class="campo-busca">${ico('busca')}<span class="sr">Buscar planta</span><input id="buscaPl" type="search" placeholder="Nome popular ou científico" autocomplete="off" value="${esc(buscaPl)}" enterkeyhint="search"></label>
+    <div class="chips-x" role="group" aria-label="Filtrar por uso">${chips}</div>
+  </div>
+  <div class="miolo" id="resPl"></div>`,
+  depois(){
+    const inp=$('#buscaPl');
+    inp.addEventListener('input',()=>{buscaPl=inp.value;desenharPlantas();});
+    $$('[data-grupo]').forEach(c=>c.addEventListener('click',()=>{
+      const g=c.dataset.grupo;grupoPl=g==='at'?(grupoPl==='at'?0:'at'):+g;
+      $$('[data-grupo]').forEach(x=>x.classList.toggle('on',String(grupoPl)===x.dataset.grupo));desenharPlantas();
+    }));
+    desenharPlantas();
+  }};
+}
+function desenharPlantas(){
+  const box=$('#resPl');if(!box)return;
+  const nq=norm(buscaPl.trim());
+  const l=PLs.filter(pl=>(!nq||pl._h.includes(nq))&&(grupoPl===0||(grupoPl==='at'?plAtencao(pl):pl.grupos.includes(grupoPl))));
+  let html='';
+  if(!nq&&grupoPl===0)html+=`<p class="sub" style="margin-top:14px">As ${PL.length} plantas dos vidrinhos, de A a Z. Toque numa planta para ver o nome científico, a parte usada, como reconhecer e os cuidados.</p>
+    <div class="nv-leg"><span>${NIVEL.casa.i} ${NIVEL.casa.t}</span><span>${NIVEL.atencao.i} ${NIVEL.atencao.t}</span><span>${NIVEL.fora.i} ${NIVEL.fora.t}</span></div>`;
+  if(l.length){
+    const porLetra={};
+    l.forEach(pl=>{const k=norm(pl.n[0]).toUpperCase();(porLetra[k]=porLetra[k]||[]).push(pl);});
+    html+=(nq||grupoPl!==0?`<p class="contador" style="margin-top:14px">${l.length} ${l.length===1?'planta':'plantas'}</p>`:'')
+      +Object.keys(porLetra).map(k=>`<p class="letra">${k}</p><div class="lista">${porLetra[k].map(linhaPl).join('')}</div>`).join('');
+  }else{
+    html+=`<div class="vazio" style="margin-top:14px"><div class="e">🌿</div><b>Nenhuma planta encontrada${nq?' para “'+esc(buscaPl.trim())+'”':''}</b><p>Tente o nome popular (boldo, guaco) ou o científico.</p></div>`;
+  }
+  html+=`<section class="sec"><a class="aviso" href="#/plantas/cuidado"><span class="e">🚫</span><span><b>Plantas famosas que pedem muito cuidado</b>Melão-de-são-caetano, ginkgo, arruda e outras: por que elas não estão nos vidrinhos.</span></a></section>`;
+  box.innerHTML=html;
+}
+function telaPlanta(id){
+  const pl=plPorId[id];if(!pl)return telaPlantas();
+  const N=NIVEL[pl.nivel], rs=pl.r.map(x=>porId[x]);
+  const meus=pl.al.filter(a=>perfil.has(a));
+  const chips=pl.al.filter(a=>a!=='externo').map(a=>`<span${perfil.has(a)?' class="meu"':''}>${ALERTAS[a].i} ${esc(ALERTAS[a].t)}</span>`).join('');
+  const i=PLs.indexOf(pl), ant=PLs[i-1], prox=PLs[i+1];
+  const q=pl.q&&porId[pl.q];
+  const usos=rs.filter(r=>USAVEIS.includes(r.tipo)), outros=rs.filter(r=>!USAVEIS.includes(r.tipo));
+  return {aba:'planta',titulo:'Ficha da planta',pai:'#/plantas',doc:pl.n+' · As plantas · A Botica dos Antigos',html:`
+  <header class="lousa rec-cab"><span class="medalha">${pl.e}</span>
+    <p class="rot">Ficha da planta</p><h1>${esc(pl.n)}</h1><p class="lsub cien">${esc(pl.c)}</p>
+    <div class="tags"><span class="tag">🌿 ${esc(pl.parte)}</span><span class="tag">${N.i} ${esc(N.t)}</span></div></header>
+  <div class="rec-corpo">
+    ${meus.length?`<div class="perfil-aviso">⚠️ <b>Atenção para o seu perfil:</b> ${meus.map(a=>ALERTAS[a].i+' '+esc(ALERTAS[a].t)).join('; ')}.<br>Leia os cuidados de cada receita e converse com o seu médico antes de usar.</div>`:''}
+    <div class="bloco"><h3>Para que os antigos usavam</h3><div class="uso"><p>${esc(pl.ant)}</p></div></div>
+    <div class="ficha-dados">
+      <div><small>Nome científico</small><b><i>${esc(pl.c)}</i></b></div>
+      <div><small>Parte usada</small><b>${esc(pl.parte)}</b></div>
+      ${pl.sin?`<div><small>Outros nomes</small><b>${esc(pl.sin)}</b></div>`:''}
+    </div>
+    ${pl.rec?`<div class="caixa dica"><b class="t">🔎 Como reconhecer</b>${esc(pl.rec)}</div>`:''}
+    <div class="caixa cuidado"><b class="t">${N.i} ${esc(N.t)}</b>${esc(N.d)}${chips?`<div class="al">${chips}</div>`:''}</div>
+    ${usos.length?`<div class="bloco"><h3>Nos vidrinhos do livro</h3><div class="lista">${usos.map(linhaRec).join('')}</div></div>`:''}
+    ${outros.length?`<div class="bloco"><h3>Aparece também em</h3><div class="lista">${outros.map(linhaRec).join('')}</div></div>`:''}
+    ${q?`<div class="lista">${linhaMais('#/r/'+q.id,'🪴','Como plantar e colher','Do Quintal pro Vidrinho · Presente 2')}</div>`:''}
+    <nav class="navs" aria-label="Outras plantas">
+      ${ant?`<a class="nav-rec" href="#/planta/${ant.id}"><small>‹ Anterior</small>${esc(ant.n)}</a>`:''}
+      ${prox?`<a class="nav-rec prox" href="#/planta/${prox.id}"><small>Próxima ›</small>${esc(prox.n)}</a>`:''}
+    </nav>
+    <p class="legal">Ficha de tradição popular, com fins de informação. Não é indicação de tratamento e não substitui o seu médico.</p>
+  </div>`};
+}
+function telaPlantasCuidado(){
+  return {aba:'planta',titulo:'Pedem muito cuidado',pai:'#/plantas',doc:'Plantas que pedem cuidado · A Botica dos Antigos',html:`
+  <div class="miolo" style="padding-top:16px">
+    <p class="sub">Estas plantas são famosas: aparecem em livro, em vídeo e em garrafada de feira. Mesmo assim, este livro não ensina a fazer o vidrinho delas em casa. Aqui está o porquê.</p>
+    <div class="cuid-lista">${PL_CUIDADO.map(c=>`<article class="cuid"><div class="cuid-cab"><span class="e">${c.e}</span><div><b>${esc(c.n)}</b><i>${esc(c.c)}</i>${c.sin?`<small>Também chamada de ${esc(c.sin)}</small>`:''}</div></div>
+      <p>${esc(c.t)}</p><p class="cuid-pq"><b>Por que não está nos vidrinhos:</b> ${esc(c.p)}</p>${c.id&&porId[c.id]?`<a class="lnk" href="#/r/${c.id}">Ver o jeito seguro: ${esc(curto(porId[c.id].nome))}, só de passar</a>`:''}</article>`).join('')}</div>
+    <section class="sec"><a class="aviso" href="#/mais/avisos"><span class="e">⚠️</span><span><b>Na dúvida, não tome</b>Planta não é inofensiva só por ser natural. Releia os avisos que valem para o livro inteiro.</span></a></section>
+  </div>`};
+}
+
+/* ============ CALCULADORA ============ */
+function telaCalc(){
+  return {aba:'vidro',titulo:'Calculadora',pai:'#/vidrinhos',doc:'Calculadora da mistura · A Botica dos Antigos',html:`
+  <div class="miolo" style="padding-top:16px">
+    <section><h2 class="tit">A mistura de tintura</h2><p class="sub">Quanto de álcool de cereais e de água para o tamanho do seu vidro.</p>
+    <div class="form">
+      <div class="seg" role="radiogroup" aria-label="Tipo de erva">
+        <button class="seg-b on" data-mix="seca" role="radio" aria-checked="true">🍂 Erva seca<small>mistura comum, 7 pra 3</small></button>
+        <button class="seg-b" data-mix="fresca" role="radio" aria-checked="false">🌱 Erva fresca<small>mistura forte, 9 pra 1</small></button>
+      </div>
+      <label>Quanto de mistura você quer fazer (ml)<input id="cVol" type="number" inputmode="numeric" min="10" max="5000" step="10" value="100"></label>
+      <div class="rapidos">${[100,250,500,1000].map(v=>`<button class="chip" data-vol="${v}">${v<1000?v+' ml':'1 litro'}</button>`).join('')}</div>
+    </div>
+    <div class="calc-res" id="cRes" aria-live="polite"></div></section>
+    <section class="sec"><h2 class="tit">Quanto tempo dura o vidrinho</h2><p class="sub">20 gotas são mais ou menos 1 ml. Muda um pouco de conta-gotas para conta-gotas.</p>
+    <div class="form">
+      <label>Tamanho do vidrinho (ml)<input id="dVol" type="number" inputmode="numeric" min="5" max="1000" value="100"></label>
+      <label>Gotas de cada vez<input id="dGot" type="number" inputmode="numeric" min="1" max="60" value="20"></label>
+      <label>Vezes por dia<input id="dVez" type="number" inputmode="numeric" min="1" max="4" value="2"></label>
+    </div>
+    <div class="calc-res" id="dRes" aria-live="polite"></div></section>
+    <section class="sec"><div class="lista">${linhaMais('#/r/alcool-certo','🥃','O álcool certo (e o que nunca usar)','A lição da Parte 1')}${linhaMais('#/r/metodo-1-5','⚖️','O método 1 pra 5','A receita-mãe de todas as tinturas')}</div></section>
+  </div>`,
+  depois(){
+    let mix='seca';
+    const num=(el,d)=>{const v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>0?v:d;};
+    const fmt=v=>Math.round(v).toLocaleString('pt-BR');
+    const calc=()=>{
+      const V=Math.min(5000,num($('#cVol'),100)), pa=mix==='seca'?.7:.9, alc=V*pa, ag=V-alc;
+      $('#cRes').innerHTML=`<div class="res-linha"><span>🥃 Álcool de cereais</span><b>${fmt(alc)} ml</b></div>
+        <div class="res-linha"><span>💧 Água filtrada</span><b>${fmt(ag)} ml</b></div>
+        ${mix==='seca'?`<div class="res-linha"><span>🍂 Erva seca (1 pra 5)</span><b>${fmt(V/5)} g</b></div>`:`<div class="res-linha"><span>🌱 Erva fresca</span><b>meio vidro</b></div>`}
+        <p class="res-nota">A mistura fica com uns ${Math.round(pa*92.8)} a ${Math.round(pa*96)} graus, conforme o álcool seja de 92,8° ou de 96°. ${mix==='seca'?'Cada receita diz quanto da erva dá em colher.':'Encha o vidro até a metade com a folha picada, sem apertar, e cubra com a mistura.'} Tem só cachaça ou vodka? Use pura, sem água.</p>`;
+    };
+    const dura=()=>{
+      const v=num($('#dVol'),100), g=num($('#dGot'),20), x=num($('#dVez'),2), dias=Math.floor(v*20/(g*x));
+      $('#dRes').innerHTML=`<div class="res-linha"><span>🗓️ Dá para mais ou menos</span><b>${dias} ${dias===1?'dia':'dias'}</b></div>
+        <p class="res-nota">${dias>=14?`São umas ${Math.round(dias/7)} semanas. `:''}Lembre a regra da Parte 1: use por algumas semanas e dê uma semana de descanso. Nunca passe da medida da receita.</p>`;
+    };
+    $$('[data-mix]').forEach(b=>b.addEventListener('click',()=>{mix=b.dataset.mix;$$('[data-mix]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on);});calc();}));
+    $$('[data-vol]').forEach(b=>b.addEventListener('click',()=>{$('#cVol').value=b.dataset.vol;calc();}));
+    $('#cVol').addEventListener('input',calc);
+    ['#dVol','#dGot','#dVez'].forEach(s=>$(s).addEventListener('input',dura));
+    calc();dura();
+  }};
+}
+
+/* ============ MEU CADERNO ============ */
+const COMO=[["bem","😊","Fez bem"],["igual","😐","Não senti diferença"],["mal","😣","Não me fez bem"]];
+function telaCaderno(arg){
+  const pre=arg&&porId[arg]?arg:'';
+  const ops=P.map(p=>{const f=FAZIVEIS.filter(r=>r.p===p.n);return f.length?`<optgroup label="${esc(rotParte(p)+': '+curto(p.t))}">${f.map(r=>`<option value="${r.id}"${r.id===pre?' selected':''}>${r.ico} ${esc(curto(r.nome))}</option>`).join('')}</optgroup>`:'';}).join('');
+  const lista=caderno.map((c,i)=>({c,i,r:porId[c.id]})).filter(x=>x.r).sort((a,b)=>a.c.d<b.c.d?1:a.c.d>b.c.d?-1:b.i-a.i);
+  const filtrada=pre?lista.filter(x=>x.c.id===pre):lista;
+  const res={};lista.forEach(({c,r})=>{const o=res[r.id]=res[r.id]||{r,n:0,bem:0,igual:0,mal:0};o.n++;o[c.f]=(o[c.f]||0)+1;});
+  const resumo=Object.values(res).sort((a,b)=>b.n-a.n);
+  return {aba:'vidro',titulo:'Meu caderno',pai:'#/vidrinhos',doc:'Meu caderno · A Botica dos Antigos',html:`
+  <div class="miolo" style="padding-top:16px">
+    <p class="sub">Cada corpo é um corpo. Anote quantas gotas tomou e como foi: assim você acha a sua medida e descobre qual vidrinho combina com você. Fica salvo só neste aparelho.</p>
+    <section class="sec" style="margin-top:14px"><div class="form">
+      <label>Qual vidrinho<select id="cadSel">${ops}</select></label>
+      <label>Dia<input id="cadData" type="date" value="${hojeISO()}" max="${hojeISO()}"></label>
+      <label>Quantas gotas (se for de beber)<input id="cadGot" type="number" inputmode="numeric" min="0" max="60" placeholder="ex.: 15"></label>
+      <div class="lab-falso" id="comoLab">Como foi</div>
+      <div class="como" role="radiogroup" aria-labelledby="comoLab">${COMO.map(([k,e,t],j)=>`<button class="como-b${j===0?' on':''}" data-como="${k}" role="radio" aria-checked="${j===0}"><span class="e">${e}</span>${t}</button>`).join('')}</div>
+      <label>Anotação (opcional)<textarea id="cadTxt" rows="2" maxlength="300" placeholder="Ex.: a barriga assentou; senti azia; dormi melhor"></textarea></label>
+      <button class="btn btn-verde" id="cadAdd">📓 Anotar</button>
+    </div></section>
+    ${resumo.length>1||(resumo.length&&!pre)?`<section class="sec"><h2 class="tit">Resumo por vidrinho</h2><div class="lista">${resumo.map(o=>`<a class="linha" href="#/caderno/${o.r.id}"><span class="l-ico">${o.r.ico}</span><span class="l-txt"><b>${esc(curto(o.r.nome))}</b><small>${o.n} ${o.n===1?'anotação':'anotações'} · 😊 ${o.bem} · 😐 ${o.igual} · 😣 ${o.mal}</small></span><span class="l-fim">${ico('seta')}</span></a>`).join('')}</div></section>`:''}
+    <section class="sec"><div class="tit-linha"><h2 class="tit">${pre?esc(curto(porId[pre].nome)):'Anotações'}</h2>${pre?`<a href="#/caderno">Ver todas</a>`:''}</div>
+    ${filtrada.length?`<div class="lista">${filtrada.map(({c,i,r})=>{const k=COMO.find(x=>x[0]===c.f)||COMO[1];return `<div class="linha"><span class="l-ico">${k[1]}</span><span class="l-txt"><b>${esc(curto(r.nome))}${c.g?` · ${c.g} gotas`:''}</b><small>${br(new Date(c.d+'T12:00:00'))} · ${k[2]}${c.t?'<br>'+esc(c.t):''}</small></span><span class="l-fim"><button class="vid-x" data-delc="${i}" aria-label="Apagar anotação">✕</button></span></div>`;}).join('')}</div>`
+      :`<div class="vazio"><div class="e">📓</div><b>Nenhuma anotação${pre?' deste vidrinho':''} ainda</b><p>Depois de tomar, anote aqui em cima. Em poucos dias você enxerga qual medida e qual planta combinam com você.</p></div>`}
+    </section>
+    <section class="sec"><div class="lista">${linhaMais('#/r/cada-corpo','📓','Cada corpo é um corpo','A lição de como achar a sua medida')}</div></section>
+  </div>`,
+  depois(){
+    let como='bem';
+    $$('[data-como]').forEach(b=>b.addEventListener('click',()=>{como=b.dataset.como;$$('[data-como]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on);});}));
+    $('#cadAdd').addEventListener('click',()=>{
+      const id=$('#cadSel').value,d=$('#cadData').value;if(!id||!d)return;
+      const g=parseInt($('#cadGot').value,10), t=$('#cadTxt').value.trim().slice(0,300);
+      const e={id,d,f:como};if(g>0)e.g=Math.min(g,60);if(t)e.t=t;
+      caderno.push(e);store.set('caderno',caderno);
+      render(true);
+      toast(como==='mal'?'Anotado. Se não fez bem, pare o vidrinho e, se precisar, procure o médico.':'Anotado no caderno');
+    });
+    $$('[data-delc]').forEach(b=>b.addEventListener('click',()=>{
+      if(!confirm('Apagar esta anotação?'))return;
+      caderno.splice(+b.dataset.delc,1);store.set('caderno',caderno);render(true);toast('Anotação apagada');
+    }));
+  }};
+}
+
 /* ============ ROTEADOR ============ */
-const TELAS={'':telaInicio,livro:telaLivro,parte:telaParte,r:telaReceita,vidrinhos:telaVidrinhos,salvos:telaSalvos,mais:telaMais};
+const TELAS={'':telaInicio,livro:telaLivro,parte:telaParte,r:telaReceita,vidrinhos:telaVidrinhos,salvos:telaSalvos,mais:telaMais,
+  plantas:telaPlantas,planta:telaPlanta,calculadora:telaCalc,caderno:telaCaderno};
 const pilha=[location.hash||'#/'];
 const posicoes={};
 let direcao='';
@@ -1899,7 +2440,7 @@ function converterLinkAntigo(){
 /* ---------- modo impressão (?print): o livro inteiro em sequência, para gerar o PDF ---------- */
 function modoImpressao(){
   $('#barra').hidden=true;$('#abas').hidden=true;
-  const corpo=r=>{const L=Object.assign({},LAB_PADRAO,parteN[r.p].lab||{});return `<article class="rec-print"><h3 style="font-family:var(--disp);font-size:1.4em;color:var(--verde)">${r.ico} ${esc(r.nome)}</h3><p class="sub" style="margin:2px 0 8px">${esc(r.sub)}</p>
+  const corpo=r=>{const L=Object.assign({},LAB_PADRAO,parteN[r.p].lab||{},r.lab||{});return `<article class="rec-print"><h3 style="font-family:var(--disp);font-size:1.4em;color:var(--verde)">${r.ico} ${esc(r.nome)}</h3><p class="sub" style="margin:2px 0 8px">${esc(r.sub)}</p>
     <p><b>${esc(L.uso)}:</b> ${esc(r.uso)}</p><p><b>${esc(L.ing)}:</b></p><ul>${r.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>${esc(L.passos)}:</b></p><ol>${r.passos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
     ${r.dose?`<p><b>${esc(L.dose)}:</b> ${esc(r.dose)}</p>`:''}${r.dica?`<p><b>Dica de ${esc(NARRADOR)}:</b> ${esc(r.dica)}</p>`:''}${r.cuidado?`<p><b>${esc(L.cuidado)}:</b> ${esc(r.cuidado)}</p>`:''}${r.medico?`<p><b>${esc(L.medico)}:</b> ${esc(r.medico)}</p>`:''}</article>`;};
   $('#tela').innerHTML=`<div class="impressao miolo"><img src="assets/capa.jpg" alt="" style="max-width:420px;margin:20px auto;border-radius:12px">

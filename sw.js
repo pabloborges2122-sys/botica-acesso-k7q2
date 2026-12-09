@@ -1,6 +1,6 @@
 /* Botica dos Antigos: guarda o app para abrir mesmo sem internet.
    Sempre tenta a internet primeiro (assim as atualizações chegam), e usa a cópia guardada se cair. */
-const CACHE = 'botica-v3';
+const CACHE = 'botica-v4';
 const BASE = ['./', './manifest.webmanifest', './assets/capa.jpg', './assets/icone-192.png'];
 
 self.addEventListener('install', e => {
